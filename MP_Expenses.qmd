@@ -3,10 +3,19 @@ title: "Untitled"
 format: html
 ---
 
+```{r}
+library(pacman)
+p_load(tidyverse,
+       rvest,
+       data.table,
+       janitor,
+       readr,
+       magrittr)
+```
+
 ## Load Data from website
 ```{r}
-library(rvest)
-library(data.table)
+
 
 page_url <- "https://www.theipsa.org.uk/mp-staffing-business-costs/annual-publications"
 page     <- read_html(page_url)
@@ -31,8 +40,71 @@ total_spend <- rbindlist(setNames(lapply(files, fread), years),
                          use.names = TRUE, fill = TRUE, idcol = "financial_year")
 
 
+# Check load of all .csvs
+total_spend[, .N, by = financial_year][order(financial_year)]
+
 head(total_spend)
 
 ```
 
-## Further 
+## Further data cleaning
+
+
+```{r}
+setnames(total_spend, make_clean_names(names(total_spend)))
+
+
+money_cols <- c("office_budget", "office_spend", "remaining_office_budget",
+                "staffing_budget", "staffing_spend", "remaining_staffing_budget",
+                "accommodation_budget", "accommodation_spend",
+                "remaining_accommodation_budget",
+                "travel_and_subsistence_uncapped", "other_costs_uncapped")
+
+total_spend <- total_spend |>
+                             mutate(across(all_of(money_cols) & where(is.character), parse_number))
+
+
+```
+
+## Data Transform QA checks
+
+
+```{r}
+
+#Check col headers parsed
+  names(total_spend)
+
+#Check mps listed per year - missing years
+ total_spend |>
+              group_by(financial_year) |>
+              summarise(n = sum(!is.na(m_ps_name)))
+
+#coalesce mp cols into one column where .csv format differs between years
+total_spend <- total_spend |>
+                            mutate(m_ps_name = coalesce(m_ps_name, m_ps_name_2)) |>
+                            select(-m_ps_name_2)    
+
+total_spend[abs(office_budget - office_spend - remaining_office_budget) > 1,
+            .(financial_year, m_ps_name, office_budget, office_spend, remaining_office_budget)]
+
+#  Filter for duplicates
+total_spend |>
+            count(financial_year, m_ps_name, constituency) |>
+            filter(n > 1)
+
+# Budget
+total_spend |>
+            mutate(diff = office_budget - office_spend - remaining_office_budget) |>
+            group_by(financial_year) |>
+            summarise(rows      = n(),
+                      checked   = sum(!is.na(diff)),
+                      failures  = sum(abs(diff) > 1, na.rm = TRUE))
+
+
+
+
+```
+
+# Visualise
+
+
