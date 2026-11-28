@@ -1,0 +1,38 @@
+---
+title: "Untitled"
+format: html
+---
+
+## Load Data from website
+```{r}
+library(rvest)
+library(data.table)
+
+page_url <- "https://www.theipsa.org.uk/mp-staffing-business-costs/annual-publications"
+page     <- read_html(page_url)
+
+# links in the section under the "Total spend" heading
+links <- page |>
+  html_elements(xpath = "//*[self::h2 or self::h3][contains(., 'Total spend')]/following::a[contains(., 'Total spend data')]") 
+
+hrefs  <- url_absolute(html_attr(links, "href"), page_url)
+labels <- html_text2(links)                      
+years <- sub("_", "-", sub(".*year=(\\d{2}_\\d{2}).*", "\\1", hrefs))   # "25-26"
+print(years)   # check: should be "25-26" "24-25" ... "10-11"
+
+# download each file to disk, then read
+dir.create("raw", showWarnings = FALSE)
+files <- file.path("raw", paste0("total_spend_", years, ".csv"))
+for (i in seq_along(hrefs)) if (!file.exists(files[i])) {
+  download.file(hrefs[i], files[i], mode = "wb", quiet = TRUE); Sys.sleep(1)
+}
+
+total_spend <- rbindlist(setNames(lapply(files, fread), years),
+                         use.names = TRUE, fill = TRUE, idcol = "financial_year")
+
+
+head(total_spend)
+
+```
+
+## Further 
