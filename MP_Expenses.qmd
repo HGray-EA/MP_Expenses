@@ -27,7 +27,7 @@ links <- page |>
 hrefs  <- url_absolute(html_attr(links, "href"), page_url)
 labels <- html_text2(links)                      
 years <- sub("_", "-", sub(".*year=(\\d{2}_\\d{2}).*", "\\1", hrefs))   # "25-26"
-print(years)   # check: should be "25-26" "24-25" ... "10-11"
+print(years)   # visual check
 
 # download each file to disk, then read
 dir.create("raw", showWarnings = FALSE)
@@ -51,19 +51,9 @@ head(total_spend)
 
 
 ```{r}
+
+# Clean names using data.table functionality
 setnames(total_spend, make_clean_names(names(total_spend)))
-
-
-money_cols <- c("office_budget", "office_spend", "remaining_office_budget",
-                "staffing_budget", "staffing_spend", "remaining_staffing_budget",
-                "accommodation_budget", "accommodation_spend",
-                "remaining_accommodation_budget",
-                "travel_and_subsistence_uncapped", "other_costs_uncapped")
-
-total_spend <- total_spend |>
-                             mutate(across(all_of(money_cols) & where(is.character), parse_number))
-
-
 ```
 
 ## Data Transform QA checks
@@ -79,10 +69,61 @@ total_spend <- total_spend |>
               group_by(financial_year) |>
               summarise(n = sum(!is.na(m_ps_name)))
 
-#coalesce mp cols into one column where .csv format differs between years
+#Colnames which are redundant
+vars <- list(
+  m_ps_name       = c("m_ps_name", "m_ps_name_2"),
+  office_budget   = c("office_budget", "office_maximum_budget_available"),
+  staffing_budget = c("staffing_budget", "staffing_maximum_budget_available"),
+  accom_budget    = c("accommodation_budget", "accommodation_maximum_budget_available"),
+  windup_budget   = c("winding_up_budget", "wind_up_maximum_budget_available"),
+  windup_spend    = c("winding_up_spend", "wind_up_spend"),
+  travel_spend    = c("travel_and_subsistence_spend", "travel_and_subsistence_uncapped"),
+  other_spend     = c("other_costs_spend", "other_costs_uncapped")
+)
+
+
+parse_money <- function(x) {
+  as.numeric(                                                  # as.numeric() drops regex
+    readr::parse_number(gsub("£", "", as.character(x)),        
+                        na = c("", "NA", "N/A", "n/a", "Uncapped", "uncapped"))
+  )
+}
+
+
+coalesce_all <- function(dat, mapping, text_cols = "m_ps_name") {
+  dat <- as_tibble(dat)                                        # data.table -> tibble
+
+  for (new_name in names(mapping)) {
+    old_names <- intersect(mapping[[new_name]], names(dat))
+
+    if (length(old_names) == 0) {
+      message("Skipped ", new_name, ": none of its columns were found")
+      next
+    }
+
+    dat[old_names] <- lapply(dat[old_names], as.character)     # same type so coalesce can combine
+    dat[[new_name]] <- do.call(coalesce, dat[old_names])
+    dat <- dat |> select(-any_of(setdiff(old_names, new_name)))
+
+        if (!new_name %in% text_cols) {
+      dat[[new_name]] <- parse_money(dat[[new_name]])
+    }
+  }
+    dat
+}
+
 total_spend <- total_spend |>
-                            mutate(m_ps_name = coalesce(m_ps_name, m_ps_name_2)) |>
-                            select(-m_ps_name_2)    
+  mutate(across(c(office_spend, staffing_spend, accommodation_spend,
+                  starts_with("remaining_"), starts_with("start_up_"),
+                  overall_total_spend_for_this_financial_year),
+                parse_money))
+
+total_spend <- total_spend |>
+  coalesce_all(vars)
+
+
+
+#######
 
 total_spend[abs(office_budget - office_spend - remaining_office_budget) > 1,
             .(financial_year, m_ps_name, office_budget, office_spend, remaining_office_budget)]
@@ -100,11 +141,10 @@ total_spend |>
                       checked   = sum(!is.na(diff)),
                       failures  = sum(abs(diff) > 1, na.rm = TRUE))
 
-
-
-
 ```
 
 # Visualise
+
+
 
 
