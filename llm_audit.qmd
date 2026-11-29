@@ -15,3 +15,48 @@ knitr::opts_chunk$set(message=FALSE,warning=FALSE, echo=FALSE, cache=TRUE)
 ```
 
 Use llm to work with messy data and interpret new col creation and prioritise risk which creates cases which can be followed up by human. 
+
+---
+  title: "LLM Audit approach"
+format:
+  html:
+  theme: flatly
+toc: true
+toc-depth: 3
+toc-location: right
+number-sections: true
+callout-icon: false
+---
+  
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message=FALSE,warning=FALSE, echo=FALSE, cache=TRUE)
+```
+Use llm to work with messy data and interpret new col creation and prioritise risk which creates cases which can be followed up by human. 
+
+Some code 
+
+```{python}
+import os
+from openai import OpenAI
+
+
+
+client = OpenAI(
+  api_key=DATABRICKS_TOKEN,
+  base_url="https://adb-3093146533732165.5.azuredatabricks.net/ai-gateway/mlflow/v1"
+)
+
+response = client.responses.create(
+  model="system.ai.gpt-oss-120b",
+  max_output_tokens=256,
+  input=[
+    {
+      "role": "user",
+      "content": [{"type": "input_text", "text": "What is Databricks?"}]
+    }
+  ]
+)
+
+print(response.output_text)
+
+```
