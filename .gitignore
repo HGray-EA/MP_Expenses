@@ -62,5 +62,4 @@ src/*.dll
 raw/
 llm_cache/
 /.quarto/
-*_files/
-llm_audit.html
+/_site/

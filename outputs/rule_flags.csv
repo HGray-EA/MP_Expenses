@@ -1,0 +1,831 @@
+row_id,code,level,detail,financial_year,m_ps_name
+727,R01,2,"office spend £31,359.71 exceeds budget £30,425.75 by £933.96",24-25,Alison Taylor
+2317,R01,2,"office spend £31,172.92 exceeds budget £30,570.00 by £602.92",23-24,Tahir Ali
+3534,R01,2,"office spend £27,809.27 exceeds budget £27,470.00 by £339.27",21-22,Peter Gibson
+4641,R01,2,"office spend £2,229.55 exceeds budget £2,153.91 by £75.64",19-20,Fiona Onasanya
+4920,R01,2,"office spend £19,650.49 exceeds budget £19,073.00 by £577.49",19-20,Martin Whitfield
+5082,R01,2,"office spend £19,886.99 exceeds budget £19,139.52 by £747.47",19-20,Ross Thomson
+5330,R01,2,"office spend £26,549.63 exceeds budget £25,993.14 by £556.49",18-19,Colin Clark
+5342,R01,2,"office spend £25,584.20 exceeds budget £24,880.00 by £704.20",18-19,Damien Moore
+5374,R01,2,"office spend £25,021.82 exceeds budget £24,880.00 by £141.82",18-19,Derek Thomas
+5383,R01,2,"office spend £25,109.11 exceeds budget £24,880.00 by £229.11",18-19,Drew Hendry
+5391,R01,2,"office spend £25,227.12 exceeds budget £24,880.00 by £347.12",18-19,Eleanor Smith
+5397,R01,2,"office spend £27,702.98 exceeds budget £27,660.00 by £42.98",18-19,Emma Dent Coad
+5452,R01,2,"office spend £25,388.01 exceeds budget £24,880.00 by £508.01",18-19,Helen Goodman
+5754,R01,2,"office spend £24,964.34 exceeds budget £24,880.00 by £84.34",18-19,Robert Buckland
+5822,R01,2,"office spend £24,995.28 exceeds budget £24,880.00 by £115.28",18-19,Stuart Andrew
+5862,R01,2,"office spend £27,881.53 exceeds budget £27,660.00 by £221.53",18-19,Wes Streeting
+5977,R01,2,"office spend £26,013.08 exceeds budget £24,150.00 by £1,863.08",17-18,Carolyn Harris
+6000,R01,2,"office spend £26,789.63 exceeds budget £24,150.00 by £2,639.63",17-18,Chris Stephens
+6177,R01,2,"office spend £24,508.90 exceeds budget £24,150.00 by £358.90",17-18,Ian Liddell-Grainger
+6180,R01,2,"office spend £24,482.85 exceeds budget £24,150.00 by £332.85",17-18,Ian Murray
+6207,R01,2,"office spend £24,498.47 exceeds budget £24,150.00 by £348.47",17-18,Jeffrey Donaldson
+6221,R01,2,"office spend £24,210.00 exceeds budget £24,150.00 by £60.00",17-18,Jim Shannon
+6291,R01,2,"office spend £24,810.41 exceeds budget £24,506.13 by £304.28",17-18,Kevin Foster
+6386,R01,2,"office spend £26,893.86 exceeds budget £26,850.00 by £43.86",17-18,Mike Gapes
+6469,R01,2,"office spend £26,273.21 exceeds budget £26,125.00 by £148.21",17-18,Preet Gill
+6516,R01,2,"office spend £24,563.16 exceeds budget £24,150.00 by £413.16",17-18,Ruth Smeeth
+6528,R01,2,"office spend £26,992.29 exceeds budget £26,850.00 by £142.29",17-18,Seema Malhotra
+7080,R01,2,"office spend £25,215.93 exceeds budget £23,450.00 by £1,765.93",16-17,Natalie McGarry
+7743,R01,2,"office spend £26,461.68 exceeds budget £23,879.00 by £2,582.68",15-16,Kate Osamor
+7909,R01,2,"office spend £22,290.65 exceeds budget £21,450.00 by £840.65",15-16,Owen Thompson
+8134,R01,2,"office spend £23,643.84 exceeds budget £22,590.65 by £1,053.19",14-15,Alistair Carmichael
+8156,R01,2,"office spend £24,744.19 exceeds budget £23,250.00 by £1,494.19",14-15,Andrew Stephenson
+8175,R01,2,"office spend £23,405.37 exceeds budget £23,250.00 by £155.37",14-15,Anne Begg
+8187,R01,2,"office spend £24,194.22 exceeds budget £23,250.00 by £944.22",14-15,Ben Gummer
+8195,R01,2,"office spend £25,976.24 exceeds budget £25,900.00 by £76.24",14-15,Bob Neill
+8267,R01,2,"office spend £22,183.90 exceeds budget £17,092.26 by £5,091.64",14-15,David Morris
+8333,R01,2,"office spend £25,065.76 exceeds budget £23,250.00 by £1,815.76",14-15,George Galloway
+8397,R01,2,"office spend £27,057.18 exceeds budget £26,882.03 by £175.15",14-15,Ian Murray
+8398,R01,2,"office spend £25,723.50 exceeds budget £16,617.32 by £9,106.18",14-15,Ian Paisley
+8450,R01,2,"office spend £23,670.96 exceeds budget £23,250.00 by £420.96",14-15,John Hemming
+8466,R01,2,"office spend £28,572.41 exceeds budget £25,695.11 by £2,877.30",14-15,Jon Cruddas
+8527,R01,2,"office spend £24,378.56 exceeds budget £21,999.60 by £2,378.96",14-15,Margaret Ritchie
+8579,R01,2,"office spend £23,383.41 exceeds budget £23,250.00 by £133.41",14-15,Mike Weatherley
+8687,R01,2,"office spend £26,399.99 exceeds budget £26,055.53 by £344.46",14-15,Seema Malhotra
+8729,R01,2,"office spend £23,917.00 exceeds budget £23,250.00 by £667.00",14-15,Stuart Andrew
+8734,R01,2,"office spend £27,387.55 exceeds budget £27,114.75 by £272.80",14-15,Tessa Munt
+8772,R01,2,"office spend £23,327.49 exceeds budget £22,750.00 by £577.49",13-14,Alan Campbell
+8795,R01,2,"office spend £22,812.72 exceeds budget £22,750.00 by £62.72",13-14,Andrew George
+8813,R01,2,"office spend £27,535.21 exceeds budget £25,350.00 by £2,185.21",13-14,Andy Love
+8835,R01,2,"office spend £22,765.40 exceeds budget £22,750.00 by £15.40",13-14,Barbara Keeley
+8839,R01,2,"office spend £24,658.66 exceeds budget £22,750.00 by £1,908.66",13-14,Ben Gummer
+8883,R01,2,"office spend £25,396.79 exceeds budget £25,350.00 by £46.79",13-14,Chuka Umunna
+8921,R01,2,"office spend £29,151.38 exceeds budget £22,750.00 by £6,401.38",13-14,David Morris
+8922,R01,2,"office spend £22,767.16 exceeds budget £22,750.00 by £17.16",13-14,David Mowat
+8954,R01,2,"office spend £27,734.24 exceeds budget £25,350.00 by £2,384.24",13-14,Eleanor Laing
+8957,R01,2,"office spend £31,436.75 exceeds budget £31,350.00 by £86.75",13-14,Emily Thornberry
+8960,R01,2,"office spend £23,140.09 exceeds budget £22,750.00 by £390.09",13-14,Eric Joyce
+8964,R01,2,"office spend £23,602.17 exceeds budget £22,750.00 by £852.17",13-14,Fabian Hamilton
+8985,R01,2,"office spend £25,057.39 exceeds budget £23,929.83 by £1,127.56",13-14,George Freeman
+9008,R01,2,"office spend £23,533.41 exceeds budget £22,750.00 by £783.41",13-14,Graham Evans
+9039,R01,2,"office spend £24,033.55 exceeds budget £22,750.00 by £1,283.55",13-14,Hywel Williams
+9049,R01,2,"office spend £22,756.92 exceeds budget £22,750.00 by £6.92",13-14,Ian Mearns
+9050,R01,2,"office spend £27,217.97 exceeds budget £27,050.00 by £167.97",13-14,Ian Murray
+9051,R01,2,"office spend £28,044.94 exceeds budget £22,750.00 by £5,294.94",13-14,Ian Paisley
+9053,R01,2,"office spend £23,825.52 exceeds budget £22,750.00 by £1,075.52",13-14,Ivan Lewis
+9054,R01,2,"office spend £25,244.44 exceeds budget £24,750.00 by £494.44",13-14,Jack Dromey
+9089,R01,2,"office spend £36,145.64 exceeds budget £31,897.00 by £4,248.64",13-14,Jim Shannon
+9103,R01,2,"office spend £23,710.26 exceeds budget £22,750.00 by £960.26",13-14,John Hemming
+9119,R01,2,"office spend £25,851.84 exceeds budget £25,350.00 by £501.84",13-14,Jon Cruddas
+9137,R01,2,"office spend £29,048.86 exceeds budget £28,875.30 by £173.56",13-14,Karen Buck
+9138,R01,2,"office spend £23,019.73 exceeds budget £22,750.00 by £269.73",13-14,Karen Lumley
+9155,R01,2,"office spend £25,173.02 exceeds budget £22,750.00 by £2,423.02",13-14,Laura Sandys
+9162,R01,2,"office spend £23,406.36 exceeds budget £22,750.00 by £656.36",13-14,Lindsay Hoyle
+9178,R01,2,"office spend £23,173.35 exceeds budget £22,750.00 by £423.35",13-14,Margaret Curran
+9216,R01,2,"office spend £23,042.57 exceeds budget £22,750.00 by £292.57",13-14,Michael Connarty
+9223,R01,2,"office spend £24,146.52 exceeds budget £23,762.00 by £384.52",13-14,Michael Meacher
+9226,R01,2,"office spend £33,655.94 exceeds budget £32,829.17 by £826.77",13-14,Mike Crockart
+9281,R01,2,"office spend £22,780.17 exceeds budget £20,638.03 by £2,142.14",13-14,Paul Maynard
+9285,R01,2,"office spend £23,286.49 exceeds budget £22,750.00 by £536.49",13-14,Penny Mordaunt
+9338,R01,2,"office spend £22,858.08 exceeds budget £22,750.00 by £108.08",13-14,Sarah Newton
+9348,R01,2,"office spend £23,663.95 exceeds budget £22,750.00 by £913.95",13-14,Siân James
+9350,R01,2,"office spend £23,021.77 exceeds budget £22,162.21 by £859.56",13-14,Simon Danczuk
+9352,R01,2,"office spend £30,884.35 exceeds budget £30,702.00 by £182.35",13-14,Simon Hughes
+9375,R01,2,"office spend £22,945.68 exceeds budget £22,750.00 by £195.68",13-14,Stephen Williams
+9388,R01,2,"office spend £22,885.25 exceeds budget £22,750.00 by £135.25",13-14,Tessa Munt
+9393,R01,2,"office spend £23,062.39 exceeds budget £22,750.00 by £312.39",13-14,Tim Farron
+9409,R01,2,"office spend £23,127.97 exceeds budget £22,750.00 by £377.97",13-14,Valerie Vaz
+9417,R01,2,"office spend £24,612.18 exceeds budget £22,750.00 by £1,862.18",13-14,Yasmin Qureshi
+4499,R01,2,"staffing spend £159,004.64 exceeds budget £155,930.00 by £3,074.64",19-20,Bridget Phillipson
+4560,R01,2,"staffing spend £167,110.19 exceeds budget £166,930.00 by £180.19",19-20,Crispin Blunt
+4596,R01,2,"staffing spend £156,445.87 exceeds budget £155,930.00 by £515.87",19-20,David Warburton
+4710,R01,2,"staffing spend £117,314.22 exceeds budget £116,948.00 by £366.22",19-20,Ian Austin
+4732,R01,2,"staffing spend £159,390.76 exceeds budget £155,930.00 by £3,460.76",19-20,James Cleverly
+4968,R01,2,"staffing spend £158,736.02 exceeds budget £155,930.00 by £2,806.02",19-20,Neil O'Brien
+5043,R01,2,"staffing spend £156,129.86 exceeds budget £155,930.00 by £199.86",19-20,Rachel Reeves
+5073,R01,2,"staffing spend £162,286.89 exceeds budget £155,930.00 by £6,356.89",19-20,Roger Gale
+5183,R01,2,"staffing spend £163,625.83 exceeds budget £155,930.00 by £7,695.83",19-20,Tracey Crouch
+5281,R01,2,"staffing spend £167,348.99 exceeds budget £164,460.00 by £2,888.99",18-19,Bob Blackman
+5369,R01,2,"staffing spend £153,837.88 exceeds budget £153,620.00 by £217.88",18-19,David Warburton
+5391,R01,2,"staffing spend £153,982.37 exceeds budget £153,620.00 by £362.37",18-19,Eleanor Smith
+5396,R01,2,"staffing spend £164,485.49 exceeds budget £164,460.00 by £25.49",18-19,Emily Thornberry
+5435,R01,2,"staffing spend £154,045.14 exceeds budget £153,620.00 by £425.14",18-19,Graham Jones
+5488,R01,2,"staffing spend £157,191.48 exceeds budget £156,420.00 by £771.48",18-19,James Gray
+5583,R01,2,"staffing spend £156,283.55 exceeds budget £153,620.00 by £2,663.55",18-19,Layla Moran
+5611,R01,2,"staffing spend £153,875.40 exceeds budget £153,620.00 by £255.40",18-19,Margaret Beckett
+5835,R01,2,"staffing spend £153,868.52 exceeds budget £153,620.00 by £248.52",18-19,Therese Coffey
+6175,R01,2,"staffing spend £150,998.54 exceeds budget £150,900.00 by £98.54",17-18,Ian Blackford
+6928,R01,2,"staffing spend £147,277.82 exceeds budget £147,225.15 by £52.67",16-17,Jim Shannon
+7605,R01,2,"staffing spend £142,679.29 exceeds budget £140,000.00 by £2,679.29",15-16,Henry Bellingham
+8194,R01,2,"staffing spend £142,486.90 exceeds budget £140,445.87 by £2,041.03",14-15,Bob Blackman
+8196,R01,2,"staffing spend £135,624.31 exceeds budget £135,313.11 by £311.20",14-15,Bob Russell
+8264,R01,2,"staffing spend £145,519.99 exceeds budget £145,500.00 by £19.99",14-15,David Lammy
+8280,R01,2,"staffing spend £146,302.98 exceeds budget £138,600.00 by £7,702.98",14-15,Debbie Abrahams
+8339,R01,2,"staffing spend £138,720.96 exceeds budget £138,600.00 by £120.96",14-15,Geraint Davies
+8436,R01,2,"staffing spend £160,438.31 exceeds budget £159,952.84 by £485.47",14-15,Jim Shannon
+8450,R01,2,"staffing spend £138,625.36 exceeds budget £138,325.77 by £299.59",14-15,John Hemming
+8487,R01,2,"staffing spend £135,478.17 exceeds budget £134,682.80 by £795.37",14-15,Karl Turner
+8507,R01,2,"staffing spend £138,787.86 exceeds budget £137,808.86 by £979.00",14-15,Lilian Greenwood
+8601,R01,2,"staffing spend £138,778.38 exceeds budget £138,600.00 by £178.38",14-15,Nicky Morgan
+8682,R01,2,"staffing spend £163,571.46 exceeds budget £160,710.77 by £2,860.69",14-15,Sandra Osborne
+8694,R01,2,"staffing spend £140,303.58 exceeds budget £138,600.00 by £1,703.58",14-15,Siân James
+8779,R01,2,"staffing spend £139,642.24 exceeds budget £139,053.88 by £588.36",13-14,Alasdair McDonnell
+8801,R01,2,"staffing spend £137,589.04 exceeds budget £137,200.00 by £389.04",13-14,Andrew Mitchell
+8805,R01,2,"staffing spend £149,026.24 exceeds budget £148,300.00 by £726.24",13-14,Andrew Rosindell
+8817,R01,2,"staffing spend £138,304.65 exceeds budget £137,200.00 by £1,104.65",13-14,Angela Eagle
+8846,R01,2,"staffing spend £148,994.13 exceeds budget £144,000.00 by £4,994.13",13-14,Bob Blackman
+8847,R01,2,"staffing spend £146,070.24 exceeds budget £144,000.00 by £2,070.24",13-14,Bob Neill
+8848,R01,2,"staffing spend £140,486.89 exceeds budget £137,200.00 by £3,286.89",13-14,Bob Russell
+8886,R01,2,"staffing spend £147,090.49 exceeds budget £146,940.63 by £149.86",13-14,Clive Efford
+8900,R01,2,"staffing spend £157,083.38 exceeds budget £137,200.00 by £19,883.38",13-14,Danny Alexander
+8925,R01,2,"staffing spend £167,799.63 exceeds budget £139,900.00 by £27,899.63",13-14,David Ruffley
+8929,R01,2,"staffing spend £143,206.57 exceeds budget £137,200.00 by £6,006.57",13-14,David Ward
+8945,R01,2,"staffing spend £139,448.02 exceeds budget £139,188.68 by £259.34",13-14,Duncan Hames
+8947,R01,2,"staffing spend £144,342.96 exceeds budget £144,000.00 by £342.96",13-14,Edward Davey
+8971,R01,2,"staffing spend £137,906.33 exceeds budget £137,200.00 by £706.33",13-14,Frank Doran
+8972,R01,2,"staffing spend £140,638.45 exceeds budget £137,200.00 by £3,438.45",13-14,Frank Field
+9022,R01,2,"staffing spend £141,491.45 exceeds budget £137,200.00 by £4,291.45",13-14,Guy Opperman
+9057,R01,2,"staffing spend £146,610.27 exceeds budget £144,000.00 by £2,610.27",13-14,Jackie Doyle-Price
+9085,R01,2,"staffing spend £147,958.85 exceeds budget £144,000.00 by £3,958.85",13-14,Jim Fitzpatrick
+9087,R01,2,"staffing spend £137,216.13 exceeds budget £137,200.00 by £16.13",13-14,Jim McGovern
+9088,R01,2,"staffing spend £138,267.75 exceeds budget £137,200.00 by £1,067.75",13-14,Jim Murphy
+9089,R01,2,"staffing spend £143,074.22 exceeds budget £138,679.58 by £4,394.64",13-14,Jim Shannon
+9093,R01,2,"staffing spend £144,932.88 exceeds budget £144,000.00 by £932.88",13-14,Joan Ruddock
+9133,R01,2,"staffing spend £138,701.22 exceeds budget £137,200.00 by £1,501.22",13-14,Julie Hilling
+9137,R01,2,"staffing spend £156,177.15 exceeds budget £148,066.83 by £8,110.32",13-14,Karen Buck
+9140,R01,2,"staffing spend £141,117.20 exceeds budget £137,200.00 by £3,917.20",13-14,Karl Turner
+9159,R01,2,"staffing spend £137,823.41 exceeds budget £137,200.00 by £623.41",13-14,Liam Fox
+9160,R01,2,"staffing spend £137,991.14 exceeds budget £137,200.00 by £791.14",13-14,Lilian Greenwood
+9242,R01,2,"staffing spend £147,919.78 exceeds budget £147,339.75 by £580.03",13-14,Nia Griffith
+9276,R01,2,"staffing spend £144,452.39 exceeds budget £144,000.00 by £452.39",13-14,Paul Burstow
+9277,R01,2,"staffing spend £137,959.69 exceeds budget £137,200.00 by £759.69",13-14,Paul Farrelly
+9281,R01,2,"staffing spend £147,940.11 exceeds budget £137,200.00 by £10,740.11",13-14,Paul Maynard
+9288,R01,2,"staffing spend £137,302.13 exceeds budget £137,200.00 by £102.13",13-14,Peter Bone
+9290,R01,2,"staffing spend £150,612.20 exceeds budget £149,269.74 by £1,342.46",13-14,Peter Hain
+9301,R01,2,"staffing spend £136,405.53 exceeds budget £136,130.79 by £274.74",13-14,Rachel Reeves
+9311,R01,2,"staffing spend £145,516.64 exceeds budget £145,205.00 by £311.64",13-14,Richard Ottaway
+9313,R01,2,"staffing spend £143,579.75 exceeds budget £137,794.05 by £5,785.70",13-14,Rob Wilson
+9320,R01,2,"staffing spend £138,406.44 exceeds budget £137,200.00 by £1,206.44",13-14,Robert Walter
+9324,R01,2,"staffing spend £154,765.99 exceeds budget £152,851.70 by £1,914.29",13-14,Roger Godsiff
+9344,R01,2,"staffing spend £137,370.84 exceeds budget £137,200.00 by £170.84",13-14,Sharon Hodgson
+9345,R01,2,"staffing spend £137,439.71 exceeds budget £137,200.00 by £239.71",13-14,Shaun Woodward
+9350,R01,2,"staffing spend £141,108.25 exceeds budget £135,102.62 by £6,005.63",13-14,Simon Danczuk
+9368,R01,2,"staffing spend £140,334.90 exceeds budget £137,200.00 by £3,134.90",13-14,Stephen Metcalfe
+9388,R01,2,"staffing spend £143,737.28 exceeds budget £137,200.00 by £6,537.28",13-14,Tessa Munt
+2130,R01,2,"accom spend £6,556.44 exceeds budget £6,330.00 by £226.44",23-24,Matt Warman
+3091,R01,2,"accom spend £35,847.54 exceeds budget £32,820.00 by £3,027.54",21-22,Ben Wallace
+3865,R01,2,"accom spend £23,078.26 exceeds budget £23,010.00 by £68.26",20-21,Dehenna Davison
+3963,R01,2,"accom spend £23,250.19 exceeds budget £23,010.00 by £240.19",20-21,Ian Levy
+4699,R01,2,"accom spend £4,560.54 exceeds budget £3,953.00 by £607.54",19-20,Henry Bellingham
+5121,R01,2,"accom spend £33,409.03 exceeds budget £32,315.00 by £1,094.03",19-20,Simon Hoare
+5255,R01,2,"accom spend £6,341.84 exceeds budget £5,150.00 by £1,191.84",18-19,Ann Clwyd
+5258,R01,2,"accom spend £23,364.30 exceeds budget £22,850.00 by £514.30",18-19,Anna Soubry
+5312,R01,2,"accom spend £23,138.77 exceeds budget £22,850.00 by £288.77",18-19,Chris Law
+5604,R01,2,"accom spend £18,520.30 exceeds budget £18,409.00 by £111.30",18-19,Luke Hall
+5611,R01,2,"accom spend £6,178.26 exceeds budget £5,150.00 by £1,028.26",18-19,Margaret Beckett
+5618,R01,2,"accom spend £23,163.30 exceeds budget £22,850.00 by £313.30",18-19,Marie Rimmer
+5835,R01,2,"accom spend £22,945.86 exceeds budget £22,850.00 by £95.86",18-19,Therese Coffey
+6295,R01,2,"accom spend £17,844.94 exceeds budget £17,047.80 by £797.14",17-18,Kirstene Hair
+6396,R01,2,"accom spend £6,691.88 exceeds budget £5,690.00 by £1,001.88",17-18,Natalie McGarry
+6508,R01,2,"accom spend £21,308.39 exceeds budget £21,031.67 by £276.72",17-18,Rosie Duffield
+6535,R01,2,"accom spend £9,150.01 exceeds budget £8,408.00 by £742.01",17-18,Simon Danczuk
+6582,R01,2,"accom spend £22,827.14 exceeds budget £22,760.00 by £67.14",17-18,Therese Coffey
+6668,R01,2,"accom spend £21,645.00 exceeds budget £20,610.00 by £1,035.00",16-17,Angela Smith
+7125,R01,2,"accom spend £21,280.76 exceeds budget £20,610.00 by £670.76",16-17,Paul Monaghan
+7206,R01,2,"accom spend £27,620.31 exceeds budget £25,460.00 by £2,160.31",16-17,Simon Danczuk
+7360,R01,2,"accom spend £20,752.32 exceeds budget £20,600.00 by £152.32",15-16,Anne Morris
+7396,R01,2,"accom spend £17,667.88 exceeds budget £15,985.05 by £1,682.83",15-16,Caroline Nokes
+7424,R01,2,"accom spend £19,803.33 exceeds budget £18,901.66 by £901.67",15-16,Chris Stephens
+7644,R01,2,"accom spend £16,384.10 exceeds budget £16,201.60 by £182.50",15-16,James Davies
+8187,R01,2,"accom spend £23,457.18 exceeds budget £23,025.00 by £432.18",14-15,Ben Gummer
+8382,R01,2,"accom spend £22,560.44 exceeds budget £22,481.74 by £78.70",14-15,Hugh Robertson
+8397,R01,2,"accom spend £19,254.39 exceeds budget £19,184.69 by £69.70",14-15,Ian Murray
+8398,R01,2,"accom spend £31,568.20 exceeds budget £28,454.91 by £3,113.29",14-15,Ian Paisley
+8559,R01,2,"accom spend £19,679.38 exceeds budget £19,558.38 by £121.00",14-15,Meg Munn
+8781,R01,2,"accom spend £21,181.60 exceeds budget £20,100.00 by £1,081.60",13-14,Alec Shelbrooke
+8783,R01,2,"accom spend £22,763.27 exceeds budget £22,525.00 by £238.27",13-14,Alison McGovern
+8804,R01,2,"accom spend £8,990.69 exceeds budget £8,850.00 by £140.69",13-14,Andrew Robathan
+8871,R01,2,"accom spend £20,359.04 exceeds budget £20,100.00 by £259.04",13-14,Chris Evans
+8876,R01,2,"accom spend £21,967.97 exceeds budget £20,100.00 by £1,867.97",13-14,Chris Pincher
+8877,R01,2,"accom spend £23,759.09 exceeds budget £23,737.52 by £21.57",13-14,Chris Ruane
+8899,R01,2,"accom spend £19,247.38 exceeds budget £13,680.00 by £5,567.38",13-14,Daniel Poulter
+8933,R01,2,"accom spend £21,449.42 exceeds budget £20,100.00 by £1,349.42",13-14,Dawn Primarolo
+8944,R01,2,"accom spend £13,817.11 exceeds budget £13,475.00 by £342.11",13-14,Douglas Carswell
+8971,R01,2,"accom spend £11,291.83 exceeds budget £11,050.00 by £241.83",13-14,Frank Doran
+9009,R01,2,"accom spend £22,877.26 exceeds budget £22,525.00 by £352.26",13-14,Graham Jones
+9022,R01,2,"accom spend £11,159.83 exceeds budget £11,050.00 by £109.83",13-14,Guy Opperman
+9031,R01,2,"accom spend £9,545.78 exceeds budget £8,850.00 by £695.78",13-14,Henry Bellingham
+9035,R01,2,"accom spend £23,137.66 exceeds budget £22,525.00 by £612.66",13-14,Hugh Robertson
+9047,R01,2,"accom spend £20,944.71 exceeds budget £20,100.00 by £844.71",13-14,Ian Liddell-Grainger
+9050,R01,2,"accom spend £21,515.31 exceeds budget £20,100.00 by £1,415.31",13-14,Ian Murray
+9051,R01,2,"accom spend £30,993.67 exceeds budget £29,800.00 by £1,193.67",13-14,Ian Paisley
+9073,R01,2,"accom spend £25,153.75 exceeds budget £24,950.00 by £203.75",13-14,Jenny Willott
+9124,R01,2,"accom spend £20,262.21 exceeds budget £20,100.00 by £162.21",13-14,Jonathan Evans
+9131,R01,2,"accom spend £16,646.20 exceeds budget £16,550.00 by £96.20",13-14,Julian Sturdy
+9156,R01,2,"accom spend £21,777.50 exceeds budget £20,100.00 by £1,677.50",13-14,Laurence Robertson
+9176,R01,2,"accom spend £21,514.77 exceeds budget £20,100.00 by £1,414.77",13-14,Marcus Jones
+9197,R01,2,"accom spend £22,805.64 exceeds budget £20,100.00 by £2,705.64",13-14,Mark Pritchard
+9208,R01,2,"accom spend £17,473.32 exceeds budget £17,350.00 by £123.32",13-14,Mary Glindon
+9268,R01,2,"accom spend £20,763.82 exceeds budget £20,100.00 by £663.82",13-14,Pamela Nash
+9288,R01,2,"accom spend £25,243.39 exceeds budget £22,525.00 by £2,718.39",13-14,Peter Bone
+9290,R01,2,"accom spend £8,916.02 exceeds budget £8,850.00 by £66.02",13-14,Peter Hain
+9295,R01,2,"accom spend £20,545.27 exceeds budget £20,100.00 by £445.27",13-14,Philip Davies
+9301,R01,2,"accom spend £13,798.42 exceeds budget £13,475.00 by £323.42",13-14,Rachel Reeves
+9407,R01,2,"accom spend £21,943.04 exceeds budget £19,828.00 by £2,115.04",13-14,Tracey Crouch
+8859,R02,3,accom spend £146.60 against a £0 budget,13-14,Caroline Spelman
+8920,R02,3,accom spend £338.27 against a £0 budget,13-14,David Miliband
+9083,R02,3,accom spend £220.35 against a £0 budget,13-14,Jim Dobbin
+9317,R02,3,"accom spend £5,222.00 against a £0 budget",13-14,Robert Halfon
+9406,R02,3,"accom spend £2,311.82 against a £0 budget",13-14,Tony Lloyd
+8398,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to repay this cost""",14-15,Ian Paisley
+8772,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Alan Campbell
+8779,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Alasdair McDonnell
+8795,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Andrew George
+8801,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Andrew Mitchell
+8804,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Andrew Robathan
+8813,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Andy Love
+8835,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Barbara Keeley
+8846,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Bob Blackman
+8848,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Bob Russell
+8876,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Chris Pincher
+8877,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Chris Ruane
+8886,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Clive Efford
+8900,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Danny Alexander
+8921,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,David Morris
+8925,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,David Ruffley
+8929,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,David Ward
+8933,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to repay this cost""",13-14,Dawn Primarolo
+8945,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Duncan Hames
+8947,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Edward Davey
+8972,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Frank Field
+8985,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,George Freeman
+9008,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Graham Evans
+9009,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Graham Jones
+9022,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Guy Opperman
+9035,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Hugh Robertson
+9039,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Hywel Williams
+9047,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Ian Liddell-Grainger
+9050,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Ian Murray
+9051,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Ian Paisley
+9057,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Jackie Doyle-Price
+9085,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Jim Fitzpatrick
+9087,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Jim McGovern
+9088,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Jim Murphy
+9089,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Jim Shannon
+9093,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Joan Ruddock
+9103,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,John Hemming
+9119,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Jon Cruddas
+9124,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Jonathan Evans
+9133,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Julie Hilling
+9137,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Karen Buck
+9138,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Karen Lumley
+9140,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Karl Turner
+9156,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Laurence Robertson
+9160,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Lilian Greenwood
+9178,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Margaret Curran
+9197,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Mark Pritchard
+9226,R03,3,"MP stated they would repay or offset an overspend: ""£10,079.17 uplift to the budget agreed following an application to IPSA. MP has agreed to offset the overspend this year by reducing next year's available budget.""",13-14,Mike Crockart
+9276,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Paul Burstow
+9281,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Paul Maynard
+9288,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Peter Bone
+9290,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Peter Hain
+9295,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Philip Davies
+9311,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Richard Ottaway
+9313,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Rob Wilson
+9315,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Robert Flello
+9320,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Robert Walter
+9344,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Sharon Hodgson
+9350,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Simon Danczuk
+9407,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Tracey Crouch
+9409,R03,3,"MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",13-14,Valerie Vaz
+727,R04,3,office overspend of £933.96: no recovery found in next year's budget note,24-25,Alison Taylor
+2317,R04,3,office overspend of £602.92: no recovery found in next year's budget note,23-24,Tahir Ali
+3534,R04,3,office overspend of £339.27: no recovery found in next year's budget note,21-22,Peter Gibson
+4641,R04,3,office overspend of £75.64: no recovery found in next year's budget note,19-20,Fiona Onasanya
+4920,R04,3,office overspend of £577.49: no recovery found in next year's budget note,19-20,Martin Whitfield
+5082,R04,3,office overspend of £747.47: no recovery found in next year's budget note,19-20,Ross Thomson
+5330,R04,3,office overspend of £556.49: no recovery found in next year's budget note,18-19,Colin Clark
+5342,R04,3,office overspend of £704.20: no recovery found in next year's budget note,18-19,Damien Moore
+5374,R04,3,office overspend of £141.82: no recovery found in next year's budget note,18-19,Derek Thomas
+5383,R04,3,office overspend of £229.11: no recovery found in next year's budget note,18-19,Drew Hendry
+5391,R04,3,office overspend of £347.12: no recovery found in next year's budget note,18-19,Eleanor Smith
+5397,R04,3,office overspend of £42.98: no recovery found in next year's budget note,18-19,Emma Dent Coad
+5452,R04,3,office overspend of £508.01: no recovery found in next year's budget note,18-19,Helen Goodman
+5754,R04,3,office overspend of £84.34: no recovery found in next year's budget note,18-19,Robert Buckland
+5822,R04,3,office overspend of £115.28: no recovery found in next year's budget note,18-19,Stuart Andrew
+5862,R04,3,office overspend of £221.53: no recovery found in next year's budget note,18-19,Wes Streeting
+5977,R04,3,"office overspend of £1,863.08: no recovery found in next year's budget note",17-18,Carolyn Harris
+6000,R04,3,"office overspend of £2,639.63: no recovery found in next year's budget note",17-18,Chris Stephens
+6177,R04,3,office overspend of £358.90: no recovery found in next year's budget note,17-18,Ian Liddell-Grainger
+6180,R04,3,office overspend of £332.85: no recovery found in next year's budget note,17-18,Ian Murray
+6207,R04,3,office overspend of £348.47: no recovery found in next year's budget note,17-18,Jeffrey Donaldson
+6221,R04,3,office overspend of £60.00: no recovery found in next year's budget note,17-18,Jim Shannon
+6291,R04,3,office overspend of £304.28: no recovery found in next year's budget note,17-18,Kevin Foster
+6386,R04,3,office overspend of £43.86: no recovery found in next year's budget note,17-18,Mike Gapes
+6469,R04,3,office overspend of £148.21: no recovery found in next year's budget note,17-18,Preet Gill
+6516,R04,3,office overspend of £413.16: no recovery found in next year's budget note,17-18,Ruth Smeeth
+6528,R04,3,office overspend of £142.29: no recovery found in next year's budget note,17-18,Seema Malhotra
+7080,R04,3,"office overspend of £1,765.93: no recovery found in next year's budget note",16-17,Natalie McGarry
+7743,R04,3,"office overspend of £2,582.68: no recovery found in next year's budget note",15-16,Kate Osamor
+7909,R04,3,office overspend of £840.65: no recovery found in next year's budget note,15-16,Owen Thompson
+8134,R04,3,"office overspend of £1,053.19: no recovery found in next year's budget note",14-15,Alistair Carmichael
+8156,R04,3,"office overspend of £1,494.19: no recovery found in next year's budget note",14-15,Andrew Stephenson
+8175,R04,3,office overspend of £155.37: no recovery found in next year's budget note,14-15,Anne Begg
+8187,R04,3,office overspend of £944.22: no recovery found in next year's budget note,14-15,Ben Gummer
+8195,R04,3,office overspend of £76.24: no recovery found in next year's budget note,14-15,Bob Neill
+8267,R04,3,"office overspend of £5,091.64: no recovery found in next year's budget note",14-15,David Morris
+8333,R04,3,"office overspend of £1,815.76: no recovery found in next year's budget note",14-15,George Galloway
+8397,R04,3,office overspend of £175.15: no recovery found in next year's budget note,14-15,Ian Murray
+8398,R04,3,"office overspend of £9,106.18: MP said they would repay; not visible in this data",14-15,Ian Paisley
+8450,R04,3,office overspend of £420.96: no recovery found in next year's budget note,14-15,John Hemming
+8466,R04,3,"office overspend of £2,877.30: no recovery found in next year's budget note",14-15,Jon Cruddas
+8527,R04,3,"office overspend of £2,378.96: no recovery found in next year's budget note",14-15,Margaret Ritchie
+8579,R04,3,office overspend of £133.41: no recovery found in next year's budget note,14-15,Mike Weatherley
+8687,R04,3,office overspend of £344.46: no recovery found in next year's budget note,14-15,Seema Malhotra
+8729,R04,3,office overspend of £667.00: no recovery found in next year's budget note,14-15,Stuart Andrew
+8734,R04,3,office overspend of £272.80: no recovery found in next year's budget note,14-15,Tessa Munt
+8813,R04,2,"office overspend of £2,185.21: recovered £1,912.42, not £2,185.21",13-14,Andy Love
+8839,R04,3,"office overspend of £1,908.66: no recovery found in next year's budget note",13-14,Ben Gummer
+8883,R04,3,office overspend of £46.79: no recovery found in next year's budget note,13-14,Chuka Umunna
+8921,R04,2,"office overspend of £6,401.38: recovered £6,157.74, not £6,401.38",13-14,David Morris
+8922,R04,3,office overspend of £17.16: no recovery found in next year's budget note,13-14,David Mowat
+8954,R04,3,"office overspend of £2,384.24: no recovery found in next year's budget note",13-14,Eleanor Laing
+8957,R04,3,office overspend of £86.75: no recovery found in next year's budget note,13-14,Emily Thornberry
+8960,R04,3,office overspend of £390.09: no recovery found in next year's budget note,13-14,Eric Joyce
+8964,R04,3,office overspend of £852.17: no recovery found in next year's budget note,13-14,Fabian Hamilton
+9039,R04,2,"office overspend of £1,283.55: recovered £653.54, not £1,283.55",13-14,Hywel Williams
+9049,R04,3,office overspend of £6.92: no recovery found in next year's budget note,13-14,Ian Mearns
+9051,R04,2,"office overspend of £5,294.94: recovered £6,632.68, not £5,294.94",13-14,Ian Paisley
+9053,R04,3,"office overspend of £1,075.52: no recovery found in next year's budget note",13-14,Ivan Lewis
+9054,R04,3,office overspend of £494.44: no recovery found in next year's budget note,13-14,Jack Dromey
+9089,R04,3,"office overspend of £4,248.64: no recovery found in next year's budget note",13-14,Jim Shannon
+9103,R04,3,office overspend of £960.26: no recovery found in next year's budget note,13-14,John Hemming
+9119,R04,3,office overspend of £501.84: no recovery found in next year's budget note,13-14,Jon Cruddas
+9137,R04,3,office overspend of £173.56: no recovery found in next year's budget note,13-14,Karen Buck
+9155,R04,2,"office overspend of £2,423.02: recovered £770.80, not £2,423.02",13-14,Laura Sandys
+9162,R04,3,office overspend of £656.36: no recovery found in next year's budget note,13-14,Lindsay Hoyle
+9178,R04,3,office overspend of £423.35: no recovery found in next year's budget note,13-14,Margaret Curran
+9216,R04,3,office overspend of £292.57: no recovery found in next year's budget note,13-14,Michael Connarty
+9223,R04,3,office overspend of £384.52: no recovery found in next year's budget note,13-14,Michael Meacher
+9285,R04,2,"office overspend of £536.49: recovered £596.49, not £536.49",13-14,Penny Mordaunt
+9338,R04,3,office overspend of £108.08: no recovery found in next year's budget note,13-14,Sarah Newton
+9352,R04,3,office overspend of £182.35: no recovery found in next year's budget note,13-14,Simon Hughes
+9375,R04,3,office overspend of £195.68: no recovery found in next year's budget note,13-14,Stephen Williams
+9393,R04,3,office overspend of £312.39: no recovery found in next year's budget note,13-14,Tim Farron
+9417,R04,3,"office overspend of £1,862.18: no recovery found in next year's budget note",13-14,Yasmin Qureshi
+4499,R04,3,"staffing overspend of £3,074.64: no recovery found in next year's budget note",19-20,Bridget Phillipson
+4560,R04,3,staffing overspend of £180.19: no recovery found in next year's budget note,19-20,Crispin Blunt
+4596,R04,3,staffing overspend of £515.87: no recovery found in next year's budget note,19-20,David Warburton
+4710,R04,3,staffing overspend of £366.22: no recovery found in next year's budget note,19-20,Ian Austin
+4732,R04,3,"staffing overspend of £3,460.76: no recovery found in next year's budget note",19-20,James Cleverly
+4968,R04,3,"staffing overspend of £2,806.02: no recovery found in next year's budget note",19-20,Neil O'Brien
+5043,R04,3,staffing overspend of £199.86: no recovery found in next year's budget note,19-20,Rachel Reeves
+5073,R04,3,"staffing overspend of £6,356.89: no recovery found in next year's budget note",19-20,Roger Gale
+5183,R04,3,"staffing overspend of £7,695.83: no recovery found in next year's budget note",19-20,Tracey Crouch
+5281,R04,3,"staffing overspend of £2,888.99: no recovery found in next year's budget note",18-19,Bob Blackman
+5369,R04,3,staffing overspend of £217.88: no recovery found in next year's budget note,18-19,David Warburton
+5391,R04,3,staffing overspend of £362.37: no recovery found in next year's budget note,18-19,Eleanor Smith
+5396,R04,3,staffing overspend of £25.49: no recovery found in next year's budget note,18-19,Emily Thornberry
+5435,R04,3,staffing overspend of £425.14: no recovery found in next year's budget note,18-19,Graham Jones
+5488,R04,3,staffing overspend of £771.48: no recovery found in next year's budget note,18-19,James Gray
+5583,R04,3,"staffing overspend of £2,663.55: no recovery found in next year's budget note",18-19,Layla Moran
+5611,R04,3,staffing overspend of £255.40: no recovery found in next year's budget note,18-19,Margaret Beckett
+5835,R04,3,staffing overspend of £248.52: no recovery found in next year's budget note,18-19,Therese Coffey
+6175,R04,3,staffing overspend of £98.54: no recovery found in next year's budget note,17-18,Ian Blackford
+6928,R04,3,staffing overspend of £52.67: no recovery found in next year's budget note,16-17,Jim Shannon
+7605,R04,3,"staffing overspend of £2,679.29: no recovery found in next year's budget note",15-16,Henry Bellingham
+8194,R04,3,"staffing overspend of £2,041.03: no recovery found in next year's budget note",14-15,Bob Blackman
+8196,R04,3,staffing overspend of £311.20: no recovery found in next year's budget note,14-15,Bob Russell
+8264,R04,3,staffing overspend of £19.99: no recovery found in next year's budget note,14-15,David Lammy
+8280,R04,3,"staffing overspend of £7,702.98: no recovery found in next year's budget note",14-15,Debbie Abrahams
+8339,R04,3,staffing overspend of £120.96: no recovery found in next year's budget note,14-15,Geraint Davies
+8436,R04,3,staffing overspend of £485.47: no recovery found in next year's budget note,14-15,Jim Shannon
+8450,R04,3,staffing overspend of £299.59: no recovery found in next year's budget note,14-15,John Hemming
+8487,R04,3,staffing overspend of £795.37: no recovery found in next year's budget note,14-15,Karl Turner
+8507,R04,3,staffing overspend of £979.00: no recovery found in next year's budget note,14-15,Lilian Greenwood
+8601,R04,3,staffing overspend of £178.38: no recovery found in next year's budget note,14-15,Nicky Morgan
+8682,R04,3,"staffing overspend of £2,860.69: no recovery found in next year's budget note",14-15,Sandra Osborne
+8694,R04,3,"staffing overspend of £1,703.58: no recovery found in next year's budget note",14-15,Siân James
+8805,R04,2,"staffing overspend of £726.24: recovered £1,223.34, not £726.24",13-14,Andrew Rosindell
+8846,R04,2,"staffing overspend of £4,994.13: recovered £5,054.13, not £4,994.13",13-14,Bob Blackman
+9133,R04,2,"staffing overspend of £1,501.22: recovered £845.05, not £1,501.22",13-14,Julie Hilling
+9137,R04,2,"staffing overspend of £8,110.32: recovered £9,016.40, not £8,110.32",13-14,Karen Buck
+9159,R04,3,staffing overspend of £623.41: no recovery found in next year's budget note,13-14,Liam Fox
+9242,R04,3,staffing overspend of £580.03: no recovery found in next year's budget note,13-14,Nia Griffith
+9277,R04,3,staffing overspend of £759.69: no recovery found in next year's budget note,13-14,Paul Farrelly
+9281,R04,2,"staffing overspend of £10,740.11: recovered £14,592.49, not £10,740.11",13-14,Paul Maynard
+9288,R04,2,"staffing overspend of £102.13: recovered £374.13, not £102.13",13-14,Peter Bone
+9301,R04,3,staffing overspend of £274.74: no recovery found in next year's budget note,13-14,Rachel Reeves
+9320,R04,3,"staffing overspend of £1,206.44: no recovery found in next year's budget note",13-14,Robert Walter
+9324,R04,3,"staffing overspend of £1,914.29: no recovery found in next year's budget note",13-14,Roger Godsiff
+9344,R04,3,staffing overspend of £170.84: no recovery found in next year's budget note,13-14,Sharon Hodgson
+9345,R04,3,staffing overspend of £239.71: no recovery found in next year's budget note,13-14,Shaun Woodward
+9368,R04,3,"staffing overspend of £3,134.90: no recovery found in next year's budget note",13-14,Stephen Metcalfe
+9388,R04,3,"staffing overspend of £6,537.28: no recovery found in next year's budget note",13-14,Tessa Munt
+2130,R04,3,accom overspend of £226.44: no recovery found in next year's budget note,23-24,Matt Warman
+3091,R04,3,"accom overspend of £3,027.54: no recovery found in next year's budget note",21-22,Ben Wallace
+3865,R04,3,accom overspend of £68.26: no recovery found in next year's budget note,20-21,Dehenna Davison
+3963,R04,3,accom overspend of £240.19: no recovery found in next year's budget note,20-21,Ian Levy
+4699,R04,3,accom overspend of £607.54: no recovery found in next year's budget note,19-20,Henry Bellingham
+5121,R04,3,"accom overspend of £1,094.03: no recovery found in next year's budget note",19-20,Simon Hoare
+5255,R04,3,"accom overspend of £1,191.84: no recovery found in next year's budget note",18-19,Ann Clwyd
+5258,R04,3,accom overspend of £514.30: no recovery found in next year's budget note,18-19,Anna Soubry
+5312,R04,3,accom overspend of £288.77: no recovery found in next year's budget note,18-19,Chris Law
+5604,R04,3,accom overspend of £111.30: no recovery found in next year's budget note,18-19,Luke Hall
+5611,R04,3,"accom overspend of £1,028.26: no recovery found in next year's budget note",18-19,Margaret Beckett
+5618,R04,3,accom overspend of £313.30: no recovery found in next year's budget note,18-19,Marie Rimmer
+5835,R04,3,accom overspend of £95.86: no recovery found in next year's budget note,18-19,Therese Coffey
+6295,R04,3,accom overspend of £797.14: no recovery found in next year's budget note,17-18,Kirstene Hair
+6396,R04,3,"accom overspend of £1,001.88: no recovery found in next year's budget note",17-18,Natalie McGarry
+6508,R04,3,accom overspend of £276.72: no recovery found in next year's budget note,17-18,Rosie Duffield
+6535,R04,3,accom overspend of £742.01: no recovery found in next year's budget note,17-18,Simon Danczuk
+6582,R04,3,accom overspend of £67.14: no recovery found in next year's budget note,17-18,Therese Coffey
+6668,R04,3,"accom overspend of £1,035.00: no recovery found in next year's budget note",16-17,Angela Smith
+7125,R04,3,accom overspend of £670.76: no recovery found in next year's budget note,16-17,Paul Monaghan
+7206,R04,3,"accom overspend of £2,160.31: no recovery found in next year's budget note",16-17,Simon Danczuk
+7360,R04,3,accom overspend of £152.32: no recovery found in next year's budget note,15-16,Anne Morris
+7396,R04,3,"accom overspend of £1,682.83: no recovery found in next year's budget note",15-16,Caroline Nokes
+7424,R04,3,accom overspend of £901.67: no recovery found in next year's budget note,15-16,Chris Stephens
+7644,R04,3,accom overspend of £182.50: no recovery found in next year's budget note,15-16,James Davies
+8187,R04,3,accom overspend of £432.18: no recovery found in next year's budget note,14-15,Ben Gummer
+8382,R04,3,accom overspend of £78.70: no recovery found in next year's budget note,14-15,Hugh Robertson
+8397,R04,3,accom overspend of £69.70: no recovery found in next year's budget note,14-15,Ian Murray
+8398,R04,3,"accom overspend of £3,113.29: MP said they would repay; not visible in this data",14-15,Ian Paisley
+8559,R04,3,accom overspend of £121.00: no recovery found in next year's budget note,14-15,Meg Munn
+8781,R04,3,"accom overspend of £1,081.60: no recovery found in next year's budget note",13-14,Alec Shelbrooke
+8783,R04,3,accom overspend of £238.27: no recovery found in next year's budget note,13-14,Alison McGovern
+8871,R04,3,accom overspend of £259.04: no recovery found in next year's budget note,13-14,Chris Evans
+8876,R04,2,"accom overspend of £1,867.97: recovered £2,873.43, not £1,867.97",13-14,Chris Pincher
+8899,R04,3,"accom overspend of £5,567.38: no recovery found in next year's budget note",13-14,Daniel Poulter
+8933,R04,3,"accom overspend of £1,349.42: MP said they would repay; not visible in this data",13-14,Dawn Primarolo
+8944,R04,3,accom overspend of £342.11: no recovery found in next year's budget note,13-14,Douglas Carswell
+9022,R04,3,accom overspend of £109.83: no recovery found in next year's budget note,13-14,Guy Opperman
+9031,R04,3,accom overspend of £695.78: no recovery found in next year's budget note,13-14,Henry Bellingham
+9035,R04,2,"accom overspend of £612.66: recovered £1,713.06, not £612.66",13-14,Hugh Robertson
+9047,R04,2,"accom overspend of £844.71: recovered £1,045.87, not £844.71",13-14,Ian Liddell-Grainger
+9051,R04,2,"accom overspend of £1,193.67: recovered £1,845.09, not £1,193.67",13-14,Ian Paisley
+9073,R04,3,accom overspend of £203.75: no recovery found in next year's budget note,13-14,Jenny Willott
+9131,R04,3,accom overspend of £96.20: no recovery found in next year's budget note,13-14,Julian Sturdy
+9156,R04,2,"accom overspend of £1,677.50: recovered £1,857.74, not £1,677.50",13-14,Laurence Robertson
+9176,R04,3,"accom overspend of £1,414.77: no recovery found in next year's budget note",13-14,Marcus Jones
+9197,R04,2,"accom overspend of £2,705.64: recovered £5,663.80, not £2,705.64",13-14,Mark Pritchard
+9208,R04,3,accom overspend of £123.32: no recovery found in next year's budget note,13-14,Mary Glindon
+9268,R04,3,accom overspend of £663.82: no recovery found in next year's budget note,13-14,Pamela Nash
+9290,R04,2,"accom overspend of £66.02: recovered £2,976.59, not £66.02",13-14,Peter Hain
+9301,R04,3,accom overspend of £323.42: no recovery found in next year's budget note,13-14,Rachel Reeves
+9407,R04,3,"accom overspend of £2,115.04: no recovery found in next year's budget note",13-14,Tracey Crouch
+5822,R05,2,overspent a capped budget in 2 different years,18-19,Stuart Andrew
+6000,R05,2,overspent a capped budget in 2 different years,17-18,Chris Stephens
+6177,R05,2,overspent a capped budget in 2 different years,17-18,Ian Liddell-Grainger
+6180,R05,2,overspent a capped budget in 3 different years,17-18,Ian Murray
+6221,R05,2,overspent a capped budget in 4 different years,17-18,Jim Shannon
+6528,R05,2,overspent a capped budget in 2 different years,17-18,Seema Malhotra
+7080,R05,2,overspent a capped budget in 2 different years,16-17,Natalie McGarry
+8187,R05,2,overspent a capped budget in 2 different years,14-15,Ben Gummer
+8195,R05,2,overspent a capped budget in 2 different years,14-15,Bob Neill
+8267,R05,2,overspent a capped budget in 2 different years,14-15,David Morris
+8397,R05,2,overspent a capped budget in 3 different years,14-15,Ian Murray
+8398,R05,2,overspent a capped budget in 2 different years,14-15,Ian Paisley
+8450,R05,2,overspent a capped budget in 2 different years,14-15,John Hemming
+8466,R05,2,overspent a capped budget in 2 different years,14-15,Jon Cruddas
+8687,R05,2,overspent a capped budget in 2 different years,14-15,Seema Malhotra
+8729,R05,2,overspent a capped budget in 2 different years,14-15,Stuart Andrew
+8734,R05,2,overspent a capped budget in 2 different years,14-15,Tessa Munt
+8839,R05,2,overspent a capped budget in 2 different years,13-14,Ben Gummer
+8921,R05,2,overspent a capped budget in 2 different years,13-14,David Morris
+8957,R05,2,overspent a capped budget in 2 different years,13-14,Emily Thornberry
+9050,R05,2,overspent a capped budget in 3 different years,13-14,Ian Murray
+9051,R05,2,overspent a capped budget in 2 different years,13-14,Ian Paisley
+9089,R05,2,overspent a capped budget in 4 different years,13-14,Jim Shannon
+9103,R05,2,overspent a capped budget in 2 different years,13-14,John Hemming
+9119,R05,2,overspent a capped budget in 2 different years,13-14,Jon Cruddas
+9348,R05,2,overspent a capped budget in 2 different years,13-14,Siân James
+9350,R05,2,overspent a capped budget in 3 different years,13-14,Simon Danczuk
+9388,R05,2,overspent a capped budget in 2 different years,13-14,Tessa Munt
+4596,R05,2,overspent a capped budget in 2 different years,19-20,David Warburton
+5043,R05,2,overspent a capped budget in 2 different years,19-20,Rachel Reeves
+5183,R05,2,overspent a capped budget in 2 different years,19-20,Tracey Crouch
+5281,R05,2,overspent a capped budget in 3 different years,18-19,Bob Blackman
+5369,R05,2,overspent a capped budget in 2 different years,18-19,David Warburton
+5396,R05,2,overspent a capped budget in 2 different years,18-19,Emily Thornberry
+5435,R05,2,overspent a capped budget in 2 different years,18-19,Graham Jones
+5835,R05,2,overspent a capped budget in 2 different years,18-19,Therese Coffey
+6928,R05,2,overspent a capped budget in 4 different years,16-17,Jim Shannon
+7605,R05,2,overspent a capped budget in 3 different years,15-16,Henry Bellingham
+8194,R05,2,overspent a capped budget in 3 different years,14-15,Bob Blackman
+8196,R05,2,overspent a capped budget in 2 different years,14-15,Bob Russell
+8436,R05,2,overspent a capped budget in 4 different years,14-15,Jim Shannon
+8487,R05,2,overspent a capped budget in 2 different years,14-15,Karl Turner
+8507,R05,2,overspent a capped budget in 2 different years,14-15,Lilian Greenwood
+8694,R05,2,overspent a capped budget in 2 different years,14-15,Siân James
+8846,R05,2,overspent a capped budget in 3 different years,13-14,Bob Blackman
+8847,R05,2,overspent a capped budget in 2 different years,13-14,Bob Neill
+8848,R05,2,overspent a capped budget in 2 different years,13-14,Bob Russell
+9140,R05,2,overspent a capped budget in 2 different years,13-14,Karl Turner
+9160,R05,2,overspent a capped budget in 2 different years,13-14,Lilian Greenwood
+9301,R05,2,overspent a capped budget in 2 different years,13-14,Rachel Reeves
+4699,R05,2,overspent a capped budget in 3 different years,19-20,Henry Bellingham
+6396,R05,2,overspent a capped budget in 2 different years,17-18,Natalie McGarry
+6535,R05,2,overspent a capped budget in 3 different years,17-18,Simon Danczuk
+6582,R05,2,overspent a capped budget in 2 different years,17-18,Therese Coffey
+7206,R05,2,overspent a capped budget in 3 different years,16-17,Simon Danczuk
+7424,R05,2,overspent a capped budget in 2 different years,15-16,Chris Stephens
+8382,R05,2,overspent a capped budget in 2 different years,14-15,Hugh Robertson
+9009,R05,2,overspent a capped budget in 2 different years,13-14,Graham Jones
+9031,R05,2,overspent a capped budget in 3 different years,13-14,Henry Bellingham
+9035,R05,2,overspent a capped budget in 2 different years,13-14,Hugh Robertson
+9047,R05,2,overspent a capped budget in 2 different years,13-14,Ian Liddell-Grainger
+9407,R05,2,overspent a capped budget in 2 different years,13-14,Tracey Crouch
+155,R06,3,"other (miscellaneous) costs are an exact multiple of £1,000: £1,000.00",25-26,Connor Rand
+879,R06,3,"other (miscellaneous) costs are an exact multiple of £1,000: £5,000.00",24-25,Chris Murray
+1430,R06,3,"other (miscellaneous) costs are an exact multiple of £1,000: £3,000.00",24-25,Oliver Ryan
+3801,R06,3,"other (miscellaneous) costs are an exact multiple of £1,000: £2,000.00",20-21,Chris Law
+8290,R06,3,"other (miscellaneous) costs are an exact multiple of £1,000: £2,000.00",14-15,Douglas Carswell
+8452,R06,3,"other (miscellaneous) costs are an exact multiple of £1,000: £1,000.00",14-15,John Leech
+11055,R06,3,"other (miscellaneous) costs are an exact multiple of £1,000: £2,000.00",10-11,Jim Murphy
+147,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £7,800.00",25-26,Claire Hughes
+263,R06,3,other (miscellaneous) costs are an exact multiple of £100: £500.00,25-26,Helen Maguire
+409,R06,3,other (miscellaneous) costs are an exact multiple of £100: £700.00,25-26,Lilian Greenwood
+634,R06,3,other (miscellaneous) costs are an exact multiple of £100: £400.00,25-26,Steve Darling
+656,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £1,500.00",25-26,Tom Morrison
+812,R06,3,other (miscellaneous) costs are an exact multiple of £100: £600.00,24-25,Ben Spencer
+994,R06,3,other (miscellaneous) costs are an exact multiple of £100: £600.00,24-25,Emma Reynolds
+1029,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £2,700.00",24-25,Gerald Jones
+1032,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £8,400.00",24-25,Gill Furniss
+1647,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £1,500.00",24-25,Tom Collins
+2279,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £1,600.00",23-24,Shaun Bailey
+2666,R06,3,other (miscellaneous) costs are an exact multiple of £100: £700.00,22-23,John Baron
+2907,R06,3,other (miscellaneous) costs are an exact multiple of £100: £400.00,22-23,Robin Walker
+3073,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £1,700.00",21-22,Anne Morris
+3108,R06,3,other (miscellaneous) costs are an exact multiple of £100: £200.00,21-22,Carol Monaghan
+3338,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £1,800.00",21-22,John Nicolson
+3449,R06,3,other (miscellaneous) costs are an exact multiple of £100: £100.00,21-22,Martyn Day
+3456,R06,3,other (miscellaneous) costs are an exact multiple of £100: £200.00,21-22,Matt Western
+3577,R06,3,other (miscellaneous) costs are an exact multiple of £100: £800.00,21-22,Rosena Allin-Khan
+3828,R06,3,other (miscellaneous) costs are an exact multiple of £100: £100.00,20-21,Craig Whittaker
+3914,R06,3,other (miscellaneous) costs are an exact multiple of £100: £300.00,20-21,Gavin Newlands
+4260,R06,3,other (miscellaneous) costs are an exact multiple of £100: £200.00,20-21,Richard Burden
+4277,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £5,200.00",20-21,Robert Syms
+4433,R06,3,other (miscellaneous) costs are an exact multiple of £100: £900.00,19-20,Andrea Jenkyns
+4488,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £6,300.00",19-20,Bill Grant
+4786,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £43,200.00",19-20,John Mann
+4846,R06,3,other (miscellaneous) costs are an exact multiple of £100: £300.00,19-20,Kieran Mullan
+5157,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £6,300.00",19-20,Susan Jones
+5188,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £32,100.00",19-20,Vernon Coaker
+5206,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £4,200.00",19-20,Zac Goldsmith
+5445,R06,3,other (miscellaneous) costs are an exact multiple of £100: £500.00,18-19,Guy Opperman
+5561,R06,3,other (miscellaneous) costs are an exact multiple of £100: £300.00,18-19,Kate Osamor
+6094,R06,3,other (miscellaneous) costs are an exact multiple of £100: £100.00,17-18,Emma Little-Pengelly
+6392,R06,3,other (miscellaneous) costs are an exact multiple of £100: £200.00,17-18,Mims Davies
+6397,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £4,200.00",17-18,Natascha Engel
+6473,R06,3,other (miscellaneous) costs are an exact multiple of £100: £500.00,17-18,Rachel Reeves
+6925,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £1,200.00",16-17,Jim Dowd
+7059,R06,3,other (miscellaneous) costs are an exact multiple of £100: £300.00,16-17,Mhairi Black
+7125,R06,3,other (miscellaneous) costs are an exact multiple of £100: £900.00,16-17,Paul Monaghan
+7258,R06,3,other (miscellaneous) costs are an exact multiple of £100: £500.00,16-17,Tom Watson
+7551,R06,3,other (miscellaneous) costs are an exact multiple of £100: £100.00,15-16,George Eustice
+7564,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £1,300.00",15-16,Gerry Sutcliffe
+7754,R06,3,other (miscellaneous) costs are an exact multiple of £100: £200.00,15-16,Kevin Brennan
+7826,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £3,300.00",15-16,Martin Horwood
+8095,R06,3,other (miscellaneous) costs are an exact multiple of £100: £300.00,15-16,Vernon Coaker
+8175,R06,3,other (miscellaneous) costs are an exact multiple of £100: £700.00,14-15,Anne Begg
+8237,R06,3,other (miscellaneous) costs are an exact multiple of £100: £300.00,14-15,Crispin Blunt
+9285,R06,3,other (miscellaneous) costs are an exact multiple of £100: £400.00,13-14,Penny Mordaunt
+9660,R06,3,other (miscellaneous) costs are an exact multiple of £100: £300.00,12-13,Graeme Morrice
+10837,R06,3,"other (miscellaneous) costs are an exact multiple of £100: £1,700.00",10-11,Chris Bryant
+7922,R06,3,"office costs are an exact multiple of £1,000 (and not the budget): £12,000.00",15-16,Paul Maskey
+8625,R06,3,"office costs are an exact multiple of £1,000 (and not the budget): £12,000.00",14-15,Paul Maskey
+2357,R07,3,"staffing spend £220,613.59 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Aaron Bell
+2373,R07,3,"staffing spend £218,824.18 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Alex Sobel
+2383,R07,3,"staffing spend £221,359.03 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Alyn Smith
+2395,R07,3,"staffing spend £215,742.68 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Andrew Mitchell
+2438,R07,3,"staffing spend £215,933.66 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Bim Afolami
+2447,R07,3,"staffing spend £221,012.89 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Bridget Phillipson
+2453,R07,3,"staffing spend £216,352.60 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Caroline Lucas
+2455,R07,3,"staffing spend £219,483.59 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Carolyn Harris
+2456,R07,3,"staffing spend £217,537.91 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Cat Smith
+2460,R07,3,"staffing spend £215,928.24 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Charlotte Nichols
+2464,R07,3,"staffing spend £221,580.68 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Chris Bryant
+2491,R07,3,"staffing spend £219,805.82 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Colum Eastwood
+2504,R07,3,"staffing spend £221,058.39 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Dan Carden
+2520,R07,3,"staffing spend £217,788.65 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,David Linden
+2525,R07,3,"staffing spend £220,167.90 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,David Warburton
+2539,R07,3,"staffing spend £216,470.25 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Drew Hendry
+2557,R07,3,"staffing spend £216,347.82 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Fay Jones
+2584,R07,3,"staffing spend £218,091.65 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Gill Furniss
+2590,R07,3,"staffing spend £216,409.71 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Grahame Morris
+2616,R07,3,"staffing spend £219,699.27 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Ian Lavery
+2633,R07,3,"staffing spend £221,149.34 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,James Daly
+2671,R07,3,"staffing spend £221,738.76 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,John Healey
+2698,R07,3,"staffing spend £218,419.52 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Julie Elliott
+2709,R07,3,"staffing spend £220,965.86 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Kate Kniveton
+2711,R07,3,"staffing spend £220,629.84 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Kate Osborne
+2716,R07,3,"staffing spend £216,284.68 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Kenny MacAskill
+2722,R07,3,"staffing spend £221,700.11 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Khalid Mahmood
+2738,R07,3,"staffing spend £221,541.17 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Liam Byrne
+2747,R07,3,"staffing spend £221,713.69 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Lloyd Russell-Moyle
+2752,R07,3,"staffing spend £217,063.80 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Lucy Powell
+2766,R07,3,"staffing spend £219,387.54 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Maria Eagle
+2771,R07,3,"staffing spend £218,536.06 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Mark Fletcher
+2786,R07,3,"staffing spend £218,374.16 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Martyn Day
+2793,R07,3,"staffing spend £220,066.69 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Matt Western
+2802,R07,3,"staffing spend £221,388.23 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Michael Gove
+2806,R07,3,"staffing spend £221,750.00 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Mick Whitley
+2827,R07,3,"staffing spend £217,283.15 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Neil O'Brien
+2829,R07,3,"staffing spend £218,505.85 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Nia Griffith
+2844,R07,3,"staffing spend £219,419.58 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Olivia Blake
+2849,R07,3,"staffing spend £216,034.32 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Patrick Grady
+2852,R07,3,"staffing spend £217,034.96 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Paul Bristow
+2857,R07,3,"staffing spend £220,489.86 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Paul Maynard
+2870,R07,3,"staffing spend £217,701.01 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Peter Kyle
+2878,R07,3,"staffing spend £221,375.35 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Rachael Maskell
+2881,R07,3,"staffing spend £218,568.05 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Rachel Reeves
+2888,R07,3,"staffing spend £221,398.51 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Richard Burgon
+2906,R07,3,"staffing spend £215,680.88 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Robin Millar
+2975,R07,3,"staffing spend £220,254.81 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Stuart McDonald
+2981,R07,3,"staffing spend £217,109.60 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Thangam Debbonaire
+2986,R07,3,"staffing spend £221,290.94 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Tim Farron
+2994,R07,3,"staffing spend £221,643.55 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Tommy Sheppard
+2996,R07,3,"staffing spend £221,379.40 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Tony Lloyd
+3014,R07,3,"staffing spend £221,500.31 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Yasmin Qureshi
+3015,R07,3,"staffing spend £218,707.14 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",22-23,Yvette Cooper
+3022,R07,4,"staffing spend £203,527.30 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Afzal Khan
+3031,R07,4,"staffing spend £200,929.61 is 1.18× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Alex Cunningham
+3034,R07,4,"staffing spend £201,677.17 is 1.19× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Alex Sobel
+3060,R07,4,"staffing spend £200,558.96 is 1.18× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Andrew Selous
+3104,R07,4,"staffing spend £204,062.13 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Brendan Clarke-Smith
+3112,R07,4,"staffing spend £198,602.30 is 1.17× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Caroline Lucas
+3114,R07,4,"staffing spend £204,195.08 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Carolyn Harris
+3143,R07,4,"staffing spend £202,218.56 is 1.19× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Christopher Elmore
+3151,R07,4,"staffing spend £204,300.00 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Colum Eastwood
+3163,R07,4,"staffing spend £197,744.63 is 1.17× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Damien Moore
+3164,R07,4,"staffing spend £201,804.77 is 1.19× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Dan Carden
+3165,R07,4,"staffing spend £202,089.53 is 1.19× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Dan Jarvis
+3167,R07,4,"staffing spend £196,347.17 is 1.16× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Daniel Poulter
+3181,R07,4,"staffing spend £196,300.12 is 1.16× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,David Linden
+3186,R07,4,"staffing spend £204,084.54 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,David Warburton
+3190,R07,4,"staffing spend £198,067.81 is 1.17× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Dehenna Davison
+3214,R07,4,"staffing spend £200,046.08 is 1.18× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Emma Hardy
+3240,R07,4,"staffing spend £201,569.02 is 1.19× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,George Freeman
+3245,R07,4,"staffing spend £198,622.14 is 1.17× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Gill Furniss
+3246,R07,4,"staffing spend £203,755.29 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Gillian Keegan
+3251,R07,4,"staffing spend £201,586.01 is 1.19× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Grahame Morris
+3258,R07,4,"staffing spend £199,496.50 is 1.18× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Guy Opperman
+3259,R07,4,"staffing spend £202,571.64 is 1.19× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Hannah Bardell
+3275,R07,4,"staffing spend £197,057.61 is 1.16× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Ian Blackford
+3277,R07,4,"staffing spend £195,683.41 is 1.15× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Ian Lavery
+3314,R07,4,"staffing spend £203,066.02 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Jeremy Hunt
+3330,R07,4,"staffing spend £201,685.43 is 1.19× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,John Finucane
+3333,R07,4,"staffing spend £200,573.81 is 1.18× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,John Healey
+3347,R07,4,"staffing spend £195,787.31 is 1.15× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Jon Trickett
+3398,R07,4,"staffing spend £198,870.14 is 1.17× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Lee Rowley
+3403,R07,4,"staffing spend £200,679.96 is 1.18× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Lilian Greenwood
+3409,R07,4,"staffing spend £199,813.12 is 1.18× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Liz Twist
+3410,R07,4,"staffing spend £203,367.00 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Lloyd Russell-Moyle
+3418,R07,4,"staffing spend £202,005.82 is 1.19× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Luke Pollard
+3439,R07,4,"staffing spend £197,847.78 is 1.17× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Mark Jenkinson
+3440,R07,4,"staffing spend £202,360.40 is 1.19× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Mark Logan
+3456,R07,4,"staffing spend £201,129.70 is 1.19× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Matt Western
+3465,R07,4,"staffing spend £203,708.03 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Michael Gove
+3469,R07,4,"staffing spend £195,298.10 is 1.15× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Mick Whitley
+3482,R07,4,"staffing spend £200,697.56 is 1.18× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Nadia Whittome
+3486,R07,4,"staffing spend £199,034.15 is 1.17× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Navendu Mishra
+3500,R07,4,"staffing spend £203,275.30 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Nicola Richards
+3508,R07,4,"staffing spend £204,137.60 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Olivia Blake
+3509,R07,4,"staffing spend £195,672.49 is 1.15× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Órfhlaith Begley
+3514,R07,4,"staffing spend £203,492.01 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Patrick Grady
+3518,R07,4,"staffing spend £199,344.75 is 1.18× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Paul Girvan
+3521,R07,4,"staffing spend £201,733.02 is 1.19× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Paul Maskey
+3545,R07,4,"staffing spend £200,451.10 is 1.18× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Rachael Maskell
+3548,R07,4,"staffing spend £204,193.26 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Rachel Reeves
+3556,R07,4,"staffing spend £204,038.22 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Richard Burgon
+3562,R07,4,"staffing spend £195,642.14 is 1.15× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Rishi Sunak
+3639,R07,4,"staffing spend £195,091.60 is 1.15× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Stuart Andrew
+3651,R07,4,"staffing spend £201,794.87 is 1.19× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Tim Farron
+3660,R07,4,"staffing spend £204,299.80 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Tommy Sheppard
+3662,R07,4,"staffing spend £195,226.30 is 1.15× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Tony Lloyd
+3665,R07,4,"staffing spend £203,341.89 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Trudy Harrison
+3681,R07,4,"staffing spend £201,404.01 is 1.19× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Yasmin Qureshi
+3682,R07,4,"staffing spend £203,316.58 is 1.20× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",21-22,Yvette Cooper
+3775,R07,4,"staffing spend £193,835.28 is 1.20× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Bridget Phillipson
+3781,R07,4,"staffing spend £190,208.37 is 1.17× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Caroline Lucas
+3792,R07,4,"staffing spend £188,531.43 is 1.16× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Chinyelu Onwurah
+3843,R07,4,"staffing spend £188,961.90 is 1.17× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Darren Henry
+3848,R07,4,"staffing spend £188,332.16 is 1.16× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,David Davies
+3858,R07,4,"staffing spend £193,675.46 is 1.20× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,David Mundell
+3870,R07,4,"staffing spend £188,650.76 is 1.16× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Diana Johnson
+3882,R07,4,"staffing spend £192,790.37 is 1.19× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Edward Timpson
+3962,R07,4,"staffing spend £188,701.82 is 1.17× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Ian Lavery
+3973,R07,4,"staffing spend £193,118.82 is 1.19× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Jack Dromey
+3974,R07,4,"staffing spend £189,497.96 is 1.17× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Jack Lopresti
+3982,R07,4,"staffing spend £186,781.11 is 1.15× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,James Daly
+3999,R07,4,"staffing spend £186,639.28 is 1.15× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Jeff Smith
+4022,R07,4,"staffing spend £188,418.27 is 1.16× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,John Healey
+4028,R07,4,"staffing spend £193,027.23 is 1.19× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,John Penrose
+4036,R07,4,"staffing spend £191,049.99 is 1.18× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Jon Trickett
+4077,R07,4,"staffing spend £203,900.18 is 1.26× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Khalid Mahmood
+4083,R07,4,"staffing spend £192,906.09 is 1.19× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Kit Malthouse
+4092,R07,4,"staffing spend £190,337.00 is 1.18× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Lee Rowley
+4105,R07,4,"staffing spend £190,318.03 is 1.17× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Lloyd Russell-Moyle
+4148,R07,4,"staffing spend £189,032.60 is 1.17× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Martyn Day
+4155,R07,4,"staffing spend £192,045.12 is 1.19× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Matt Western
+4162,R07,4,"staffing spend £190,012.89 is 1.17× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Mhairi Black
+4182,R07,4,"staffing spend £190,478.82 is 1.18× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Nadia Whittome
+4212,R07,4,"staffing spend £193,205.38 is 1.19× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Owen Paterson
+4217,R07,4,"staffing spend £191,785.15 is 1.18× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Patrick Grady
+4221,R07,4,"staffing spend £188,004.15 is 1.16× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Paul Girvan
+4236,R07,4,"staffing spend £187,422.59 is 1.16× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Peter Bottomley
+4250,R07,4,"staffing spend £187,031.04 is 1.15× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Rachael Maskell
+4253,R07,4,"staffing spend £192,264.40 is 1.19× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Rachel Reeves
+4358,R07,4,"staffing spend £190,579.98 is 1.18× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Thangam Debbonaire
+4373,R07,4,"staffing spend £189,423.23 is 1.17× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Tommy Sheppard
+4374,R07,4,"staffing spend £186,441.36 is 1.15× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Tonia Antoniazzi
+4377,R07,4,"staffing spend £193,950.95 is 1.20× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Tracy Brabin
+4394,R07,4,"staffing spend £193,699.36 is 1.20× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Yasmin Qureshi
+4395,R07,4,"staffing spend £190,629.16 is 1.18× the median of 493 non-london-area peers (£161,972.89); the budget note records an uplift",20-21,Yvette Cooper
+4591,R07,4,"staffing spend £168,309.42 is 1.17× the median of 390 non-london-area peers (£144,459.48); the budget note records an uplift",19-20,David Mundell
+6291,R07,4,"staffing spend £161,297.03 is 1.19× the median of 427 non-london-area peers (£135,926.56); the budget note records an uplift",17-18,Kevin Foster
+6716,R07,4,"staffing spend £154,563.12 is 1.15× the median of 486 non-london-area peers (£134,209.80); the budget note records an uplift",16-17,Charlie Elphicke
+6784,R07,4,"staffing spend £170,316.05 is 1.19× the median of 94 london-area peers (£142,816.42); the budget note records an uplift",16-17,Dawn Butler
+6940,R07,4,"staffing spend £156,513.53 is 1.17× the median of 486 non-london-area peers (£134,209.80); the budget note records an uplift",16-17,John Healey
+7006,R07,4,"staffing spend £163,369.81 is 1.22× the median of 486 non-london-area peers (£134,209.80); the budget note records an uplift",16-17,Lisa Nandy
+7369,R07,4,"staffing spend £150,678.21 is 1.15× the median of 342 non-london-area peers (£130,472.71); the budget note records an uplift",15-16,Ben Gummer
+7528,R07,4,"staffing spend £161,655.87 is 1.24× the median of 342 non-london-area peers (£130,472.71); the budget note records an uplift",15-16,Fabian Hamilton
+7675,R07,4,"staffing spend £167,550.58 is 1.28× the median of 342 non-london-area peers (£130,472.71); the budget note records an uplift",15-16,Jim Shannon
+8230,R07,4,"staffing spend £169,469.94 is 1.20× the median of 96 london-area peers (£141,314.80); the budget note records an uplift",14-15,Chuka Umunna
+8366,R07,4,"staffing spend £156,459.47 is 1.20× the median of 546 non-london-area peers (£130,762.55); the budget note records an uplift",14-15,Gregory Barker
+8436,R07,3,"staffing spend £160,438.31 is 1.23× the median of 546 non-london-area peers (£130,762.55); also over its budget",14-15,Jim Shannon
+8442,R07,4,"staffing spend £152,420.59 is 1.17× the median of 546 non-london-area peers (£130,762.55); the budget note records an uplift",14-15,Joe Benton
+8527,R07,4,"staffing spend £152,700.64 is 1.17× the median of 546 non-london-area peers (£130,762.55); the budget note records an uplift",14-15,Margaret Ritchie
+8624,R07,4,"staffing spend £156,548.09 is 1.20× the median of 546 non-london-area peers (£130,762.55); the budget note records an uplift",14-15,Paul Flynn
+8670,R07,4,"staffing spend £153,198.17 is 1.17× the median of 546 non-london-area peers (£130,762.55); the budget note records an uplift",14-15,Roger Godsiff
+8682,R07,3,"staffing spend £163,571.46 is 1.25× the median of 546 non-london-area peers (£130,762.55); also over its budget",14-15,Sandra Osborne
+8683,R07,4,"staffing spend £154,597.47 is 1.18× the median of 546 non-london-area peers (£130,762.55); the budget note records an uplift",14-15,Sarah Champion
+8883,R07,4,"staffing spend £173,937.76 is 1.28× the median of 92 london-area peers (£135,796.33); the budget note records an uplift",13-14,Chuka Umunna
+8900,R07,3,"staffing spend £157,083.38 is 1.24× the median of 555 non-london-area peers (£126,648.87); also over its budget",13-14,Danny Alexander
+8925,R07,3,"staffing spend £167,799.63 is 1.32× the median of 555 non-london-area peers (£126,648.87); also over its budget",13-14,David Ruffley
+8986,R07,4,"staffing spend £145,848.52 is 1.15× the median of 555 non-london-area peers (£126,648.87); the budget note records an uplift",13-14,George Galloway
+8997,R07,4,"staffing spend £164,268.42 is 1.21× the median of 92 london-area peers (£135,796.33); the budget note records an uplift",13-14,Glenda Jackson
+9126,R07,4,"staffing spend £146,186.10 is 1.15× the median of 555 non-london-area peers (£126,648.87); the budget note records an uplift",13-14,Jonathan Reynolds
+9137,R07,3,"staffing spend £156,177.15 is 1.15× the median of 92 london-area peers (£135,796.33); also over its budget",13-14,Karen Buck
+9145,R07,4,"staffing spend £146,489.73 is 1.16× the median of 555 non-london-area peers (£126,648.87); the budget note records an uplift",13-14,Keith Vaz
+9240,R07,4,"staffing spend £147,521.83 is 1.16× the median of 555 non-london-area peers (£126,648.87); the budget note records an uplift",13-14,Neil Carmichael
+9242,R07,3,"staffing spend £147,919.78 is 1.17× the median of 555 non-london-area peers (£126,648.87); also over its budget",13-14,Nia Griffith
+9281,R07,3,"staffing spend £147,940.11 is 1.17× the median of 555 non-london-area peers (£126,648.87); also over its budget",13-14,Paul Maynard
+9290,R07,3,"staffing spend £150,612.20 is 1.19× the median of 555 non-london-area peers (£126,648.87); also over its budget",13-14,Peter Hain
+9324,R07,3,"staffing spend £154,765.99 is 1.22× the median of 555 non-london-area peers (£126,648.87); also over its budget",13-14,Roger Godsiff
+9387,R07,4,"staffing spend £170,894.87 is 1.26× the median of 92 london-area peers (£135,796.33); the budget note records an uplift",13-14,Tessa Jowell
+823,R08,3,"budget note says london area, but IPSA lists Bromley and Chislehurst BC as non-london area",24-25,Bob Neill
+825,R08,3,"budget note says london area, but IPSA lists Beckenham BC as non-london area",24-25,Bob Stewart
+999,R08,3,"budget note says london area, but IPSA lists Kensington BC as non-london area",24-25,Felicity Buchan
+1057,R08,3,"budget note says london area, but IPSA lists Camberwell and Peckham BC as non-london area",24-25,Harriet Harman
+1217,R08,3,"budget note says london area, but IPSA lists Westminster North BC as non-london area",24-25,Karen Buck
+1308,R08,3,"budget note says london area, but IPSA lists West Ham BC as non-london area",24-25,Lyn Brown
+1408,R08,3,"budget note says non-london area, but IPSA lists Epping Forest CC as london area",24-25,Neil Hudson
+1445,R08,3,"budget note says london area, but IPSA lists Mole Valley CC as non-london area",24-25,Paul Beresford
+8905,R08,3,"budget note says non-london area, but the office budget £25,350.00 is the standard London-area amount",13-14,David Burrowes
+9119,R08,3,"budget note says non-london area, but the office budget £25,350.00 is the standard London-area amount",13-14,Jon Cruddas
+9399,R08,3,"budget note says non-london area, but the office budget £25,350.00 is the standard London-area amount",13-14,Tom Brake
+1408,R09,3,"London-area MP with accommodation spend of £7,966.90",24-25,Neil Hudson
+4494,R09,3,London-area MP with accommodation spend of £120.00,19-20,Bob Stewart
+8718,R09,3,London-area MP with accommodation spend of £96.16,14-15,Stephen Pound
+9317,R09,3,"London-area MP with accommodation spend of £5,222.00",13-14,Robert Halfon
+9332,R09,3,London-area MP with accommodation spend of £213.17,13-14,Sadiq Khan
+1902,R10,3,"London-area MP with travel £10,802.73, above the typical non-London MP (£8,839.26)",23-24,Gagan Mohindra
+2970,R10,3,"travel £65,442.18 is 8.07× the median of 525 peers (£8,109.47), robust z = 3.1",22-23,Steven Bonnar
+3229,R10,3,"London-area MP with travel £7,560.25, above the typical non-London MP (£5,969.11)",21-22,Gareth Johnson
+5409,R10,3,"London-area MP with travel £10,062.87, above the typical non-London MP (£8,240.62)",18-19,Gareth Johnson
+6221,R10,3,"travel £50,264.24 is 8.21× the median of 422 peers (£6,121.03), robust z = 3.2",17-18,Jim Shannon
+6636,R10,3,"travel £63,356.96 is 8.63× the median of 480 peers (£7,337.44), robust z = 3.2",16-17,Alex Salmond
+7307,R10,3,"travel £39,852.87 is 6.31× the median of 336 peers (£6,317.73), robust z = 3.2",15-16,Alistair Carmichael
+7347,R10,3,"travel £49,194.76 is 7.79× the median of 336 peers (£6,317.73), robust z = 3.6",15-16,Angus MacNeil
+7675,R10,3,"travel £42,980.36 is 6.80× the median of 336 peers (£6,317.73), robust z = 3.3",15-16,Jim Shannon
+8321,R10,3,"London-area MP with travel £8,667.20, above the typical non-London MP (£7,261.85)",14-15,Gareth Johnson
+8436,R10,3,"travel £51,459.21 is 7.09× the median of 540 peers (£7,261.85), robust z = 3.1",14-15,Jim Shannon
+8786,R10,3,"travel £44,354.82 is 6.27× the median of 548 peers (£7,070.26), robust z = 3.1",13-14,Alistair Carmichael
+8974,R10,3,"London-area MP with travel £9,128.00, above the typical non-London MP (£7,070.26)",13-14,Gareth Johnson
+9013,R10,3,"London-area MP with travel £9,809.89, above the typical non-London MP (£7,070.26)",13-14,Grant Shapps
+5228,R11,3,"published total £228,761.34 does not equal the sum of categories £223,970.21 (difference £4,791.13)",18-19,Alistair Carmichael
+5294,R11,3,"published total £153,169.69 does not equal the sum of categories £153,212.29 (difference -£42.60)",18-19,Caroline Nokes
+5415,R11,3,"published total £176,393.32 does not equal the sum of categories £176,849.32 (difference -£456.00)",18-19,Gavin Shuker
+5748,R11,3,"published total £198,049.28 does not equal the sum of categories £197,751.58 (difference £297.70)",18-19,Richard Burden
+7307,R11,3,"published total £213,313.33 does not equal the sum of categories £211,170.22 (difference £2,143.11)",15-16,Alistair Carmichael
+7329,R11,3,"published total £174,619.35 does not equal the sum of categories £174,564.88 (difference £54.47)",15-16,Andrew Rosindell
+7492,R11,3,"published total £200,106.07 does not equal the sum of categories £191,841.56 (difference £8,264.51)",15-16,Debbie Abrahams
+7592,R11,3,"published total £187,589.10 does not equal the sum of categories £186,089.10 (difference £1,500.00)",15-16,Hannah Bardell
+7624,R11,3,"published total £188,445.93 does not equal the sum of categories £186,575.23 (difference £1,870.70)",15-16,Ian Liddell-Grainger
+7641,R11,3,"published total £113,069.08 does not equal the sum of categories £113,041.70 (difference £27.38)",15-16,James Cartlidge
+7675,R11,3,"published total £247,741.86 does not equal the sum of categories £245,931.74 (difference £1,810.12)",15-16,Jim Shannon
+7743,R11,3,"published total £153,556.11 does not equal the sum of categories £153,572.81 (difference -£16.70)",15-16,Kate Osamor
+7798,R11,3,"published total £200,118.61 does not equal the sum of categories £199,129.09 (difference £989.52)",15-16,Margaret Ritchie
+7850,R11,3,"published total £207,795.19 does not equal the sum of categories £206,006.25 (difference £1,788.94)",15-16,Michael Meacher
+8045,R11,3,"published total £177,279.75 does not equal the sum of categories £177,157.89 (difference £121.86)",15-16,Stephen Twigg
+8056,R11,3,"published total £197,328.80 does not equal the sum of categories £192,811.45 (difference £4,517.35)",15-16,Stewart McDonald
+7592,R12,3,"office: budget £21,450.00 - spend £20,453.51 = £996.49, but remaining is published as £1,086.49",15-16,Hannah Bardell
+5862,R12,3,"staffing: budget £164,460.00 - spend £164,400.00 = £60.00, but remaining is published as £0.00",18-19,Wes Streeting
+8865,R12,3,"accom: budget £217.10 - spend £217.10 = £0.00, but remaining is published as -£217.10",13-14,Charlie Elphicke
+1312,R13,4,"office_spend is negative (-£2,488.81), probably a refund",24-25,Marcus Fysh
+4457,R13,4,"office_spend is negative (-£3,912.08), probably a refund",19-20,Ann Clwyd
+5007,R13,4,"office_spend is negative (-£189.00), probably a refund",19-20,Paul Flynn
+4457,R13,4,"accommodation_spend is negative (-£799.03), probably a refund",19-20,Ann Clwyd
+5188,R13,4,"accommodation_spend is negative (-£5.38), probably a refund",19-20,Vernon Coaker
+7024,R13,4,"accommodation_spend is negative (-£24.48), probably a refund",16-17,Margaret Hodge
+5190,R13,4,"travel_spend is negative (-£156.50), probably a refund",19-20,Vicky Foxcroft
+8023,R13,4,"travel_spend is negative (-£33.10), probably a refund",15-16,Simon Reevell
+10606,R13,4,"travel_spend is negative (-£7.70), probably a refund",11-12,Peter Soulsby
+4617,R13,4,"other_spend is negative (-£157.03), probably a refund",19-20,Edward Leigh
+8951,R13,4,"other_spend is negative (-£50.00), probably a refund",13-14,Edward Timpson
+9927,R13,4,"other_spend is negative (-£6.71), probably a refund",12-13,Pat Glass
+4953,R13,4,MP appears twice this year (e.g. change of seat),19-20,Mims Davies
+4954,R13,4,MP appears twice this year (e.g. change of seat),19-20,Mims Davies

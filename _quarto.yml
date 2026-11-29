@@ -1,6 +1,8 @@
 project:
   type: website
-
+execute:
+  freeze: auto
+  
 website:
   title: "GIAA MP Expenses Audit Exercise"
   navbar:

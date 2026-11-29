@@ -1,0 +1,706 @@
+final_label,financial_year,m_ps_name,constituency,area,flag_codes,flag_details,llm_summary,llm_evidence,llm_innocent,llm_questions,llm_confidence,llm_status,rule_priority,row_id
+High,13-14,Ian Paisley,North Antrim CC,non_london,"R01, R03, R04, R05","R01: office spend £28,044.94 exceeds budget £22,750.00 by £5,294.94
+R01: accom spend £30,993.67 exceeds budget £29,800.00 by £1,193.67
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: office overspend of £5,294.94: recovered £6,632.68, not £5,294.94
+R04: accom overspend of £1,193.67: recovered £1,845.09, not £1,193.67
+R05: overspent a capped budget in 2 different years",NA,,,,NA,LLM answer rejected; rule priority kept,2,9051
+High,13-14,Karen Buck,Westminster North BC,london,"R01, R03, R04, R07","R01: office spend £29,048.86 exceeds budget £28,875.30 by £173.56
+R01: staffing spend £156,177.15 exceeds budget £148,066.83 by £8,110.32
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: office overspend of £173.56: no recovery found in next year's budget note
+R04: staffing overspend of £8,110.32: recovered £9,016.40, not £8,110.32
+R07: staffing spend £156,177.15 is 1.15× the median of 92 london-area peers (£135,796.33); also over its budget",NA,,,,NA,LLM answer rejected; rule priority kept,2,9137
+High,14-15,Ian Paisley,North Antrim CC,non_london,"R01, R03, R04, R05","R01: office spend £25,723.50 exceeds budget £16,617.32 by £9,106.18
+R01: accom spend £31,568.20 exceeds budget £28,454.91 by £3,113.29
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to repay this cost""
+R04: office overspend of £9,106.18: MP said they would repay; not visible in this data
+R04: accom overspend of £3,113.29: MP said they would repay; not visible in this data
+R05: overspent a capped budget in 2 different years",NA,,,,NA,LLM answer rejected; rule priority kept,2,8398
+High,13-14,Jim Shannon,Strangford CC,non_london,"R01, R03, R04, R05","R01: office spend £36,145.64 exceeds budget £31,897.00 by £4,248.64
+R01: staffing spend £143,074.22 exceeds budget £138,679.58 by £4,394.64
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: office overspend of £4,248.64: no recovery found in next year's budget note
+R05: overspent a capped budget in 4 different years",NA,,,,NA,LLM answer rejected; rule priority kept,2,9089
+High,13-14,Jon Cruddas,Dagenham and Rainham BC,non_london,"R01, R03, R04, R05, R08","R01: office spend £25,851.84 exceeds budget £25,350.00 by £501.84
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: office overspend of £501.84: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years
+R08: budget note says non-london area, but the office budget £25,350.00 is the standard London-area amount",NA,,,,NA,LLM answer rejected; rule priority kept,2,9119
+High,13-14,Paul Maynard,Blackpool North and Cleveleys BC,non_london,"R01, R03, R04, R07","R01: office spend £22,780.17 exceeds budget £20,638.03 by £2,142.14
+R01: staffing spend £147,940.11 exceeds budget £137,200.00 by £10,740.11
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: staffing overspend of £10,740.11: recovered £14,592.49, not £10,740.11
+R07: staffing spend £147,940.11 is 1.17× the median of 555 non-london-area peers (£126,648.87); also over its budget",NA,,,,NA,LLM answer rejected; rule priority kept,2,9281
+High,13-14,Peter Hain,Neath CC,non_london,"R01, R03, R04, R07","R01: staffing spend £150,612.20 exceeds budget £149,269.74 by £1,342.46
+R01: accom spend £8,916.02 exceeds budget £8,850.00 by £66.02
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: accom overspend of £66.02: recovered £2,976.59, not £66.02
+R07: staffing spend £150,612.20 is 1.19× the median of 555 non-london-area peers (£126,648.87); also over its budget",NA,,,,NA,LLM answer rejected; rule priority kept,2,9290
+High,13-14,Rachel Reeves,Leeds West BC,non_london,"R01, R04, R05","R01: staffing spend £136,405.53 exceeds budget £136,130.79 by £274.74
+R01: accom spend £13,798.42 exceeds budget £13,475.00 by £323.42
+R04: staffing overspend of £274.74: no recovery found in next year's budget note
+R04: accom overspend of £323.42: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,,,,NA,LLM answer rejected; rule priority kept,2,9301
+High,14-15,Ben Gummer,Ipswich BC,non_london,"R01, R04, R05","R01: office spend £24,194.22 exceeds budget £23,250.00 by £944.22
+R01: accom spend £23,457.18 exceeds budget £23,025.00 by £432.18
+R04: office overspend of £944.22: no recovery found in next year's budget note
+R04: accom overspend of £432.18: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,,,,NA,LLM answer rejected; rule priority kept,2,8187
+High,14-15,Ian Murray,Edinburgh South BC,non_london,"R01, R04, R05","R01: office spend £27,057.18 exceeds budget £26,882.03 by £175.15
+R01: accom spend £19,254.39 exceeds budget £19,184.69 by £69.70
+R04: office overspend of £175.15: no recovery found in next year's budget note
+R04: accom overspend of £69.70: no recovery found in next year's budget note
+R05: overspent a capped budget in 3 different years",NA,,,,NA,LLM answer rejected; rule priority kept,2,8397
+High,14-15,Jim Shannon,Strangford CC,non_london,"R01, R04, R05, R07, R10","R01: staffing spend £160,438.31 exceeds budget £159,952.84 by £485.47
+R04: staffing overspend of £485.47: no recovery found in next year's budget note
+R05: overspent a capped budget in 4 different years
+R07: staffing spend £160,438.31 is 1.23× the median of 546 non-london-area peers (£130,762.55); also over its budget
+R10: travel £51,459.21 is 7.09× the median of 540 peers (£7,261.85), robust z = 3.1",NA,,,,NA,LLM answer rejected; rule priority kept,2,8436
+High,14-15,John Hemming,"Birmingham, Yardley BC",non_london,"R01, R04, R05","R01: office spend £23,670.96 exceeds budget £23,250.00 by £420.96
+R01: staffing spend £138,625.36 exceeds budget £138,325.77 by £299.59
+R04: office overspend of £420.96: no recovery found in next year's budget note
+R04: staffing overspend of £299.59: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,,,,NA,LLM answer rejected; rule priority kept,2,8450
+High,18-19,Therese Coffey,Suffolk Coastal CC,non_london,"R01, R04, R05","R01: staffing spend £153,868.52 exceeds budget £153,620.00 by £248.52
+R01: accom spend £22,945.86 exceeds budget £22,850.00 by £95.86
+R04: staffing overspend of £248.52: no recovery found in next year's budget note
+R04: accom overspend of £95.86: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,,,,NA,LLM answer rejected; rule priority kept,2,5835
+High,13-14,Bob Blackman,Harrow East BC,london,"R01, R03, R04, R05","R01: staffing spend £148,994.13 exceeds budget £144,000.00 by £4,994.13
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: staffing overspend of £4,994.13: recovered £5,054.13, not £4,994.13
+R05: overspent a capped budget in 3 different years",NA,,,,NA,LLM answer rejected; rule priority kept,2,8846
+High,13-14,David Morris,Morecambe and Lunesdale CC,non_london,"R01, R03, R04, R05","R01: office spend £29,151.38 exceeds budget £22,750.00 by £6,401.38
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: office overspend of £6,401.38: recovered £6,157.74, not £6,401.38
+R05: overspent a capped budget in 2 different years",NA,,,,NA,LLM answer rejected; rule priority kept,2,8921
+High,13-14,Guy Opperman,Hexham CC,non_london,"R01, R03, R04","R01: staffing spend £141,491.45 exceeds budget £137,200.00 by £4,291.45
+R01: accom spend £11,159.83 exceeds budget £11,050.00 by £109.83
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: accom overspend of £109.83: no recovery found in next year's budget note",NA,,,,NA,LLM answer rejected; rule priority kept,2,9022
+High,13-14,Hugh Robertson,Faversham and Mid Kent CC,non_london,"R01, R03, R04, R05","R01: accom spend £23,137.66 exceeds budget £22,525.00 by £612.66
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: accom overspend of £612.66: recovered £1,713.06, not £612.66
+R05: overspent a capped budget in 2 different years",NA,,,,NA,LLM answer rejected; rule priority kept,2,9035
+High,13-14,Ian Liddell-Grainger,Bridgwater and West Somerset CC,non_london,"R01, R03, R04, R05","R01: accom spend £20,944.71 exceeds budget £20,100.00 by £844.71
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: accom overspend of £844.71: recovered £1,045.87, not £844.71
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,9047
+High,13-14,Ian Murray,Edinburgh South BC,non_london,"R01, R03, R05","R01: office spend £27,217.97 exceeds budget £27,050.00 by £167.97
+R01: accom spend £21,515.31 exceeds budget £20,100.00 by £1,415.31
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R05: overspent a capped budget in 3 different years",NA,NA,NA,NA,NA,not sent to LLM,2,9050
+High,13-14,John Hemming,"Birmingham, Yardley BC",non_london,"R01, R03, R04, R05","R01: office spend £23,710.26 exceeds budget £22,750.00 by £960.26
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: office overspend of £960.26: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,9103
+High,13-14,Peter Bone,Wellingborough CC,non_london,"R01, R03, R04","R01: staffing spend £137,302.13 exceeds budget £137,200.00 by £102.13
+R01: accom spend £25,243.39 exceeds budget £22,525.00 by £2,718.39
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: staffing overspend of £102.13: recovered £374.13, not £102.13",NA,NA,NA,NA,NA,not sent to LLM,2,9288
+High,13-14,Simon Danczuk,Rochdale CC,non_london,"R01, R03, R05","R01: office spend £23,021.77 exceeds budget £22,162.21 by £859.56
+R01: staffing spend £141,108.25 exceeds budget £135,102.62 by £6,005.63
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R05: overspent a capped budget in 3 different years",NA,NA,NA,NA,NA,not sent to LLM,2,9350
+High,13-14,Tessa Munt,Wells CC,non_london,"R01, R04, R05","R01: office spend £22,885.25 exceeds budget £22,750.00 by £135.25
+R01: staffing spend £143,737.28 exceeds budget £137,200.00 by £6,537.28
+R04: staffing overspend of £6,537.28: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,9388
+High,13-14,Tracey Crouch,Chatham and Aylesford CC,non_london,"R01, R03, R04, R05","R01: accom spend £21,943.04 exceeds budget £19,828.00 by £2,115.04
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: accom overspend of £2,115.04: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,9407
+High,17-18,Jim Shannon,Strangford CC,non_london,"R01, R04, R05, R10","R01: office spend £24,210.00 exceeds budget £24,150.00 by £60.00
+R04: office overspend of £60.00: no recovery found in next year's budget note
+R05: overspent a capped budget in 4 different years
+R10: travel £50,264.24 is 8.21× the median of 422 peers (£6,121.03), robust z = 3.2",NA,,,,NA,LLM answer rejected; rule priority kept,2,6221
+High,18-19,Eleanor Smith,Wolverhampton South West BC,non_london,"R01, R04","R01: office spend £25,227.12 exceeds budget £24,880.00 by £347.12
+R01: staffing spend £153,982.37 exceeds budget £153,620.00 by £362.37
+R04: office overspend of £347.12: no recovery found in next year's budget note
+R04: staffing overspend of £362.37: no recovery found in next year's budget note",NA,,,,NA,LLM answer rejected; rule priority kept,2,5391
+High,18-19,Margaret Beckett,Derby South BC,non_london,"R01, R04","R01: staffing spend £153,875.40 exceeds budget £153,620.00 by £255.40
+R01: accom spend £6,178.26 exceeds budget £5,150.00 by £1,028.26
+R04: staffing overspend of £255.40: no recovery found in next year's budget note
+R04: accom overspend of £1,028.26: no recovery found in next year's budget note",NA,,,,NA,LLM answer rejected; rule priority kept,2,5611
+High,13-14,Andy Love,Edmonton BC,london,"R01, R03, R04","R01: office spend £27,535.21 exceeds budget £25,350.00 by £2,185.21
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: office overspend of £2,185.21: recovered £1,912.42, not £2,185.21",NA,NA,NA,NA,NA,not sent to LLM,2,8813
+High,13-14,Ben Gummer,Ipswich BC,non_london,"R01, R04, R05","R01: office spend £24,658.66 exceeds budget £22,750.00 by £1,908.66
+R04: office overspend of £1,908.66: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8839
+High,13-14,Bob Russell,Colchester BC,non_london,"R01, R03, R05","R01: staffing spend £140,486.89 exceeds budget £137,200.00 by £3,286.89
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8848
+High,13-14,Chris Pincher,Tamworth CC,non_london,"R01, R03, R04","R01: accom spend £21,967.97 exceeds budget £20,100.00 by £1,867.97
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: accom overspend of £1,867.97: recovered £2,873.43, not £1,867.97",NA,NA,NA,NA,NA,not sent to LLM,2,8876
+High,13-14,Chuka Umunna,Streatham BC,london,"R01, R04, R07","R01: office spend £25,396.79 exceeds budget £25,350.00 by £46.79
+R04: office overspend of £46.79: no recovery found in next year's budget note
+R07: staffing spend £173,937.76 is 1.28× the median of 92 london-area peers (£135,796.33); the budget note records an uplift",NA,NA,NA,NA,NA,not sent to LLM,2,8883
+High,13-14,Danny Alexander,"Inverness, Nairn, Badenoch and Strathspey CC",non_london,"R01, R03, R07","R01: staffing spend £157,083.38 exceeds budget £137,200.00 by £19,883.38
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R07: staffing spend £157,083.38 is 1.24× the median of 555 non-london-area peers (£126,648.87); also over its budget",NA,NA,NA,NA,NA,not sent to LLM,2,8900
+High,13-14,David Ruffley,Bury St Edmunds CC,non_london,"R01, R03, R07","R01: staffing spend £167,799.63 exceeds budget £139,900.00 by £27,899.63
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R07: staffing spend £167,799.63 is 1.32× the median of 555 non-london-area peers (£126,648.87); also over its budget",NA,NA,NA,NA,NA,not sent to LLM,2,8925
+High,13-14,Dawn Primarolo,Bristol South BC,non_london,"R01, R03, R04","R01: accom spend £21,449.42 exceeds budget £20,100.00 by £1,349.42
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to repay this cost""
+R04: accom overspend of £1,349.42: MP said they would repay; not visible in this data",NA,NA,NA,NA,NA,not sent to LLM,2,8933
+High,13-14,Emily Thornberry,Islington South and Finsbury BC,non_london,"R01, R04, R05","R01: office spend £31,436.75 exceeds budget £31,350.00 by £86.75
+R04: office overspend of £86.75: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8957
+High,13-14,Graham Jones,Hyndburn BC,non_london,"R01, R03, R05","R01: accom spend £22,877.26 exceeds budget £22,525.00 by £352.26
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,9009
+High,13-14,Henry Bellingham,North West Norfolk CC,non_london,"R01, R04, R05","R01: accom spend £9,545.78 exceeds budget £8,850.00 by £695.78
+R04: accom overspend of £695.78: no recovery found in next year's budget note
+R05: overspent a capped budget in 3 different years",NA,NA,NA,NA,NA,not sent to LLM,2,9031
+High,13-14,Hywel Williams,Arfon CC,non_london,"R01, R03, R04","R01: office spend £24,033.55 exceeds budget £22,750.00 by £1,283.55
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: office overspend of £1,283.55: recovered £653.54, not £1,283.55",NA,NA,NA,NA,NA,not sent to LLM,2,9039
+High,13-14,Julie Hilling,Bolton West CC,non_london,"R01, R03, R04","R01: staffing spend £138,701.22 exceeds budget £137,200.00 by £1,501.22
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: staffing overspend of £1,501.22: recovered £845.05, not £1,501.22",NA,NA,NA,NA,NA,not sent to LLM,2,9133
+High,13-14,Karl Turner,Kingston upon Hull East BC,non_london,"R01, R03, R05","R01: staffing spend £141,117.20 exceeds budget £137,200.00 by £3,917.20
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,9140
+High,13-14,Laurence Robertson,Tewkesbury CC,non_london,"R01, R03, R04","R01: accom spend £21,777.50 exceeds budget £20,100.00 by £1,677.50
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: accom overspend of £1,677.50: recovered £1,857.74, not £1,677.50",NA,NA,NA,NA,NA,not sent to LLM,2,9156
+High,13-14,Lilian Greenwood,Nottingham South BC,non_london,"R01, R03, R05","R01: staffing spend £137,991.14 exceeds budget £137,200.00 by £791.14
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,9160
+High,13-14,Margaret Curran,Glasgow East BC,non_london,"R01, R03, R04","R01: office spend £23,173.35 exceeds budget £22,750.00 by £423.35
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: office overspend of £423.35: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9178
+High,13-14,Mark Pritchard,The Wrekin CC,non_london,"R01, R03, R04","R01: accom spend £22,805.64 exceeds budget £20,100.00 by £2,705.64
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: accom overspend of £2,705.64: recovered £5,663.80, not £2,705.64",NA,NA,NA,NA,NA,not sent to LLM,2,9197
+High,13-14,Nia Griffith,Llanelli CC,non_london,"R01, R04, R07","R01: staffing spend £147,919.78 exceeds budget £147,339.75 by £580.03
+R04: staffing overspend of £580.03: no recovery found in next year's budget note
+R07: staffing spend £147,919.78 is 1.17× the median of 555 non-london-area peers (£126,648.87); also over its budget",NA,NA,NA,NA,NA,not sent to LLM,2,9242
+High,13-14,Penny Mordaunt,Portsmouth North BC,non_london,"R01, R04, R06","R01: office spend £23,286.49 exceeds budget £22,750.00 by £536.49
+R04: office overspend of £536.49: recovered £596.49, not £536.49
+R06: other (miscellaneous) costs are an exact multiple of £100: £400.00",NA,NA,NA,NA,NA,not sent to LLM,2,9285
+High,13-14,Robert Walter,North Dorset CC,non_london,"R01, R03, R04","R01: staffing spend £138,406.44 exceeds budget £137,200.00 by £1,206.44
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: staffing overspend of £1,206.44: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9320
+High,13-14,Roger Godsiff,"Birmingham, Hall Green BC",non_london,"R01, R04, R07","R01: staffing spend £154,765.99 exceeds budget £152,851.70 by £1,914.29
+R04: staffing overspend of £1,914.29: no recovery found in next year's budget note
+R07: staffing spend £154,765.99 is 1.22× the median of 555 non-london-area peers (£126,648.87); also over its budget",NA,NA,NA,NA,NA,not sent to LLM,2,9324
+High,13-14,Sharon Hodgson,Washington and Sunderland West BC,non_london,"R01, R03, R04","R01: staffing spend £137,370.84 exceeds budget £137,200.00 by £170.84
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""
+R04: staffing overspend of £170.84: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9344
+High,14-15,Anne Begg,Aberdeen South BC,non_london,"R01, R04, R06","R01: office spend £23,405.37 exceeds budget £23,250.00 by £155.37
+R04: office overspend of £155.37: no recovery found in next year's budget note
+R06: other (miscellaneous) costs are an exact multiple of £100: £700.00",NA,NA,NA,NA,NA,not sent to LLM,2,8175
+High,14-15,Bob Blackman,Harrow East BC,london,"R01, R04, R05","R01: staffing spend £142,486.90 exceeds budget £140,445.87 by £2,041.03
+R04: staffing overspend of £2,041.03: no recovery found in next year's budget note
+R05: overspent a capped budget in 3 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8194
+High,14-15,Bob Neill,Bromley and Chislehurst BC,london,"R01, R04, R05","R01: office spend £25,976.24 exceeds budget £25,900.00 by £76.24
+R04: office overspend of £76.24: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8195
+High,14-15,Bob Russell,Colchester BC,non_london,"R01, R04, R05","R01: staffing spend £135,624.31 exceeds budget £135,313.11 by £311.20
+R04: staffing overspend of £311.20: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8196
+High,14-15,David Morris,Morecambe and Lunesdale CC,non_london,"R01, R04, R05","R01: office spend £22,183.90 exceeds budget £17,092.26 by £5,091.64
+R04: office overspend of £5,091.64: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8267
+High,14-15,Hugh Robertson,Faversham and Mid Kent CC,non_london,"R01, R04, R05","R01: accom spend £22,560.44 exceeds budget £22,481.74 by £78.70
+R04: accom overspend of £78.70: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8382
+High,14-15,Jon Cruddas,Dagenham and Rainham BC,london,"R01, R04, R05","R01: office spend £28,572.41 exceeds budget £25,695.11 by £2,877.30
+R04: office overspend of £2,877.30: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8466
+High,14-15,Karl Turner,Kingston upon Hull East BC,non_london,"R01, R04, R05","R01: staffing spend £135,478.17 exceeds budget £134,682.80 by £795.37
+R04: staffing overspend of £795.37: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8487
+High,14-15,Lilian Greenwood,Nottingham South BC,non_london,"R01, R04, R05","R01: staffing spend £138,787.86 exceeds budget £137,808.86 by £979.00
+R04: staffing overspend of £979.00: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8507
+High,14-15,Margaret Ritchie,South Down CC,non_london,"R01, R04, R07","R01: office spend £24,378.56 exceeds budget £21,999.60 by £2,378.96
+R04: office overspend of £2,378.96: no recovery found in next year's budget note
+R07: staffing spend £152,700.64 is 1.17× the median of 546 non-london-area peers (£130,762.55); the budget note records an uplift",NA,NA,NA,NA,NA,not sent to LLM,2,8527
+High,14-15,Sandra Osborne,"Ayr, Carrick and Cumnock CC",non_london,"R01, R04, R07","R01: staffing spend £163,571.46 exceeds budget £160,710.77 by £2,860.69
+R04: staffing overspend of £2,860.69: no recovery found in next year's budget note
+R07: staffing spend £163,571.46 is 1.25× the median of 546 non-london-area peers (£130,762.55); also over its budget",NA,NA,NA,NA,NA,not sent to LLM,2,8682
+High,14-15,Seema Malhotra,Feltham and Heston BC,london,"R01, R04, R05","R01: office spend £26,399.99 exceeds budget £26,055.53 by £344.46
+R04: office overspend of £344.46: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8687
+High,14-15,Siân James,Swansea East BC,non_london,"R01, R04, R05","R01: staffing spend £140,303.58 exceeds budget £138,600.00 by £1,703.58
+R04: staffing overspend of £1,703.58: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8694
+High,14-15,Stuart Andrew,Pudsey BC,non_london,"R01, R04, R05","R01: office spend £23,917.00 exceeds budget £23,250.00 by £667.00
+R04: office overspend of £667.00: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8729
+High,14-15,Tessa Munt,Wells CC,non_london,"R01, R04, R05","R01: office spend £27,387.55 exceeds budget £27,114.75 by £272.80
+R04: office overspend of £272.80: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8734
+High,15-16,Chris Stephens,Glasgow South West BC,non_london,"R01, R04, R05","R01: accom spend £19,803.33 exceeds budget £18,901.66 by £901.67
+R04: accom overspend of £901.67: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,7424
+High,15-16,Henry Bellingham,North West Norfolk CC,non_london,"R01, R04, R05","R01: staffing spend £142,679.29 exceeds budget £140,000.00 by £2,679.29
+R04: staffing overspend of £2,679.29: no recovery found in next year's budget note
+R05: overspent a capped budget in 3 different years",NA,NA,NA,NA,NA,not sent to LLM,2,7605
+High,15-16,Kate Osamor,Edmonton BC,london,"R01, R04, R11","R01: office spend £26,461.68 exceeds budget £23,879.00 by £2,582.68
+R04: office overspend of £2,582.68: no recovery found in next year's budget note
+R11: published total £153,556.11 does not equal the sum of categories £153,572.81 (difference -£16.70)",NA,NA,NA,NA,NA,not sent to LLM,2,7743
+High,16-17,Jim Shannon,Strangford CC,non_london,"R01, R04, R05","R01: staffing spend £147,277.82 exceeds budget £147,225.15 by £52.67
+R04: staffing overspend of £52.67: no recovery found in next year's budget note
+R05: overspent a capped budget in 4 different years",NA,NA,NA,NA,NA,not sent to LLM,2,6928
+High,16-17,Natalie McGarry,Glasgow East BC,non_london,"R01, R04, R05","R01: office spend £25,215.93 exceeds budget £23,450.00 by £1,765.93
+R04: office overspend of £1,765.93: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,7080
+High,16-17,Paul Monaghan,"Caithness, Sutherland and Easter Ross CC",non_london,"R01, R04, R06","R01: accom spend £21,280.76 exceeds budget £20,610.00 by £670.76
+R04: accom overspend of £670.76: no recovery found in next year's budget note
+R06: other (miscellaneous) costs are an exact multiple of £100: £900.00",NA,NA,NA,NA,NA,not sent to LLM,2,7125
+High,16-17,Simon Danczuk,Rochdale CC,non_london,"R01, R04, R05","R01: accom spend £27,620.31 exceeds budget £25,460.00 by £2,160.31
+R04: accom overspend of £2,160.31: no recovery found in next year's budget note
+R05: overspent a capped budget in 3 different years",NA,NA,NA,NA,NA,not sent to LLM,2,7206
+High,17-18,Chris Stephens,Glasgow South West BC,non_london,"R01, R04, R05","R01: office spend £26,789.63 exceeds budget £24,150.00 by £2,639.63
+R04: office overspend of £2,639.63: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,6000
+High,17-18,Ian Liddell-Grainger,Bridgwater and West Somerset CC,non_london,"R01, R04, R05","R01: office spend £24,508.90 exceeds budget £24,150.00 by £358.90
+R04: office overspend of £358.90: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,6177
+High,17-18,Ian Murray,Edinburgh South BC,non_london,"R01, R04, R05","R01: office spend £24,482.85 exceeds budget £24,150.00 by £332.85
+R04: office overspend of £332.85: no recovery found in next year's budget note
+R05: overspent a capped budget in 3 different years",NA,NA,NA,NA,NA,not sent to LLM,2,6180
+High,17-18,Kevin Foster,Torbay BC,non_london,"R01, R04, R07","R01: office spend £24,810.41 exceeds budget £24,506.13 by £304.28
+R04: office overspend of £304.28: no recovery found in next year's budget note
+R07: staffing spend £161,297.03 is 1.19× the median of 427 non-london-area peers (£135,926.56); the budget note records an uplift",NA,NA,NA,NA,NA,not sent to LLM,2,6291
+High,17-18,Natalie McGarry,Glasgow East BC,non_london,"R01, R04, R05","R01: accom spend £6,691.88 exceeds budget £5,690.00 by £1,001.88
+R04: accom overspend of £1,001.88: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,6396
+High,17-18,Seema Malhotra,Feltham and Heston BC,london,"R01, R04, R05","R01: office spend £26,992.29 exceeds budget £26,850.00 by £142.29
+R04: office overspend of £142.29: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,6528
+High,17-18,Simon Danczuk,Rochdale CC,non_london,"R01, R04, R05","R01: accom spend £9,150.01 exceeds budget £8,408.00 by £742.01
+R04: accom overspend of £742.01: no recovery found in next year's budget note
+R05: overspent a capped budget in 3 different years",NA,NA,NA,NA,NA,not sent to LLM,2,6535
+High,17-18,Therese Coffey,Suffolk Coastal CC,non_london,"R01, R04, R05","R01: accom spend £22,827.14 exceeds budget £22,760.00 by £67.14
+R04: accom overspend of £67.14: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,6582
+High,18-19,Bob Blackman,Harrow East BC,london,"R01, R04, R05","R01: staffing spend £167,348.99 exceeds budget £164,460.00 by £2,888.99
+R04: staffing overspend of £2,888.99: no recovery found in next year's budget note
+R05: overspent a capped budget in 3 different years",NA,NA,NA,NA,NA,not sent to LLM,2,5281
+High,18-19,David Warburton,Somerton and Frome CC,non_london,"R01, R04, R05","R01: staffing spend £153,837.88 exceeds budget £153,620.00 by £217.88
+R04: staffing overspend of £217.88: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,5369
+High,18-19,Emily Thornberry,Islington South and Finsbury BC,london,"R01, R04, R05","R01: staffing spend £164,485.49 exceeds budget £164,460.00 by £25.49
+R04: staffing overspend of £25.49: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,5396
+High,18-19,Graham Jones,Hyndburn BC,non_london,"R01, R04, R05","R01: staffing spend £154,045.14 exceeds budget £153,620.00 by £425.14
+R04: staffing overspend of £425.14: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,5435
+High,18-19,Stuart Andrew,Pudsey BC,non_london,"R01, R04, R05","R01: office spend £24,995.28 exceeds budget £24,880.00 by £115.28
+R04: office overspend of £115.28: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,5822
+High,18-19,Wes Streeting,Ilford North BC,london,"R01, R04, R12","R01: office spend £27,881.53 exceeds budget £27,660.00 by £221.53
+R04: office overspend of £221.53: no recovery found in next year's budget note
+R12: staffing: budget £164,460.00 - spend £164,400.00 = £60.00, but remaining is published as £0.00",NA,NA,NA,NA,NA,not sent to LLM,2,5862
+High,19-20,David Warburton,Somerton and Frome CC,non_london,"R01, R04, R05","R01: staffing spend £156,445.87 exceeds budget £155,930.00 by £515.87
+R04: staffing overspend of £515.87: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,4596
+High,19-20,Henry Bellingham,North West Norfolk CC,non_london,"R01, R04, R05","R01: accom spend £4,560.54 exceeds budget £3,953.00 by £607.54
+R04: accom overspend of £607.54: no recovery found in next year's budget note
+R05: overspent a capped budget in 3 different years",NA,NA,NA,NA,NA,not sent to LLM,2,4699
+High,19-20,Rachel Reeves,Leeds West BC,non_london,"R01, R04, R05","R01: staffing spend £156,129.86 exceeds budget £155,930.00 by £199.86
+R04: staffing overspend of £199.86: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,5043
+High,19-20,Tracey Crouch,Chatham and Aylesford CC,non_london,"R01, R04, R05","R01: staffing spend £163,625.83 exceeds budget £155,930.00 by £7,695.83
+R04: staffing overspend of £7,695.83: no recovery found in next year's budget note
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,5183
+High,13-14,Alan Campbell,Tynemouth BC,non_london,"R01, R03","R01: office spend £23,327.49 exceeds budget £22,750.00 by £577.49
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,8772
+High,13-14,Alasdair McDonnell,Belfast South BC,non_london,"R01, R03","R01: staffing spend £139,642.24 exceeds budget £139,053.88 by £588.36
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,8779
+High,13-14,Alec Shelbrooke,Elmet and Rothwell CC,non_london,"R01, R04","R01: accom spend £21,181.60 exceeds budget £20,100.00 by £1,081.60
+R04: accom overspend of £1,081.60: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8781
+High,13-14,Alison McGovern,Wirral South CC,non_london,"R01, R04","R01: accom spend £22,763.27 exceeds budget £22,525.00 by £238.27
+R04: accom overspend of £238.27: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8783
+High,13-14,Andrew George,St Ives CC,non_london,"R01, R03","R01: office spend £22,812.72 exceeds budget £22,750.00 by £62.72
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,8795
+High,13-14,Andrew Mitchell,Sutton Coldfield BC,non_london,"R01, R03","R01: staffing spend £137,589.04 exceeds budget £137,200.00 by £389.04
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,8801
+High,13-14,Andrew Robathan,South Leicestershire CC,non_london,"R01, R03","R01: accom spend £8,990.69 exceeds budget £8,850.00 by £140.69
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,8804
+High,13-14,Andrew Rosindell,Romford BC,london,"R01, R04","R01: staffing spend £149,026.24 exceeds budget £148,300.00 by £726.24
+R04: staffing overspend of £726.24: recovered £1,223.34, not £726.24",NA,NA,NA,NA,NA,not sent to LLM,2,8805
+High,13-14,Barbara Keeley,Worsley and Eccles South CC,non_london,"R01, R03","R01: office spend £22,765.40 exceeds budget £22,750.00 by £15.40
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,8835
+High,13-14,Bob Neill,Bromley and Chislehurst BC,london,"R01, R05","R01: staffing spend £146,070.24 exceeds budget £144,000.00 by £2,070.24
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,8847
+High,13-14,Chris Evans,Islwyn CC,non_london,"R01, R04","R01: accom spend £20,359.04 exceeds budget £20,100.00 by £259.04
+R04: accom overspend of £259.04: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8871
+High,13-14,Chris Ruane,Vale of Clwyd CC,non_london,"R01, R03","R01: accom spend £23,759.09 exceeds budget £23,737.52 by £21.57
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,8877
+High,13-14,Clive Efford,Eltham BC,london,"R01, R03","R01: staffing spend £147,090.49 exceeds budget £146,940.63 by £149.86
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,8886
+High,13-14,Daniel Poulter,Central Suffolk and North Ipswich CC,non_london,"R01, R04","R01: accom spend £19,247.38 exceeds budget £13,680.00 by £5,567.38
+R04: accom overspend of £5,567.38: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8899
+High,13-14,David Mowat,Warrington South BC,non_london,"R01, R04","R01: office spend £22,767.16 exceeds budget £22,750.00 by £17.16
+R04: office overspend of £17.16: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8922
+High,13-14,David Ward,Bradford East BC,non_london,"R01, R03","R01: staffing spend £143,206.57 exceeds budget £137,200.00 by £6,006.57
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,8929
+High,13-14,Douglas Carswell,Clacton CC,non_london,"R01, R04","R01: accom spend £13,817.11 exceeds budget £13,475.00 by £342.11
+R04: accom overspend of £342.11: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8944
+High,13-14,Duncan Hames,Chippenham CC,non_london,"R01, R03","R01: staffing spend £139,448.02 exceeds budget £139,188.68 by £259.34
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,8945
+High,13-14,Edward Davey,Kingston and Surbiton BC,london,"R01, R03","R01: staffing spend £144,342.96 exceeds budget £144,000.00 by £342.96
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,8947
+High,13-14,Eleanor Laing,Epping Forest CC,london,"R01, R04","R01: office spend £27,734.24 exceeds budget £25,350.00 by £2,384.24
+R04: office overspend of £2,384.24: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8954
+High,13-14,Eric Joyce,Falkirk CC,non_london,"R01, R04","R01: office spend £23,140.09 exceeds budget £22,750.00 by £390.09
+R04: office overspend of £390.09: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8960
+High,13-14,Fabian Hamilton,Leeds North East BC,non_london,"R01, R04","R01: office spend £23,602.17 exceeds budget £22,750.00 by £852.17
+R04: office overspend of £852.17: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8964
+High,13-14,Frank Doran,Aberdeen North BC,non_london,R01,"R01: staffing spend £137,906.33 exceeds budget £137,200.00 by £706.33
+R01: accom spend £11,291.83 exceeds budget £11,050.00 by £241.83",NA,NA,NA,NA,NA,not sent to LLM,2,8971
+High,13-14,Frank Field,Birkenhead BC,non_london,"R01, R03","R01: staffing spend £140,638.45 exceeds budget £137,200.00 by £3,438.45
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,8972
+High,13-14,George Freeman,Mid Norfolk CC,non_london,"R01, R03","R01: office spend £25,057.39 exceeds budget £23,929.83 by £1,127.56
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,8985
+High,13-14,Graham Evans,Weaver Vale CC,non_london,"R01, R03","R01: office spend £23,533.41 exceeds budget £22,750.00 by £783.41
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,9008
+High,13-14,Ian Mearns,Gateshead BC,non_london,"R01, R04","R01: office spend £22,756.92 exceeds budget £22,750.00 by £6.92
+R04: office overspend of £6.92: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9049
+High,13-14,Ivan Lewis,Bury South BC,non_london,"R01, R04","R01: office spend £23,825.52 exceeds budget £22,750.00 by £1,075.52
+R04: office overspend of £1,075.52: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9053
+High,13-14,Jack Dromey,"Birmingham, Erdington BC",non_london,"R01, R04","R01: office spend £25,244.44 exceeds budget £24,750.00 by £494.44
+R04: office overspend of £494.44: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9054
+High,13-14,Jackie Doyle-Price,Thurrock BC,london,"R01, R03","R01: staffing spend £146,610.27 exceeds budget £144,000.00 by £2,610.27
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,9057
+High,13-14,Jenny Willott,Cardiff Central BC,non_london,"R01, R04","R01: accom spend £25,153.75 exceeds budget £24,950.00 by £203.75
+R04: accom overspend of £203.75: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9073
+High,13-14,Jim Fitzpatrick,Poplar and Limehouse BC,london,"R01, R03","R01: staffing spend £147,958.85 exceeds budget £144,000.00 by £3,958.85
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,9085
+High,13-14,Jim McGovern,Dundee West BC,non_london,"R01, R03","R01: staffing spend £137,216.13 exceeds budget £137,200.00 by £16.13
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,9087
+High,13-14,Jim Murphy,East Renfrewshire CC,non_london,"R01, R03","R01: staffing spend £138,267.75 exceeds budget £137,200.00 by £1,067.75
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,9088
+High,13-14,Joan Ruddock,"Lewisham, Deptford BC",london,"R01, R03","R01: staffing spend £144,932.88 exceeds budget £144,000.00 by £932.88
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,9093
+High,13-14,Jonathan Evans,Cardiff North BC,non_london,"R01, R03","R01: accom spend £20,262.21 exceeds budget £20,100.00 by £162.21
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,9124
+High,13-14,Julian Sturdy,York Outer CC,non_london,"R01, R04","R01: accom spend £16,646.20 exceeds budget £16,550.00 by £96.20
+R04: accom overspend of £96.20: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9131
+High,13-14,Karen Lumley,Redditch CC,non_london,"R01, R03","R01: office spend £23,019.73 exceeds budget £22,750.00 by £269.73
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,9138
+High,13-14,Laura Sandys,South Thanet CC,non_london,"R01, R04","R01: office spend £25,173.02 exceeds budget £22,750.00 by £2,423.02
+R04: office overspend of £2,423.02: recovered £770.80, not £2,423.02",NA,NA,NA,NA,NA,not sent to LLM,2,9155
+High,13-14,Liam Fox,North Somerset CC,non_london,"R01, R04","R01: staffing spend £137,823.41 exceeds budget £137,200.00 by £623.41
+R04: staffing overspend of £623.41: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9159
+High,13-14,Lindsay Hoyle,Chorley CC,non_london,"R01, R04","R01: office spend £23,406.36 exceeds budget £22,750.00 by £656.36
+R04: office overspend of £656.36: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9162
+High,13-14,Marcus Jones,Nuneaton CC,non_london,"R01, R04","R01: accom spend £21,514.77 exceeds budget £20,100.00 by £1,414.77
+R04: accom overspend of £1,414.77: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9176
+High,13-14,Mary Glindon,North Tyneside BC,non_london,"R01, R04","R01: accom spend £17,473.32 exceeds budget £17,350.00 by £123.32
+R04: accom overspend of £123.32: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9208
+High,13-14,Michael Connarty,Linlithgow and East Falkirk CC,non_london,"R01, R04","R01: office spend £23,042.57 exceeds budget £22,750.00 by £292.57
+R04: office overspend of £292.57: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9216
+High,13-14,Michael Meacher,Oldham West and Royton BC,non_london,"R01, R04","R01: office spend £24,146.52 exceeds budget £23,762.00 by £384.52
+R04: office overspend of £384.52: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9223
+High,13-14,Mike Crockart,Edinburgh West BC,non_london,"R01, R03","R01: office spend £33,655.94 exceeds budget £32,829.17 by £826.77
+R03: MP stated they would repay or offset an overspend: ""£10,079.17 uplift to the budget agreed following an application to IPSA. MP has agreed to offset the overspend this year by reducing next year's available budget.""",NA,NA,NA,NA,NA,not sent to LLM,2,9226
+High,13-14,Pamela Nash,Airdrie and Shotts CC,non_london,"R01, R04","R01: accom spend £20,763.82 exceeds budget £20,100.00 by £663.82
+R04: accom overspend of £663.82: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9268
+High,13-14,Paul Burstow,Sutton and Cheam BC,london,"R01, R03","R01: staffing spend £144,452.39 exceeds budget £144,000.00 by £452.39
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,9276
+High,13-14,Paul Farrelly,Newcastle-under-Lyme BC,non_london,"R01, R04","R01: staffing spend £137,959.69 exceeds budget £137,200.00 by £759.69
+R04: staffing overspend of £759.69: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9277
+High,13-14,Philip Davies,Shipley CC,non_london,"R01, R03","R01: accom spend £20,545.27 exceeds budget £20,100.00 by £445.27
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,9295
+High,13-14,Richard Ottaway,Croydon South BC,london,"R01, R03","R01: staffing spend £145,516.64 exceeds budget £145,205.00 by £311.64
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,9311
+High,13-14,Rob Wilson,Reading East BC,non_london,"R01, R03","R01: staffing spend £143,579.75 exceeds budget £137,794.05 by £5,785.70
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,9313
+High,13-14,Sarah Newton,Truro and Falmouth CC,non_london,"R01, R04","R01: office spend £22,858.08 exceeds budget £22,750.00 by £108.08
+R04: office overspend of £108.08: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9338
+High,13-14,Shaun Woodward,St Helens South and Whiston BC,non_london,"R01, R04","R01: staffing spend £137,439.71 exceeds budget £137,200.00 by £239.71
+R04: staffing overspend of £239.71: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9345
+High,13-14,Siân James,Swansea East BC,non_london,"R01, R05","R01: office spend £23,663.95 exceeds budget £22,750.00 by £913.95
+R05: overspent a capped budget in 2 different years",NA,NA,NA,NA,NA,not sent to LLM,2,9348
+High,13-14,Simon Hughes,Bermondsey and Old Southwark BC,london,"R01, R04","R01: office spend £30,884.35 exceeds budget £30,702.00 by £182.35
+R04: office overspend of £182.35: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9352
+High,13-14,Stephen Metcalfe,South Basildon and East Thurrock BC,non_london,"R01, R04","R01: staffing spend £140,334.90 exceeds budget £137,200.00 by £3,134.90
+R04: staffing overspend of £3,134.90: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9368
+High,13-14,Stephen Williams,Bristol West BC,non_london,"R01, R04","R01: office spend £22,945.68 exceeds budget £22,750.00 by £195.68
+R04: office overspend of £195.68: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9375
+High,13-14,Tim Farron,Westmorland and Lonsdale CC,non_london,"R01, R04","R01: office spend £23,062.39 exceeds budget £22,750.00 by £312.39
+R04: office overspend of £312.39: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9393
+High,13-14,Valerie Vaz,Walsall South BC,non_london,"R01, R03","R01: office spend £23,127.97 exceeds budget £22,750.00 by £377.97
+R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,2,9409
+High,13-14,Yasmin Qureshi,Bolton South East BC,non_london,"R01, R04","R01: office spend £24,612.18 exceeds budget £22,750.00 by £1,862.18
+R04: office overspend of £1,862.18: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,9417
+High,14-15,Alistair Carmichael,Orkney and Shetland CC,non_london,"R01, R04","R01: office spend £23,643.84 exceeds budget £22,590.65 by £1,053.19
+R04: office overspend of £1,053.19: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8134
+High,14-15,Andrew Stephenson,Pendle BC,non_london,"R01, R04","R01: office spend £24,744.19 exceeds budget £23,250.00 by £1,494.19
+R04: office overspend of £1,494.19: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8156
+High,14-15,David Lammy,Tottenham BC,london,"R01, R04","R01: staffing spend £145,519.99 exceeds budget £145,500.00 by £19.99
+R04: staffing overspend of £19.99: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8264
+High,14-15,Debbie Abrahams,Oldham East and Saddleworth CC,non_london,"R01, R04","R01: staffing spend £146,302.98 exceeds budget £138,600.00 by £7,702.98
+R04: staffing overspend of £7,702.98: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8280
+High,14-15,George Galloway,Bradford West BC,non_london,"R01, R04","R01: office spend £25,065.76 exceeds budget £23,250.00 by £1,815.76
+R04: office overspend of £1,815.76: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8333
+High,14-15,Geraint Davies,Swansea West BC,non_london,"R01, R04","R01: staffing spend £138,720.96 exceeds budget £138,600.00 by £120.96
+R04: staffing overspend of £120.96: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8339
+High,14-15,Meg Munn,"Sheffield, Heeley BC",non_london,"R01, R04","R01: accom spend £19,679.38 exceeds budget £19,558.38 by £121.00
+R04: accom overspend of £121.00: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8559
+High,14-15,Mike Weatherley,Hove BC,non_london,"R01, R04","R01: office spend £23,383.41 exceeds budget £23,250.00 by £133.41
+R04: office overspend of £133.41: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8579
+High,14-15,Nicky Morgan,Loughborough CC,non_london,"R01, R04","R01: staffing spend £138,778.38 exceeds budget £138,600.00 by £178.38
+R04: staffing overspend of £178.38: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,8601
+High,15-16,Anne Morris,Newton Abbot CC,non_london,"R01, R04","R01: accom spend £20,752.32 exceeds budget £20,600.00 by £152.32
+R04: accom overspend of £152.32: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,7360
+High,15-16,Caroline Nokes,Romsey and Southampton North CC,non_london,"R01, R04","R01: accom spend £17,667.88 exceeds budget £15,985.05 by £1,682.83
+R04: accom overspend of £1,682.83: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,7396
+High,15-16,James Davies,Vale of Clwyd CC,non_london,"R01, R04","R01: accom spend £16,384.10 exceeds budget £16,201.60 by £182.50
+R04: accom overspend of £182.50: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,7644
+High,15-16,Owen Thompson,Midlothian CC,non_london,"R01, R04","R01: office spend £22,290.65 exceeds budget £21,450.00 by £840.65
+R04: office overspend of £840.65: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,7909
+High,16-17,Angela Smith,Penistone and Stocksbridge CC,non_london,"R01, R04","R01: accom spend £21,645.00 exceeds budget £20,610.00 by £1,035.00
+R04: accom overspend of £1,035.00: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,6668
+High,17-18,Carolyn Harris,Swansea East BC,non_london,"R01, R04","R01: office spend £26,013.08 exceeds budget £24,150.00 by £1,863.08
+R04: office overspend of £1,863.08: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5977
+High,17-18,Ian Blackford,"Ross, Skye and Lochaber CC",non_london,"R01, R04","R01: staffing spend £150,998.54 exceeds budget £150,900.00 by £98.54
+R04: staffing overspend of £98.54: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,6175
+High,17-18,Jeffrey Donaldson,Lagan Valley CC,non_london,"R01, R04","R01: office spend £24,498.47 exceeds budget £24,150.00 by £348.47
+R04: office overspend of £348.47: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,6207
+High,17-18,Kirstene Hair,Angus CC,non_london,"R01, R04","R01: accom spend £17,844.94 exceeds budget £17,047.80 by £797.14
+R04: accom overspend of £797.14: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,6295
+High,17-18,Mike Gapes,Ilford South BC,london,"R01, R04","R01: office spend £26,893.86 exceeds budget £26,850.00 by £43.86
+R04: office overspend of £43.86: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,6386
+High,17-18,Preet Gill,"Birmingham, Edgbaston BC",non_london,"R01, R04","R01: office spend £26,273.21 exceeds budget £26,125.00 by £148.21
+R04: office overspend of £148.21: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,6469
+High,17-18,Rosie Duffield,Canterbury CC,non_london,"R01, R04","R01: accom spend £21,308.39 exceeds budget £21,031.67 by £276.72
+R04: accom overspend of £276.72: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,6508
+High,17-18,Ruth Smeeth,Stoke-on-Trent North BC,non_london,"R01, R04","R01: office spend £24,563.16 exceeds budget £24,150.00 by £413.16
+R04: office overspend of £413.16: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,6516
+High,18-19,Ann Clwyd,Cynon Valley CC,non_london,"R01, R04","R01: accom spend £6,341.84 exceeds budget £5,150.00 by £1,191.84
+R04: accom overspend of £1,191.84: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5255
+High,18-19,Anna Soubry,Broxtowe CC,non_london,"R01, R04","R01: accom spend £23,364.30 exceeds budget £22,850.00 by £514.30
+R04: accom overspend of £514.30: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5258
+High,18-19,Chris Law,Dundee West BC,non_london,"R01, R04","R01: accom spend £23,138.77 exceeds budget £22,850.00 by £288.77
+R04: accom overspend of £288.77: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5312
+High,18-19,Colin Clark,Gordon CC,non_london,"R01, R04","R01: office spend £26,549.63 exceeds budget £25,993.14 by £556.49
+R04: office overspend of £556.49: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5330
+High,18-19,Damien Moore,Southport BC,non_london,"R01, R04","R01: office spend £25,584.20 exceeds budget £24,880.00 by £704.20
+R04: office overspend of £704.20: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5342
+High,18-19,Derek Thomas,St Ives CC,non_london,"R01, R04","R01: office spend £25,021.82 exceeds budget £24,880.00 by £141.82
+R04: office overspend of £141.82: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5374
+High,18-19,Drew Hendry,"Inverness, Nairn, Badenoch and Strathspey CC",non_london,"R01, R04","R01: office spend £25,109.11 exceeds budget £24,880.00 by £229.11
+R04: office overspend of £229.11: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5383
+High,18-19,Emma Dent Coad,Kensington BC,london,"R01, R04","R01: office spend £27,702.98 exceeds budget £27,660.00 by £42.98
+R04: office overspend of £42.98: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5397
+High,18-19,Helen Goodman,Bishop Auckland CC,non_london,"R01, R04","R01: office spend £25,388.01 exceeds budget £24,880.00 by £508.01
+R04: office overspend of £508.01: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5452
+High,18-19,James Gray,North Wiltshire CC,non_london,"R01, R04","R01: staffing spend £157,191.48 exceeds budget £156,420.00 by £771.48
+R04: staffing overspend of £771.48: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5488
+High,18-19,Layla Moran,Oxford West and Abingdon CC,non_london,"R01, R04","R01: staffing spend £156,283.55 exceeds budget £153,620.00 by £2,663.55
+R04: staffing overspend of £2,663.55: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5583
+High,18-19,Luke Hall,Thornbury and Yate CC,non_london,"R01, R04","R01: accom spend £18,520.30 exceeds budget £18,409.00 by £111.30
+R04: accom overspend of £111.30: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5604
+High,18-19,Marie Rimmer,St Helens South and Whiston BC,non_london,"R01, R04","R01: accom spend £23,163.30 exceeds budget £22,850.00 by £313.30
+R04: accom overspend of £313.30: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5618
+High,18-19,Robert Buckland,South Swindon CC,non_london,"R01, R04","R01: office spend £24,964.34 exceeds budget £24,880.00 by £84.34
+R04: office overspend of £84.34: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5754
+High,19-20,Bridget Phillipson,Houghton and Sunderland South BC,non_london,"R01, R04","R01: staffing spend £159,004.64 exceeds budget £155,930.00 by £3,074.64
+R04: staffing overspend of £3,074.64: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,4499
+High,19-20,Crispin Blunt,Reigate BC,london,"R01, R04","R01: staffing spend £167,110.19 exceeds budget £166,930.00 by £180.19
+R04: staffing overspend of £180.19: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,4560
+High,19-20,Fiona Onasanya,Peterborough BC,non_london,"R01, R04","R01: office spend £2,229.55 exceeds budget £2,153.91 by £75.64
+R04: office overspend of £75.64: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,4641
+High,19-20,Ian Austin,Dudley North BC,non_london,"R01, R04","R01: staffing spend £117,314.22 exceeds budget £116,948.00 by £366.22
+R04: staffing overspend of £366.22: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,4710
+High,19-20,James Cleverly,Braintree CC,non_london,"R01, R04","R01: staffing spend £159,390.76 exceeds budget £155,930.00 by £3,460.76
+R04: staffing overspend of £3,460.76: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,4732
+High,19-20,Martin Whitfield,East Lothian CC,non_london,"R01, R04","R01: office spend £19,650.49 exceeds budget £19,073.00 by £577.49
+R04: office overspend of £577.49: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,4920
+High,19-20,Neil O'Brien,Harborough CC,non_london,"R01, R04","R01: staffing spend £158,736.02 exceeds budget £155,930.00 by £2,806.02
+R04: staffing overspend of £2,806.02: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,4968
+High,19-20,Roger Gale,North Thanet CC,non_london,"R01, R04","R01: staffing spend £162,286.89 exceeds budget £155,930.00 by £6,356.89
+R04: staffing overspend of £6,356.89: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5073
+High,19-20,Ross Thomson,Aberdeen South BC,non_london,"R01, R04","R01: office spend £19,886.99 exceeds budget £19,139.52 by £747.47
+R04: office overspend of £747.47: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5082
+High,19-20,Simon Hoare,North Dorset CC,non_london,"R01, R04","R01: accom spend £33,409.03 exceeds budget £32,315.00 by £1,094.03
+R04: accom overspend of £1,094.03: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,5121
+High,20-21,Dehenna Davison,Bishop Auckland CC,non_london,"R01, R04","R01: accom spend £23,078.26 exceeds budget £23,010.00 by £68.26
+R04: accom overspend of £68.26: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,3865
+High,20-21,Ian Levy,Blyth Valley BC,non_london,"R01, R04","R01: accom spend £23,250.19 exceeds budget £23,010.00 by £240.19
+R04: accom overspend of £240.19: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,3963
+High,21-22,Ben Wallace,Wyre and Preston North CC,non_london,"R01, R04","R01: accom spend £35,847.54 exceeds budget £32,820.00 by £3,027.54
+R04: accom overspend of £3,027.54: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,3091
+High,21-22,Peter Gibson,Darlington BC,non_london,"R01, R04","R01: office spend £27,809.27 exceeds budget £27,470.00 by £339.27
+R04: office overspend of £339.27: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,3534
+High,23-24,Matt Warman,Boston and Skegness CC,non_london,"R01, R04","R01: accom spend £6,556.44 exceeds budget £6,330.00 by £226.44
+R04: accom overspend of £226.44: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,2130
+High,23-24,Tahir Ali,"Birmingham, Hall Green BC",non_london,"R01, R04","R01: office spend £31,172.92 exceeds budget £30,570.00 by £602.92
+R04: office overspend of £602.92: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,2317
+High,24-25,Alison Taylor,Paisley and Renfrewshire North BC,non_london,"R01, R04","R01: office spend £31,359.71 exceeds budget £30,425.75 by £933.96
+R04: office overspend of £933.96: no recovery found in next year's budget note",NA,NA,NA,NA,NA,not sent to LLM,2,727
+High,13-14,Angela Eagle,Wallasey BC,non_london,R01,"R01: staffing spend £138,304.65 exceeds budget £137,200.00 by £1,104.65",NA,NA,NA,NA,NA,not sent to LLM,2,8817
+Medium,15-16,Jim Shannon,Strangford CC,non_london,"R07, R10, R11","R07: staffing spend £167,550.58 is 1.28× the median of 342 non-london-area peers (£130,472.71); the budget note records an uplift
+R10: travel £42,980.36 is 6.80× the median of 336 peers (£6,317.73), robust z = 3.3
+R11: published total £247,741.86 does not equal the sum of categories £245,931.74 (difference £1,810.12)",NA,NA,NA,NA,NA,not sent to LLM,3,7675
+Medium,13-14,Robert Halfon,Harlow CC,london,"R02, R09","R02: accom spend £5,222.00 against a £0 budget
+R09: London-area MP with accommodation spend of £5,222.00",NA,NA,NA,NA,NA,not sent to LLM,3,9317
+Medium,15-16,Alistair Carmichael,Orkney and Shetland CC,non_london,"R10, R11","R10: travel £39,852.87 is 6.31× the median of 336 peers (£6,317.73), robust z = 3.2
+R11: published total £213,313.33 does not equal the sum of categories £211,170.22 (difference £2,143.11)",NA,NA,NA,NA,NA,not sent to LLM,3,7307
+Medium,15-16,Hannah Bardell,Livingston CC,non_london,"R11, R12","R11: published total £187,589.10 does not equal the sum of categories £186,089.10 (difference £1,500.00)
+R12: office: budget £21,450.00 - spend £20,453.51 = £996.49, but remaining is published as £1,086.49",NA,NA,NA,NA,NA,not sent to LLM,3,7592
+Medium,19-20,Vernon Coaker,Gedling CC,non_london,"R06, R13","R06: other (miscellaneous) costs are an exact multiple of £100: £32,100.00
+R13: accommodation_spend is negative (-£5.38), probably a refund",NA,NA,NA,NA,NA,not sent to LLM,3,5188
+Medium,21-22,Matt Western,Warwick and Leamington BC,non_london,"R06, R07","R06: other (miscellaneous) costs are an exact multiple of £100: £200.00
+R07: staffing spend £201,129.70 is 1.19× the median of 506 non-london-area peers (£169,643.38); the budget note records an uplift",NA,NA,NA,NA,NA,not sent to LLM,3,3456
+Medium,24-25,Neil Hudson,Epping Forest CC,london,"R08, R09","R08: budget note says non-london area, but IPSA lists Epping Forest CC as london area
+R09: London-area MP with accommodation spend of £7,966.90",NA,NA,NA,NA,NA,not sent to LLM,3,1408
+Medium,10-11,Chris Bryant,Rhondda CC,NA,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £1,700.00",NA,NA,NA,NA,NA,not sent to LLM,3,10837
+Medium,10-11,Jim Murphy,East Renfrewshire CC,NA,R06,"R06: other (miscellaneous) costs are an exact multiple of £1,000: £2,000.00",NA,NA,NA,NA,NA,not sent to LLM,3,11055
+Medium,12-13,Graeme Morrice,Livingston CC,NA,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £300.00,NA,NA,NA,NA,NA,not sent to LLM,3,9660
+Medium,13-14,Alistair Carmichael,Orkney and Shetland CC,non_london,R10,"R10: travel £44,354.82 is 6.27× the median of 548 peers (£7,070.26), robust z = 3.1",NA,NA,NA,NA,NA,not sent to LLM,3,8786
+Medium,13-14,Caroline Spelman,Meriden CC,non_london,R02,R02: accom spend £146.60 against a £0 budget,NA,NA,NA,NA,NA,not sent to LLM,3,8859
+Medium,13-14,Charlie Elphicke,Dover CC,non_london,R12,"R12: accom: budget £217.10 - spend £217.10 = £0.00, but remaining is published as -£217.10",NA,NA,NA,NA,NA,not sent to LLM,3,8865
+Medium,13-14,David Burrowes,"Enfield, Southgate BC",non_london,R08,"R08: budget note says non-london area, but the office budget £25,350.00 is the standard London-area amount",NA,NA,NA,NA,NA,not sent to LLM,3,8905
+Medium,13-14,David Miliband,South Shields BC,non_london,R02,R02: accom spend £338.27 against a £0 budget,NA,NA,NA,NA,NA,not sent to LLM,3,8920
+Medium,13-14,Gareth Johnson,Dartford CC,london,R10,"R10: London-area MP with travel £9,128.00, above the typical non-London MP (£7,070.26)",NA,NA,NA,NA,NA,not sent to LLM,3,8974
+Medium,13-14,Grant Shapps,Welwyn Hatfield CC,london,R10,"R10: London-area MP with travel £9,809.89, above the typical non-London MP (£7,070.26)",NA,NA,NA,NA,NA,not sent to LLM,3,9013
+Medium,13-14,Jim Dobbin,Heywood and Middleton CC,non_london,R02,R02: accom spend £220.35 against a £0 budget,NA,NA,NA,NA,NA,not sent to LLM,3,9083
+Medium,13-14,Robert Flello,Stoke-on-Trent South BC,non_london,R03,"R03: MP stated they would repay or offset an overspend: ""MP has agreed to offset this by reducing spend in the 2014-15 budget""",NA,NA,NA,NA,NA,not sent to LLM,3,9315
+Medium,13-14,Sadiq Khan,Tooting BC,london,R09,R09: London-area MP with accommodation spend of £213.17,NA,NA,NA,NA,NA,not sent to LLM,3,9332
+Medium,13-14,Tom Brake,Carshalton and Wallington BC,non_london,R08,"R08: budget note says non-london area, but the office budget £25,350.00 is the standard London-area amount",NA,NA,NA,NA,NA,not sent to LLM,3,9399
+Medium,13-14,Tony Lloyd,Manchester Central BC,NA,R02,"R02: accom spend £2,311.82 against a £0 budget",NA,NA,NA,NA,NA,not sent to LLM,3,9406
+Medium,14-15,Crispin Blunt,Reigate BC,london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £300.00,NA,NA,NA,NA,NA,not sent to LLM,3,8237
+Medium,14-15,Douglas Carswell,Clacton CC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £1,000: £2,000.00",NA,NA,NA,NA,NA,not sent to LLM,3,8290
+Medium,14-15,Gareth Johnson,Dartford CC,london,R10,"R10: London-area MP with travel £8,667.20, above the typical non-London MP (£7,261.85)",NA,NA,NA,NA,NA,not sent to LLM,3,8321
+Medium,14-15,John Leech,"Manchester, Withington BC",non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £1,000: £1,000.00",NA,NA,NA,NA,NA,not sent to LLM,3,8452
+Medium,14-15,Paul Maskey,Belfast West BC,non_london,R06,"R06: office costs are an exact multiple of £1,000 (and not the budget): £12,000.00",NA,NA,NA,NA,NA,not sent to LLM,3,8625
+Medium,14-15,Stephen Pound,Ealing North BC,london,R09,R09: London-area MP with accommodation spend of £96.16,NA,NA,NA,NA,NA,not sent to LLM,3,8718
+Medium,15-16,Andrew Rosindell,Romford BC,london,R11,"R11: published total £174,619.35 does not equal the sum of categories £174,564.88 (difference £54.47)",NA,NA,NA,NA,NA,not sent to LLM,3,7329
+Medium,15-16,Angus MacNeil,Na h-Eileanan an Iar CC,non_london,R10,"R10: travel £49,194.76 is 7.79× the median of 336 peers (£6,317.73), robust z = 3.6",NA,NA,NA,NA,NA,not sent to LLM,3,7347
+Medium,15-16,Debbie Abrahams,Oldham East and Saddleworth CC,non_london,R11,"R11: published total £200,106.07 does not equal the sum of categories £191,841.56 (difference £8,264.51)",NA,NA,NA,NA,NA,not sent to LLM,3,7492
+Medium,15-16,George Eustice,Camborne and Redruth CC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £100.00,NA,NA,NA,NA,NA,not sent to LLM,3,7551
+Medium,15-16,Gerry Sutcliffe,Bradford South BC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £1,300.00",NA,NA,NA,NA,NA,not sent to LLM,3,7564
+Medium,15-16,Ian Liddell-Grainger,Bridgwater and West Somerset CC,non_london,R11,"R11: published total £188,445.93 does not equal the sum of categories £186,575.23 (difference £1,870.70)",NA,NA,NA,NA,NA,not sent to LLM,3,7624
+Medium,15-16,James Cartlidge,South Suffolk CC,non_london,R11,"R11: published total £113,069.08 does not equal the sum of categories £113,041.70 (difference £27.38)",NA,NA,NA,NA,NA,not sent to LLM,3,7641
+Medium,15-16,Kevin Brennan,Cardiff West BC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £200.00,NA,NA,NA,NA,NA,not sent to LLM,3,7754
+Medium,15-16,Margaret Ritchie,South Down CC,non_london,R11,"R11: published total £200,118.61 does not equal the sum of categories £199,129.09 (difference £989.52)",NA,NA,NA,NA,NA,not sent to LLM,3,7798
+Medium,15-16,Martin Horwood,Cheltenham BC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £3,300.00",NA,NA,NA,NA,NA,not sent to LLM,3,7826
+Medium,15-16,Michael Meacher,Oldham West and Royton BC,non_london,R11,"R11: published total £207,795.19 does not equal the sum of categories £206,006.25 (difference £1,788.94)",NA,NA,NA,NA,NA,not sent to LLM,3,7850
+Medium,15-16,Paul Maskey,Belfast West BC,non_london,R06,"R06: office costs are an exact multiple of £1,000 (and not the budget): £12,000.00",NA,NA,NA,NA,NA,not sent to LLM,3,7922
+Medium,15-16,Stephen Twigg,"Liverpool, West Derby BC",non_london,R11,"R11: published total £177,279.75 does not equal the sum of categories £177,157.89 (difference £121.86)",NA,NA,NA,NA,NA,not sent to LLM,3,8045
+Medium,15-16,Stewart McDonald,Glasgow South BC,non_london,R11,"R11: published total £197,328.80 does not equal the sum of categories £192,811.45 (difference £4,517.35)",NA,NA,NA,NA,NA,not sent to LLM,3,8056
+Medium,15-16,Vernon Coaker,Gedling CC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £300.00,NA,NA,NA,NA,NA,not sent to LLM,3,8095
+Medium,16-17,Alex Salmond,Gordon CC,non_london,R10,"R10: travel £63,356.96 is 8.63× the median of 480 peers (£7,337.44), robust z = 3.2",NA,NA,NA,NA,NA,not sent to LLM,3,6636
+Medium,16-17,Jim Dowd,Lewisham West and Penge BC,london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £1,200.00",NA,NA,NA,NA,NA,not sent to LLM,3,6925
+Medium,16-17,Mhairi Black,Paisley and Renfrewshire South CC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £300.00,NA,NA,NA,NA,NA,not sent to LLM,3,7059
+Medium,16-17,Tom Watson,West Bromwich East BC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £500.00,NA,NA,NA,NA,NA,not sent to LLM,3,7258
+Medium,17-18,Emma Little-Pengelly,Belfast South BC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £100.00,NA,NA,NA,NA,NA,not sent to LLM,3,6094
+Medium,17-18,Mims Davies,Eastleigh BC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £200.00,NA,NA,NA,NA,NA,not sent to LLM,3,6392
+Medium,17-18,Natascha Engel,North East Derbyshire CC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £4,200.00",NA,NA,NA,NA,NA,not sent to LLM,3,6397
+Medium,17-18,Rachel Reeves,Leeds West BC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £500.00,NA,NA,NA,NA,NA,not sent to LLM,3,6473
+Medium,18-19,Alistair Carmichael,Orkney and Shetland CC,non_london,R11,"R11: published total £228,761.34 does not equal the sum of categories £223,970.21 (difference £4,791.13)",NA,NA,NA,NA,NA,not sent to LLM,3,5228
+Medium,18-19,Caroline Nokes,Romsey and Southampton North CC,non_london,R11,"R11: published total £153,169.69 does not equal the sum of categories £153,212.29 (difference -£42.60)",NA,NA,NA,NA,NA,not sent to LLM,3,5294
+Medium,18-19,Gareth Johnson,Dartford CC,london,R10,"R10: London-area MP with travel £10,062.87, above the typical non-London MP (£8,240.62)",NA,NA,NA,NA,NA,not sent to LLM,3,5409
+Medium,18-19,Gavin Shuker,Luton South BC,non_london,R11,"R11: published total £176,393.32 does not equal the sum of categories £176,849.32 (difference -£456.00)",NA,NA,NA,NA,NA,not sent to LLM,3,5415
+Medium,18-19,Guy Opperman,Hexham CC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £500.00,NA,NA,NA,NA,NA,not sent to LLM,3,5445
+Medium,18-19,Kate Osamor,Edmonton BC,london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £300.00,NA,NA,NA,NA,NA,not sent to LLM,3,5561
+Medium,18-19,Richard Burden,"Birmingham, Northfield BC",non_london,R11,"R11: published total £198,049.28 does not equal the sum of categories £197,751.58 (difference £297.70)",NA,NA,NA,NA,NA,not sent to LLM,3,5748
+Medium,19-20,Andrea Jenkyns,Morley and Outwood CC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £900.00,NA,NA,NA,NA,NA,not sent to LLM,3,4433
+Medium,19-20,Bill Grant,"Ayr, Carrick and Cumnock CC",non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £6,300.00",NA,NA,NA,NA,NA,not sent to LLM,3,4488
+Medium,19-20,Bob Stewart,Beckenham BC,london,R09,R09: London-area MP with accommodation spend of £120.00,NA,NA,NA,NA,NA,not sent to LLM,3,4494
+Medium,19-20,John Mann,Bassetlaw CC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £43,200.00",NA,NA,NA,NA,NA,not sent to LLM,3,4786
+Medium,19-20,Kieran Mullan,Crewe and Nantwich CC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £300.00,NA,NA,NA,NA,NA,not sent to LLM,3,4846
+Medium,19-20,Susan Jones,Clwyd South CC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £6,300.00",NA,NA,NA,NA,NA,not sent to LLM,3,5157
+Medium,19-20,Zac Goldsmith,Richmond Park BC,london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £4,200.00",NA,NA,NA,NA,NA,not sent to LLM,3,5206
+Medium,20-21,Chris Law,Dundee West BC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £1,000: £2,000.00",NA,NA,NA,NA,NA,not sent to LLM,3,3801
+Medium,20-21,Craig Whittaker,Calder Valley CC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £100.00,NA,NA,NA,NA,NA,not sent to LLM,3,3828
+Medium,20-21,Gavin Newlands,Paisley and Renfrewshire North CC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £300.00,NA,NA,NA,NA,NA,not sent to LLM,3,3914
+Medium,20-21,Richard Burden,"Birmingham, Northfield BC",NA,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £200.00,NA,NA,NA,NA,NA,not sent to LLM,3,4260
+Medium,20-21,Robert Syms,Poole BC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £5,200.00",NA,NA,NA,NA,NA,not sent to LLM,3,4277
+Medium,21-22,Anne Morris,Newton Abbot CC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £1,700.00",NA,NA,NA,NA,NA,not sent to LLM,3,3073
+Medium,21-22,Carol Monaghan,Glasgow North West BC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £200.00,NA,NA,NA,NA,NA,not sent to LLM,3,3108
+Medium,21-22,Gareth Johnson,Dartford CC,london,R10,"R10: London-area MP with travel £7,560.25, above the typical non-London MP (£5,969.11)",NA,NA,NA,NA,NA,not sent to LLM,3,3229
+Medium,21-22,John Nicolson,Ochil and South Perthshire CC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £1,800.00",NA,NA,NA,NA,NA,not sent to LLM,3,3338
+Medium,21-22,Martyn Day,Linlithgow and East Falkirk CC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £100.00,NA,NA,NA,NA,NA,not sent to LLM,3,3449
+Medium,21-22,Rosena Allin-Khan,Tooting BC,london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £800.00,NA,NA,NA,NA,NA,not sent to LLM,3,3577
+Medium,22-23,Aaron Bell,Newcastle-under-Lyme BC,non_london,R07,"R07: staffing spend £220,613.59 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2357
+Medium,22-23,Alex Sobel,Leeds North West BC,non_london,R07,"R07: staffing spend £218,824.18 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2373
+Medium,22-23,Alyn Smith,Stirling CC,non_london,R07,"R07: staffing spend £221,359.03 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2383
+Medium,22-23,Andrew Mitchell,Sutton Coldfield BC,non_london,R07,"R07: staffing spend £215,742.68 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2395
+Medium,22-23,Bim Afolami,Hitchin and Harpenden CC,non_london,R07,"R07: staffing spend £215,933.66 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2438
+Medium,22-23,Bridget Phillipson,Houghton and Sunderland South BC,non_london,R07,"R07: staffing spend £221,012.89 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2447
+Medium,22-23,Caroline Lucas,"Brighton, Pavilion BC",non_london,R07,"R07: staffing spend £216,352.60 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2453
+Medium,22-23,Carolyn Harris,Swansea East BC,non_london,R07,"R07: staffing spend £219,483.59 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2455
+Medium,22-23,Cat Smith,Lancaster and Fleetwood CC,non_london,R07,"R07: staffing spend £217,537.91 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2456
+Medium,22-23,Charlotte Nichols,Warrington North BC,non_london,R07,"R07: staffing spend £215,928.24 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2460
+Medium,22-23,Chris Bryant,Rhondda CC,non_london,R07,"R07: staffing spend £221,580.68 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2464
+Medium,22-23,Colum Eastwood,Foyle CC,non_london,R07,"R07: staffing spend £219,805.82 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2491
+Medium,22-23,Dan Carden,"Liverpool, Walton BC",non_london,R07,"R07: staffing spend £221,058.39 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2504
+Medium,22-23,David Linden,Glasgow East BC,non_london,R07,"R07: staffing spend £217,788.65 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2520
+Medium,22-23,David Warburton,Somerton and Frome CC,non_london,R07,"R07: staffing spend £220,167.90 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2525
+Medium,22-23,Drew Hendry,"Inverness, Nairn, Badenoch and Strathspey CC",non_london,R07,"R07: staffing spend £216,470.25 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2539
+Medium,22-23,Fay Jones,Brecon and Radnorshire CC,non_london,R07,"R07: staffing spend £216,347.82 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2557
+Medium,22-23,Gill Furniss,"Sheffield, Brightside and Hillsborough BC",non_london,R07,"R07: staffing spend £218,091.65 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2584
+Medium,22-23,Grahame Morris,Easington CC,non_london,R07,"R07: staffing spend £216,409.71 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2590
+Medium,22-23,Ian Lavery,Wansbeck CC,non_london,R07,"R07: staffing spend £219,699.27 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2616
+Medium,22-23,James Daly,Bury North BC,non_london,R07,"R07: staffing spend £221,149.34 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2633
+Medium,22-23,John Baron,Basildon and Billericay BC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £700.00,NA,NA,NA,NA,NA,not sent to LLM,3,2666
+Medium,22-23,John Healey,Wentworth and Dearne CC,non_london,R07,"R07: staffing spend £221,738.76 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2671
+Medium,22-23,Julie Elliott,Sunderland Central BC,non_london,R07,"R07: staffing spend £218,419.52 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2698
+Medium,22-23,Kate Kniveton,Burton CC,non_london,R07,"R07: staffing spend £220,965.86 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2709
+Medium,22-23,Kate Osborne,Jarrow BC,non_london,R07,"R07: staffing spend £220,629.84 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2711
+Medium,22-23,Kenny MacAskill,East Lothian CC,non_london,R07,"R07: staffing spend £216,284.68 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2716
+Medium,22-23,Khalid Mahmood,"Birmingham, Perry Barr BC",non_london,R07,"R07: staffing spend £221,700.11 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2722
+Medium,22-23,Liam Byrne,"Birmingham, Hodge Hill BC",non_london,R07,"R07: staffing spend £221,541.17 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2738
+Medium,22-23,Lloyd Russell-Moyle,"Brighton, Kemptown BC",non_london,R07,"R07: staffing spend £221,713.69 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2747
+Medium,22-23,Lucy Powell,Manchester Central BC,non_london,R07,"R07: staffing spend £217,063.80 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2752
+Medium,22-23,Maria Eagle,Garston and Halewood BC,non_london,R07,"R07: staffing spend £219,387.54 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2766
+Medium,22-23,Mark Fletcher,Bolsover CC,non_london,R07,"R07: staffing spend £218,536.06 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2771
+Medium,22-23,Martyn Day,Linlithgow and East Falkirk CC,non_london,R07,"R07: staffing spend £218,374.16 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2786
+Medium,22-23,Matt Western,Warwick and Leamington BC,non_london,R07,"R07: staffing spend £220,066.69 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2793
+Medium,22-23,Michael Gove,Surrey Heath CC,non_london,R07,"R07: staffing spend £221,388.23 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2802
+Medium,22-23,Mick Whitley,Birkenhead BC,non_london,R07,"R07: staffing spend £221,750.00 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2806
+Medium,22-23,Neil O'Brien,Harborough CC,non_london,R07,"R07: staffing spend £217,283.15 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2827
+Medium,22-23,Nia Griffith,Llanelli CC,non_london,R07,"R07: staffing spend £218,505.85 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2829
+Medium,22-23,Olivia Blake,"Sheffield, Hallam CC",non_london,R07,"R07: staffing spend £219,419.58 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2844
+Medium,22-23,Patrick Grady,Glasgow North BC,non_london,R07,"R07: staffing spend £216,034.32 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2849
+Medium,22-23,Paul Bristow,Peterborough BC,non_london,R07,"R07: staffing spend £217,034.96 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2852
+Medium,22-23,Paul Maynard,Blackpool North and Cleveleys BC,non_london,R07,"R07: staffing spend £220,489.86 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2857
+Medium,22-23,Peter Kyle,Hove BC,non_london,R07,"R07: staffing spend £217,701.01 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2870
+Medium,22-23,Rachael Maskell,York Central BC,non_london,R07,"R07: staffing spend £221,375.35 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2878
+Medium,22-23,Rachel Reeves,Leeds West BC,non_london,R07,"R07: staffing spend £218,568.05 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2881
+Medium,22-23,Richard Burgon,Leeds East BC,non_london,R07,"R07: staffing spend £221,398.51 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2888
+Medium,22-23,Robin Millar,Aberconwy CC,non_london,R07,"R07: staffing spend £215,680.88 is 1.15× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2906
+Medium,22-23,Robin Walker,Worcester BC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £400.00,NA,NA,NA,NA,NA,not sent to LLM,3,2907
+Medium,22-23,Steven Bonnar,"Coatbridge, Chryston and Bellshill BC",non_london,R10,"R10: travel £65,442.18 is 8.07× the median of 525 peers (£8,109.47), robust z = 3.1",NA,NA,NA,NA,NA,not sent to LLM,3,2970
+Medium,22-23,Stuart McDonald,"Cumbernauld, Kilsyth and Kirkintilloch East CC",non_london,R07,"R07: staffing spend £220,254.81 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2975
+Medium,22-23,Thangam Debbonaire,Bristol West BC,non_london,R07,"R07: staffing spend £217,109.60 is 1.16× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2981
+Medium,22-23,Tim Farron,Westmorland and Lonsdale CC,non_london,R07,"R07: staffing spend £221,290.94 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2986
+Medium,22-23,Tommy Sheppard,Edinburgh East BC,non_london,R07,"R07: staffing spend £221,643.55 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2994
+Medium,22-23,Tony Lloyd,Rochdale CC,non_london,R07,"R07: staffing spend £221,379.40 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,2996
+Medium,22-23,Yasmin Qureshi,Bolton South East BC,non_london,R07,"R07: staffing spend £221,500.31 is 1.18× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,3014
+Medium,22-23,Yvette Cooper,"Normanton, Pontefract and Castleford CC",non_london,R07,"R07: staffing spend £218,707.14 is 1.17× the median of 535 non-london-area peers (£187,498.75); the budget note records no uplift",NA,NA,NA,NA,NA,not sent to LLM,3,3015
+Medium,23-24,Gagan Mohindra,South West Hertfordshire CC,london,R10,"R10: London-area MP with travel £10,802.73, above the typical non-London MP (£8,839.26)",NA,NA,NA,NA,NA,not sent to LLM,3,1902
+Medium,23-24,Shaun Bailey,West Bromwich West BC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £1,600.00",NA,NA,NA,NA,NA,not sent to LLM,3,2279
+Medium,24-25,Ben Spencer,Runnymede and Weybridge CC,london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £600.00,NA,NA,NA,NA,NA,not sent to LLM,3,812
+Medium,24-25,Bob Neill,Bromley and Chislehurst BC,non_london,R08,"R08: budget note says london area, but IPSA lists Bromley and Chislehurst BC as non-london area",NA,NA,NA,NA,NA,not sent to LLM,3,823
+Medium,24-25,Bob Stewart,Beckenham BC,non_london,R08,"R08: budget note says london area, but IPSA lists Beckenham BC as non-london area",NA,NA,NA,NA,NA,not sent to LLM,3,825
+Medium,24-25,Chris Murray,Edinburgh East and Musselburgh BC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £1,000: £5,000.00",NA,NA,NA,NA,NA,not sent to LLM,3,879
+Medium,24-25,Emma Reynolds,Wycombe CC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £600.00,NA,NA,NA,NA,NA,not sent to LLM,3,994
+Medium,24-25,Felicity Buchan,Kensington BC,non_london,R08,"R08: budget note says london area, but IPSA lists Kensington BC as non-london area",NA,NA,NA,NA,NA,not sent to LLM,3,999
+Medium,24-25,Gerald Jones,Merthyr Tydfil and Aberdare CC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £2,700.00",NA,NA,NA,NA,NA,not sent to LLM,3,1029
+Medium,24-25,Gill Furniss,Sheffield Brightside and Hillsborough BC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £8,400.00",NA,NA,NA,NA,NA,not sent to LLM,3,1032
+Medium,24-25,Harriet Harman,Camberwell and Peckham BC,non_london,R08,"R08: budget note says london area, but IPSA lists Camberwell and Peckham BC as non-london area",NA,NA,NA,NA,NA,not sent to LLM,3,1057
+Medium,24-25,Karen Buck,Westminster North BC,non_london,R08,"R08: budget note says london area, but IPSA lists Westminster North BC as non-london area",NA,NA,NA,NA,NA,not sent to LLM,3,1217
+Medium,24-25,Lyn Brown,West Ham BC,non_london,R08,"R08: budget note says london area, but IPSA lists West Ham BC as non-london area",NA,NA,NA,NA,NA,not sent to LLM,3,1308
+Medium,24-25,Oliver Ryan,Burnley CC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £1,000: £3,000.00",NA,NA,NA,NA,NA,not sent to LLM,3,1430
+Medium,24-25,Paul Beresford,Mole Valley CC,non_london,R08,"R08: budget note says london area, but IPSA lists Mole Valley CC as non-london area",NA,NA,NA,NA,NA,not sent to LLM,3,1445
+Medium,24-25,Tom Collins,Worcester BC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £1,500.00",NA,NA,NA,NA,NA,not sent to LLM,3,1647
+Medium,25-26,Claire Hughes,Bangor Aberconwy CC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £7,800.00",NA,NA,NA,NA,NA,not sent to LLM,3,147
+Medium,25-26,Connor Rand,Altrincham and Sale West BC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £1,000: £1,000.00",NA,NA,NA,NA,NA,not sent to LLM,3,155
+Medium,25-26,Helen Maguire,Epsom and Ewell BC,london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £500.00,NA,NA,NA,NA,NA,not sent to LLM,3,263
+Medium,25-26,Lilian Greenwood,Nottingham South BC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £700.00,NA,NA,NA,NA,NA,not sent to LLM,3,409
+Medium,25-26,Steve Darling,Torbay BC,non_london,R06,R06: other (miscellaneous) costs are an exact multiple of £100: £400.00,NA,NA,NA,NA,NA,not sent to LLM,3,634
+Medium,25-26,Tom Morrison,Cheadle BC,non_london,R06,"R06: other (miscellaneous) costs are an exact multiple of £100: £1,500.00",NA,NA,NA,NA,NA,not sent to LLM,3,656
