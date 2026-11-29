@@ -63,6 +63,7 @@ glimpse(total_spend)
 ```
 
 Structural changes in the naming convention of mp expense data is visualised below, these structural idiosyncracies are triaged and mitigated below.
+
 :::{.column-page}
 ```{r, visualisation of data}
 #| fig-width: 14
@@ -126,6 +127,7 @@ ggplot(coverage, aes(financial_year, column, fill = pct_filled)) +
        x = NULL, y = NULL) +
   year_axis + theme(panel.grid = element_blank())
 ```
+
 :::
 
 ## Clean
@@ -257,16 +259,6 @@ glimpse(total_spend)
 ```{r}
 # MPs per year
 total_spend |> count(financial_year)
-
-# Accommodation reasons should mention renting / hotels / owning - a year near 0 means shifted columns
-total_spend |>
-  group_by(financial_year) |>
-  summarise(accom_reason_ok = mean(grepl("rent|hotel|own", accom_reason, ignore.case = TRUE), na.rm = TRUE))
-
-# Duplicates (same MP twice in a year - e.g. changed seat)
-total_spend |>
-  count(financial_year, p_id) |>
-  filter(n > 1)
 
 # Budget - spend = remaining?
 total_spend |>
