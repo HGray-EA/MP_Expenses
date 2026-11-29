@@ -43,6 +43,8 @@ DATABRICKS_TOKEN <- Sys.getenv("DATABRICKS_TOKEN")
 
 ```{r}
 source("tot_spend_import.R")
+
+"overspend_note" %in% names(total_spend)   # should be TRUE
 ```
 
 ### 1. Policy (what each flag is tested against)
@@ -475,7 +477,7 @@ case_input <- function(i) {
   money <- c("office_budget", "office_spend", "remaining_office_budget", "staffing_budget", "staffing_spend",
              "remaining_staffing_budget", "accom_budget", "accommodation_spend", "remaining_accommodation_budget",
              "windup_spend", "travel_spend", "other_spend", "total_spend_calc", "published_total")
-  figures <- map(set_names(money), \(m) r[[m]]) |> discard(is.na)
+  figures <- map(purrr::set_names(money), \(m) r[[m]]) |> discard(is.na)
   pol_ids <- unique(unlist(str_split(flag_policy[str_split(coalesce(t$flag_codes, ""), ", ")[[1]]], ",")))
   list(
     financial_year = r$financial_year, mp = r$m_ps_name, constituency = r$constituency,
