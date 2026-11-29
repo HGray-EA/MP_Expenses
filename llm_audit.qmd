@@ -1,656 +1,413 @@
 ---
-title: "LLM Audit approach"
+title: "MP expenses: risk-based review priorities, 2015-16"
 format:
   html:
     theme: flatly
     toc: true
-    toc-depth: 3
     toc-location: right
     number-sections: true
-    callout-icon: false
+    mermaid:
+      theme: neutral
+execute:
+  message: false
+  warning: false
 ---
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(message=FALSE,warning=FALSE, echo=FALSE, cache=TRUE)
-```
-Use llm to work with messy data and interpret new col creation and prioritise risk which creates cases which can be followed up by human. 
 
-## Risk triage: which MP-years should a human look at first?
+## Purpose
 
-Rules set the review priority. The LLM explains each case and may move its priority by at most one level,
-and only if the evidence it cites is actually in the data it was given.
-A high priority means *look here first*. It is not a finding of wrongdoing.
+This report ranks MPs' IPSA business costs for **financial year 2015-16** by **how much they
+deserve a closer look**. All years are loaded so that R2 (repeat overspending) can use each MP's
+history, but only 2015-16 MP-years are scored, sent to the LLM and ranked.
+Two methods assess the same MP-years **independently**:
 
-Priority scale: **1 Critical** · **2 High** · **3 Medium** · **4 Low**
+- **Rules**: five transparent tests (R1–R5) based on IPSA's rules, combined into a score.
+- **LLM**: a language model sees only the raw published figures and notes (no rule flags,
+  no MP name) and gives its own priority with a reason.
 
-```{r setup-triage}
-library(tidyverse)
-library(httr2)
-library(jsonlite)
-library(digest)
+Where the two agree, we can be more confident. Where they disagree is where a human reviewer
+should look first. **A high priority is not a finding of wrongdoing.** Every decision is made by a person.
 
-# --- settings --------------------------------------------------------------------------
-ENDPOINT       <- "https://adb-3093146533732165.5.azuredatabricks.net/ai-gateway/mlflow/v1/responses"
-MODEL          <- "system.ai.gpt-oss-120b"
-PROMPT_VERSION <- "triage-v1"     # change if you edit the prompt -> cases are re-assessed
-CACHE_DIR      <- "llm_cache"     # one file per assessment: raw output kept as evidence
-LLM_LIMIT      <- 20              # test on 20 cases first; set to Inf for all
-CALIBRATION    <- 0.02            # share of Low cases also sent to the LLM, to check the rules
-PARALLEL       <- 4               # simultaneous requests to the gateway
+| Rule | What it tests | Why it matters |
+|---|---|---|
+| **R1** | Spend above a capped budget (office, staffing or accommodation) | Overspends must be repaid to IPSA. Scored higher if material (≥ 1% of the budget or ≥ £1,000) |
+| **R2** | Overspent in 2 or more different financial years | A repeated pattern, not a one-off |
+| **R3** | London-area MP with accommodation spend | London MPs are normally not eligible (Outer London opt-in is the exception) |
+| **R4** | Other (miscellaneous) costs an exact multiple of £100 | Annual totals of real claims are rarely round (~1 in 100) |
+| **R5** | Published figures don't add up (budget − spend ≠ remaining, or published total ≠ sum of categories) | Data or accounting error |
 
-# Token comes from the environment, never from the code (put it in ~/.Renviron)
-DATABRICKS_TOKEN <- Sys.getenv("DATABRICKS_TOKEN")
-```
+## Pipeline
 
-```{r}
-source("tot_spend_import.R")
-
-"overspend_note" %in% names(total_spend)   # should be TRUE
+```{mermaid}
+flowchart LR
+  A[" Public data<br/>IPSA's published<br/>MP spending"] --> B["📏 Rule checks<br/>Five tests based<br/>on IPSA's rules"]
+  A --> C["AI review<br/>Reads the same figures<br/>without seeing IPSA rules"]
+  B --> D{"Compare<br/>Do they agree?"}
+  C --> D
+  D --> E[" Human review<br/>MPs prioritised<br/>for further audit"]
 ```
 
-### 1. Policy (what each flag is tested against)
+## Set-up
 
-Summaries of IPSA rules, with sources. Rules changed over the 16 years, so for a formal finding
-check the paragraph in the edition of the Scheme in force that year (the 19th edition, now called
-the Funding Scheme for MPs, was published on 12 March 2026).
+```{r packages}
+library(pacman)
+p_load(tidyverse, httr2, jsonlite, digest, DT)
 
-```{r policy}
-policy <- tribble(
-  ~policy_id, ~rule, ~quote, ~source,
-  "P1", "An MP who spends more than a capped budget must repay the overspend to IPSA.",
-        "MPs who overspend their budget are required to repay this amount to IPSA.",
-        "https://theipsa.org.uk/freedom-of-information/2018-19/cas-122360",
-  "P2", "Spending above a budget may not be offset against the next year's budget, except at IPSA's discretion in exceptional circumstances; the next year's budget is then reduced accordingly. Costs may not be moved between budgets without IPSA's agreement.",
-        "may not be offset from budgets in the subsequent year",
-        "https://ipsaonline.org.uk/guidance/reports-and-budgeting",
-  "P3", "Since 2017-18, amounts not repaid within 30 days of notification are deducted from further payments to the MP (before 2017-18: within one month, possibly from salary).",
-        "deducted from further payments of claims",
-        "https://theipsa.org.uk/freedom-of-information/2018-19/cas-122284",
-  "P4", "Owing money to IPSA, or being asked to repay, does not by itself indicate a breach.",
-        "does not indicate any breach of the MPs' Scheme",
-        "https://theipsa.org.uk/freedom-of-information/2016-17/cas-50722",
-  "P5", "London-area MPs are not eligible for accommodation funding, except Outer London MPs who opt for it instead of the London Area Living Payment.",
-        NA, "https://information.ipsaonline.org.uk/guidance/accommodation-costs",
-  "P6", "Some constituencies are designated London-area; their MPs get larger capped budgets and the London Area Living Payment. The list was updated for the July 2024 boundaries.",
-        NA, "https://ipsaonline.org.uk/notices/london-area-constituencies-after-the-general-election",
-  "P7", "For constituency offices and accommodation, the constituency includes anywhere within 20 miles of its boundary.",
-        NA, "https://information.ipsaonline.org.uk/guidance/rules-and-eligibility",
-  "P8", "No IPSA funding for new staff who are connected parties (family or business partners) employed after 9 June 2017; earlier ones are protected.",
-        NA, "https://ipsaonline.org.uk/guidance/funding-for-staffing"
+source("tot_spend_import.R")   # creates `total_spend`
+
+# ---- settings (change here only) -----------------------------------------------------
+ENDPOINT <- Sys.getenv("DATABRICKS_ENDPOINT",
+  "https://adb-3093146533732165.5.azuredatabricks.net/ai-gateway/mlflow/v1/responses")
+MODEL          <- Sys.getenv("DATABRICKS_MODEL", "system.ai.gpt-oss-120b")
+PROMPT_VERSION <- "blind-v2"    # change whenever the prompt changes
+LLM_PER_LEVEL  <- 10            # MP-years sampled per rule level (High/Medium/Low/None)
+CACHE          <- "llm_cache"   # one file per LLM answer: the audit trail of what the model said
+SEED           <- 2016
+FOCUS_YEAR     <- "15-16"       # financial year to assess (format as in `financial_year`)
+
+# Record when the data were downloaded, for the audit trail
+data_files <- list.files("raw", pattern = "\\.csv$", full.names = TRUE)
+data_downloaded <- if (length(data_files)) format(min(file.mtime(data_files)), "%d %B %Y") else "unknown"
+```
+
+Data downloaded from IPSA on **`r data_downloaded`**.
+
+## Rules
+
+```{r helpers}
+gbp <- function(x) if_else(is.na(x), "n/a", paste0("£", formatC(as.numeric(x), format = "f", digits = 0, big.mark = ",")))
+
+# Amount spent above a budget; 0 when there is no (or a £0) budget
+over_by <- function(spend, budget) coalesce(if_else(coalesce(budget, 0) > 0, pmax(spend - budget, 0), 0), 0)
+
+# Exact multiple of m (within half a penny)
+is_round <- function(x, m = 100) coalesce(x >= m & abs(x - round(x / m) * m) < 0.005, FALSE)
+
+# Quick checks, so changes to the helpers can't silently break the rules
+stopifnot(
+  gbp(1234.4) == "£1,234", gbp(NA) == "n/a",
+  over_by(110, 100) == 10, over_by(90, 100) == 0, over_by(50, 0) == 0, over_by(NA, 100) == 0,
+  is_round(500), !is_round(500.01), !is_round(50), !is_round(NA)
 )
-
-# Which policy each flag is tested against
-flag_policy <- c(R01 = "P1", R02 = "P2", R03 = "P1,P2,P3,P4", R04 = "P1,P2,P3", R05 = "P1",
-                 R06 = "P1", R07 = "P1", R08 = "P6", R09 = "P5,P6", R10 = "P7",
-                 R11 = "P1", R12 = "P1", R13 = "P1")
 ```
 
-### 2. Reference data: IPSA's London-area constituencies (from 5 July 2024)
-
-Used to check that each MP's London / non-London budget matches IPSA's designation.
-This is about the **constituency**, which is public. MPs' home addresses are not used.
-
-```{r london-area}
-london_area_2024 <- c(
-  "Barking", "Battersea", "Beaconsfield", "Beckenham and Penge", "Bermondsey and Old Southwark",
-  "Bethnal Green and Stepney", "Bexleyheath and Crayford", "Brent East", "Brent West",
-  "Brentford and Isleworth", "Brentwood and Ongar", "Bromley and Biggin Hill", "Broxbourne",
-  "Carshalton and Wallington", "Chelsea and Fulham", "Chingford and Woodford Green", "Chipping Barnet",
-  "Cities of London and Westminster", "Clapham and Brixton Hill", "Croydon East", "Croydon South",
-  "Croydon West", "Dagenham and Rainham", "Dartford", "Dorking and Horley", "Dulwich and West Norwood",
-  "Ealing Central and Acton", "Ealing North", "Ealing Southall", "East Ham", "East Surrey",
-  "Edmonton and Winchmore Hill", "Eltham and Chislehurst", "Enfield North", "Epping Forest",
-  "Epsom and Ewell", "Erith and Thamesmead", "Esher and Walton", "Feltham and Heston",
-  "Finchley and Golders Green", "Greenwich and Woolwich", "Hackney North and Stoke Newington",
-  "Hackney South and Shoreditch", "Hammersmith and Chiswick", "Hampstead and Highgate", "Harlow",
-  "Harrow East", "Harrow West", "Hayes and Harlington", "Hendon", "Hertford and Stortford",
-  "Hertsmere", "Holborn and St Pancras", "Hornchurch and Upminster", "Hornsey and Friern Barnet",
-  "Ilford North", "Ilford South", "Islington North", "Islington South and Finsbury",
-  "Kensington and Bayswater", "Kingston and Surbiton", "Lewisham East", "Lewisham North",
-  "Lewisham West and East Dulwich", "Leyton and Wanstead", "Mitcham and Morden",
-  "Old Bexley and Sidcup", "Orpington", "Peckham", "Poplar and Limehouse", "Putney",
-  "Queen's Park and Maida Vale", "Reigate", "Richmond Park", "Romford",
-  "Ruislip, Northwood, and Pinner", "Runnymede and Weybridge", "Sevenoaks", "Slough",
-  "South West Hertfordshire", "Southgate and Wood Green", "Spelthorne", "St Albans",
-  "Stratford and Bow", "Streatham and Croydon North", "Sutton and Cheam", "Thurrock", "Tooting",
-  "Tottenham", "Twickenham", "Uxbridge and South Ruislip", "Vauxhall and Camberwell Green",
-  "Walthamstow", "Watford", "Welwyn Hatfield", "West Ham and Beckton", "Wimbledon", "Windsor"
-)
-# Source: https://information.ipsaonline.org.uk/guidance/rules-and-eligibility
-
-# "Erith and Thamesmead BC" -> "erith and thamesmead"
-norm_seat <- function(x) {
-  x |> str_to_lower() |> str_replace_all("&", "and") |> str_remove("\\s+(bc|cc)$") |>
-    str_replace_all("[^a-z ]", " ") |> str_squish()
-}
-london_area_norm <- norm_seat(london_area_2024)
-cat(length(london_area_2024), "London-area constituencies\n")
-```
-
-Optional: distance from Westminster for travel peer groups. Download ONS
-*Westminster Parliamentary Constituencies (July 2024) Boundaries UK* (it includes `LAT` and `LONG`
-columns) from data.gov.uk, save the table as `geo/pcon24.csv`, and the travel test will compare
-MPs with others a similar distance away. Without it, travel is compared within London / non-London.
-
-```{r geography}
-westminster <- c(lat = 51.4995, lon = -0.1248)
-haversine_km <- function(lat, lon) {
-  r <- pi / 180
-  a <- sin((lat - westminster[["lat"]]) * r / 2)^2 +
-       cos(westminster[["lat"]] * r) * cos(lat * r) * sin((lon - westminster[["lon"]]) * r / 2)^2
-  6371 * 2 * asin(sqrt(a))
-}
-geo <- if (file.exists("geo/pcon24.csv")) {
-  read_csv("geo/pcon24.csv", show_col_types = FALSE) |>
-    transmute(seat = norm_seat(PCON24NM), km_to_westminster = haversine_km(LAT, LONG))
-} else NULL
-```
-
-### 3. Prepare
-
-```{r prepare}
-num_words <- "one|two|three|four|five|six|seven|eight|nine|ten|eleven|\\d+"
-
-base <- total_spend |>
+```{r rules}
+flags <- total_spend |>
   mutate(
     row_id   = row_number(),
     fy_start = 2000L + as.integer(substr(financial_year, 1, 2)),
-    seat     = norm_seat(constituency),
-    all_text = str_to_lower(paste(office_reason, staffing_reason, accom_reason,
-                                  windup_reason, overspend_note, sep = " | ")),
-    # London / non-London as stated in the budget note
-    area_label = case_when(
-      str_detect(all_text, "non-london") ~ "non_london",
-      str_detect(all_text, "london area") ~ "london",
-      TRUE ~ NA_character_),
-    # London / non-London per IPSA's official list (only known for the 2024 boundaries)
-    area_official = if_else(fy_start >= 2024,
-                            if_else(seat %in% london_area_norm, "london", "non_london"), NA_character_),
-    area = coalesce(area_official, area_label),
-    # Part year: MP joined or left during the year, or IPSA's first year (from May 2010)
-    part_year = financial_year == "10-11" |
-      str_detect(all_text, paste0("\\bfor (", num_words, ") months?\\b|\\buntil \\d|\\bfrom \\d{1,2}(st|nd|rd|th)? \\w+ \\d{4}|departing|left parliament|received (", num_words, ") months?")) |
-      coalesce(windup_spend, 0) > 0
+    note     = str_to_lower(office_reason),
+    # London status comes from the budget note; NA where there is no note (mainly early years)
+    london   = if_else(is.na(note), NA,
+                       str_detect(note, "london area") & !str_detect(note, "non-london")),
+
+    # R1 overspend on a capped budget, and whether it is material
+    over_amount  = over_by(office_spend, office_budget) + over_by(staffing_spend, staffing_budget) +
+                   over_by(accommodation_spend, accom_budget),
+    capped_total = rowSums(pick(office_budget, staffing_budget, accom_budget), na.rm = TRUE),
+    over_pct     = if_else(capped_total > 0, over_amount / capped_total, NA_real_),
+    R1           = over_amount > 1,
+    R1_material  = R1 & (over_amount >= 1000 | coalesce(over_pct, 0) >= 0.01),
+
+    # R3 London-area MP with accommodation spend
+    R3 = coalesce(london, FALSE) & coalesce(accommodation_spend, 0) > 1,
+
+    # R4 round "other costs"
+    R4 = is_round(other_spend, 100),
+
+    # R5 numbers don't add up
+    office_gap = office_budget - office_spend - remaining_office_budget,
+    total_gap  = published_total - total_spend_calc,
+    R5 = coalesce(abs(office_gap) > 1, FALSE) | coalesce(abs(total_gap) > 1, FALSE),
+
+    # What each year's data can show (a low score in a year with gaps is not "no problem")
+    coverage = paste0(
+      if_else(is.na(office_budget), "no budgets published (R1/R2 not testable); ", ""),
+      if_else(is.na(london), "London status unknown (R3 not testable); ", ""),
+      if_else(is.na(published_total) & is.na(remaining_office_budget), "no totals to reconcile (R5 not testable)", "")
+    ) |> str_remove("; $") |> na_if("")
+  ) |>
+  # R2 repeat overspender: count distinct YEARS (an MP can appear twice in a year after a seat change)
+  group_by(p_id) |>
+  mutate(years_over = n_distinct(financial_year[R1]),
+         R2 = R1 & years_over >= 2) |>
+  ungroup()
+```
+
+### Score and priority
+
+Weights reflect seriousness: material overspends and repeats count most, data issues least.
+A non-material overspend (under £1,000 and under 1% of the budgets) counts for 1.
+
+```{r score}
+WEIGHTS <- c(R1_material = 3, R1_minor = 1, R2 = 3, R3 = 2, R4 = 1, R5 = 1)
+
+score_with <- function(d, w) {
+  w[["R1_material"]] * d$R1_material + w[["R1_minor"]] * (d$R1 & !d$R1_material) +
+    w[["R2"]] * d$R2 + w[["R3"]] * d$R3 + w[["R4"]] * d$R4 + w[["R5"]] * d$R5
+}
+prio_labels <- c("High", "Medium", "Low", "None")
+
+flags <- flags |>
+  mutate(
+    risk_score    = score_with(flags, WEIGHTS),
+    rule_priority = case_when(risk_score >= 5 ~ 1L, risk_score >= 2 ~ 2L,
+                              risk_score >= 1 ~ 3L, TRUE ~ 4L),
+    flag_reasons  = pmap_chr(
+      list(R1, R1_material, R2, R3, R4, R5, over_amount, over_pct, years_over,
+           accommodation_spend, other_spend, office_gap, total_gap),
+      \(r1, r1m, r2, r3, r4, r5, ov, op, yo, acc, oth, og, tg) paste(c(
+        if (r1) sprintf("R1: overspent capped budgets by %s (%.1f%% of budgets, %s)",
+                        gbp(ov), 100 * coalesce(op, 0), if (r1m) "material" else "minor"),
+        if (r2) paste("R2: overspent in", yo, "different years"),
+        if (r3) paste("R3: London-area MP with accommodation spend of", gbp(acc)),
+        if (r4) paste("R4: other costs are a round", gbp(oth)),
+        if (r5) paste0("R5: figures don't add up (office gap ", gbp(coalesce(og, 0)),
+                       ", total gap ", gbp(coalesce(tg, 0)), ")")
+      ), collapse = "; ") |> na_if(""))
   )
 
-if (!is.null(geo)) base <- base |> left_join(geo, by = "seat")
-if (!"km_to_westminster" %in% names(base)) base$km_to_westminster <- NA_real_
+# Keep only the year being assessed (R2 above has already used every year's history)
+year_flags <- flags |> filter(financial_year == FOCUS_YEAR)
+stopifnot("FOCUS_YEAR not found in the data - check the year format, e.g. \"25-26\"" = nrow(year_flags) > 0)
 
-base |> count(area, part_year)
+year_flags |> count(priority = factor(rule_priority, 1:4, prio_labels))
+year_flags |> summarise(mp_years = n(), across(c(R1, R1_material, R2, R3, R4, R5), sum))   # how often each rule fires
+year_flags |> count(coverage)   # which rules can't be tested this year, and for how many MPs
 ```
 
-### 4. Rules
+### Sensitivity: does the ranking depend on the weights?
 
-Each rule returns one row per flag: which MP-year, the rule, its level and a plain-English detail
-that the human reviewer (and the LLM) can check against the data.
+If the same MP-years stay at the top under reasonable alternative weights, the ranking is robust.
 
-```{r rule-helpers}
-gbp <- function(x) paste0(if_else(x < 0, "-", ""), "£", formatC(abs(x), format = "f", digits = 2, big.mark = ","))
-
-flag <- function(d, keep, code, level, detail) {
-  keep <- coalesce(keep, FALSE)
-  tibble(row_id = d$row_id[keep], code = code, level = level, detail = detail[keep])
-}
-
-# robust z-score: (log x - median) / MAD, within groups; NA if group too small
-robust_z <- function(x, min_n = 20) {
-  lx <- log1p(pmax(x, 0))
-  ok <- !is.na(lx)
-  if (sum(ok) < min_n) return(rep(NA_real_, length(x)))
-  (lx - median(lx[ok])) / (1.4826 * mad(lx[ok], constant = 1))
-}
-
-cats <- tribble(
-  ~cat,       ~budget,           ~spend,                ~remaining,                        ~reason,
-  "office",   "office_budget",   "office_spend",        "remaining_office_budget",         "office_reason",
-  "staffing", "staffing_budget", "staffing_spend",      "remaining_staffing_budget",       "staffing_reason",
-  "accom",    "accom_budget",    "accommodation_spend", "remaining_accommodation_budget",  "accom_reason"
+```{r sensitivity}
+alt_weights <- list(
+  equal          = c(R1_material = 1, R1_minor = 1, R2 = 1, R3 = 1, R4 = 1, R5 = 1),
+  overspend_only = c(R1_material = 3, R1_minor = 1, R2 = 3, R3 = 0, R4 = 0, R5 = 0),
+  no_data_checks = c(R1_material = 3, R1_minor = 1, R2 = 3, R3 = 2, R4 = 1, R5 = 0)
 )
+top_n_ids <- function(score, n = 50) year_flags$row_id[order(-score, -year_flags$over_amount)][1:min(n, nrow(year_flags))]
+base_top  <- top_n_ids(year_flags$risk_score)
+
+tibble(weights = names(alt_weights),
+       top50_overlap_with_main = map_dbl(alt_weights,
+         \(w) mean(top_n_ids(score_with(year_flags, w)) %in% base_top))) |>
+  mutate(top50_overlap_with_main = scales::percent(top50_overlap_with_main))
 ```
 
-#### A. Overspends, and promises to repay or offset them
+## LLM assessment, blind to the rules
 
-```{r rules-overspend}
-flags <- list()
+The LLM sees **only** the published figures and IPSA's notes for one MP-year. It never sees the
+rule flags, the rule score or the MP's name (to avoid prior knowledge, such as press coverage,
+influencing it). It gives its own priority and a short reason. Reasons could be further informed by audit legislation.
 
-over_long <- pmap_dfr(cats, function(cat, budget, spend, remaining, reason) {
-  tibble(row_id = base$row_id, p_id = base$p_id, fy_start = base$fy_start, cat = cat,
-         budget = base[[budget]], spend = base[[spend]], reason = base[[reason]])
-}) |>
-  mutate(over = if_else(!is.na(budget) & budget > 0 & !is.na(spend) & spend > budget + 1, spend - budget, 0))
+```{r llm-auth}
+# Token: DATABRICKS_TOKEN if set; otherwise a token in the Databricks config profile;
+# otherwise ask the Databricks CLI (OAuth login).
+get_databricks_token <- function() {
+  tok <- Sys.getenv("DATABRICKS_TOKEN")
+  if (nzchar(tok)) return(tok)
 
-# R01 overspend
-o <- over_long |> filter(over > 0)
-flags$R01 <- tibble(row_id = o$row_id, code = "R01", level = 2L,
-                    detail = sprintf("%s spend %s exceeds budget %s by %s", o$cat, gbp(o$spend), gbp(o$budget), gbp(o$over)))
-
-# R02 spend recorded against a £0 budget
-z <- over_long |> filter(!is.na(budget), budget == 0, coalesce(spend, 0) > 1)
-flags$R02 <- tibble(row_id = z$row_id, code = "R02", level = 3L,
-                    detail = sprintf("%s spend %s against a £0 budget", z$cat, gbp(z$spend)))
-
-# R03 the MP said they would repay / offset an overspend ("or words to that effect")
-#     Only statements of intent; a recovery already applied ("reduced by £X to offset an
-#     overspend in a previous financial year") is evidence for R04, not a promise.
-promise_pattern <- regex(paste(
-  "agreed to (repay|offset)", "will (repay|offset)", "offset (the|this) overspend this year",
-  "by reducing (next|the following|spend in the)", "reduc\\w+ next year", "repay this cost",
-  sep = "|"), ignore_case = TRUE)
-promise_text <- str_extract(paste(base$overspend_note, base$office_reason, base$staffing_reason,
-                                  base$accom_reason, sep = " | "),
-                            regex(paste0("[^|]{0,80}(", promise_pattern, ")[^|]{0,80}"), ignore_case = TRUE))
-flags$R03 <- flag(base, !is.na(promise_text), "R03", 3L,
-                  paste0("MP stated they would repay or offset an overspend: \"", str_squish(promise_text), "\""))
-
-# R04 follow-through: was each overspend actually recovered in the next year's budget?
-#     looks for "reduced by £X to offset an overspend" (or similar) in year t+1, same budget
-recovery_re <- "(reduc\\w*|minus|less|offset|deduct\\w*)[^.;|]{0,60}£\\s?([0-9,]+(\\.[0-9]+)?)[^.;|]{0,80}overspen"
-recoveries <- over_long |>
-  mutate(rec = str_match_all(coalesce(reason, ""), regex(recovery_re, ignore_case = TRUE)),
-         recovered = map_dbl(rec, ~ sum(parse_number(.x[, 3]), na.rm = TRUE))) |>
-  filter(recovered > 0) |>
-  select(p_id, cat, fy_start, recovered)
-
-followup <- over_long |>
-  filter(over > 0) |>
-  left_join(recoveries |> mutate(fy_start = fy_start - 1L), by = c("p_id", "cat", "fy_start")) |>
-  left_join(base |> select(row_id, overspend_note), by = "row_id") |>
-  mutate(
-    has_next_year = map2_lgl(p_id, fy_start, ~ any(base$p_id == .x & base$fy_start == .y + 1L)),
-    said_repay    = str_detect(coalesce(overspend_note, ""), regex("repay", ignore_case = TRUE)),
-    outcome = case_when(
-      !is.na(recovered) & abs(recovered - over) <= 1 ~ "recovered in full",
-      !is.na(recovered)                              ~ sprintf("recovered %s, not %s", gbp(recovered), gbp(over)),
-      said_repay                                     ~ "MP said they would repay; not visible in this data",
-      !has_next_year                                 ~ "MP left; no later budget to check",
-      TRUE                                           ~ "no recovery found in next year's budget note"))
-
-f4 <- followup |> filter(outcome != "recovered in full")
-flags$R04 <- tibble(
-  row_id = f4$row_id, code = "R04",
-  # a different amount recovered = High; nothing visible = Medium (IPSA says most overspends are repaid
-  # directly, which this data can't show - check IPSA's published repayments)
-  level  = if_else(str_starts(f4$outcome, "recovered "), 2L, 3L),
-  detail = sprintf("%s overspend of %s: %s", f4$cat, gbp(f4$over), f4$outcome))
-
-# R05 repeat overspender (2+ years)
-repeat_mps <- over_long |> filter(over > 0) |> distinct(p_id, fy_start) |> count(p_id, name = "years_over") |> filter(years_over >= 2)
-r5 <- over_long |> filter(over > 0) |> distinct(row_id, p_id) |> inner_join(repeat_mps, by = "p_id")
-flags$R05 <- tibble(row_id = r5$row_id, code = "R05", level = 2L,
-                    detail = sprintf("overspent a capped budget in %d different years", r5$years_over))
-```
-
-#### B. Rounded figures in miscellaneous categories
-
-An annual total is the sum of many claims, so it is rarely an exact multiple of £100 by chance
-(about 1 in 100), and an exact multiple of £1,000 is rarer still (about 1 in 1,000).
-
-```{r rules-rounding}
-is_multiple <- function(x, m) !is.na(x) & x >= m & abs(x - round(x / m) * m) < 0.005
-
-r6 <- base |>
-  transmute(row_id,
-            other_1000  = is_multiple(other_spend, 1000),
-            other_100   = is_multiple(other_spend, 100),
-            office_1000 = is_multiple(office_spend, 1000) & abs(office_spend - coalesce(office_budget, -1)) > 0.01,
-            other_spend, office_spend)
-
-flags$R06 <- bind_rows(
-  flag(r6, r6$other_1000, "R06", 3L, sprintf("other (miscellaneous) costs are an exact multiple of £1,000: %s", gbp(r6$other_spend))),
-  flag(r6, r6$other_100 & !r6$other_1000, "R06", 3L, sprintf("other (miscellaneous) costs are an exact multiple of £100: %s", gbp(r6$other_spend))),
-  flag(r6, r6$office_1000, "R06", 3L, sprintf("office costs are an exact multiple of £1,000 (and not the budget): %s", gbp(r6$office_spend)))
-)
-
-# Is rounding more common than chance would suggest? (should be ~1% for £100)
-rounding_check <- base |>
-  filter(coalesce(other_spend, 0) >= 100) |>
-  group_by(financial_year) |>
-  summarise(mps_with_other_costs = n(),
-            pct_multiple_of_100  = round(100 * mean(is_multiple(other_spend, 100)), 1),
-            expected_pct         = 1.0)
-rounding_check
-```
-
-#### C. Staffing compared with location peers
-
-Peers = same year, same London / non-London area, full-year MPs only. Flagged at 15% or more above the peer median.
-Staffing budgets are set by area, so a high figure usually means an uplift or an overspend.
-The note explains which.
-
-```{r rules-staffing}
-staff <- base |>
-  filter(!part_year, !is.na(area), coalesce(staffing_spend, 0) > 0) |>
-  group_by(financial_year, area) |>
-  mutate(peer_median = median(staffing_spend), peer_n = n(), z = robust_z(staffing_spend)) |>
-  ungroup()
-
-# 15% or more above the peer median. Medium if the note gives no uplift or the MP also went over
-# budget; Low (information) if a stated uplift (e.g. cover for staff absence) explains it.
-s7 <- staff |>
-  mutate(ratio  = staffing_spend / peer_median,
-         uplift = str_detect(str_to_lower(coalesce(staffing_reason, "")), "uplift|additional|increase|contingency|plus "),
-         over   = coalesce(staffing_spend > staffing_budget + 1, FALSE)) |>
-  filter(ratio >= 1.15)
-flags$R07 <- tibble(row_id = s7$row_id, code = "R07", level = if_else(!s7$uplift | s7$over, 3L, 4L),
-                    detail = sprintf("staffing spend %s is %.2f× the median of %d %s-area peers (%s)%s",
-                                     gbp(s7$staffing_spend), s7$ratio, s7$peer_n, str_replace(s7$area, "_", "-"),
-                                     gbp(s7$peer_median),
-                                     case_when(s7$over ~ "; also over its budget",
-                                               s7$uplift ~ "; the budget note records an uplift",
-                                               TRUE ~ "; the budget note records no uplift")))
-```
-
-#### D. Location: is the MP's London / non-London status recorded consistently?
-
-```{r rules-location}
-# R08a budget note label vs IPSA's official London-area list (2024 boundaries onward)
-m8 <- !is.na(base$area_label) & !is.na(base$area_official) & base$area_label != base$area_official
-flags$R08 <- flag(base, m8, "R08", 3L,
-                  sprintf("budget note says %s area, but IPSA lists %s as %s area",
-                          str_replace(base$area_label, "_", "-"), base$constituency, str_replace(base$area_official, "_", "-")))
-
-# R08b office budget equals the OTHER area's standard budget that year (catches mislabels in any year)
-std <- base |>
-  filter(str_detect(str_to_lower(office_reason), "^standard (non-)?london area budget$")) |>
-  group_by(financial_year, area_label) |>
-  summarise(std_office = as.numeric(names(which.max(table(round(office_budget, 2))))), n = n(), .groups = "drop") |>
-  filter(n >= 20) |>
-  pivot_wider(id_cols = financial_year, names_from = area_label, values_from = std_office, names_prefix = "std_")
-b8 <- base |> left_join(std, by = "financial_year") |>
-  mutate(other_std = case_when(area_label == "london" ~ std_non_london, area_label == "non_london" ~ std_london),
-         hit = !is.na(other_std) & !is.na(office_budget) & abs(office_budget - other_std) <= 1 &
-               str_detect(str_to_lower(office_reason), "^standard"))
-flags$R08 <- bind_rows(flags$R08, flag(b8, b8$hit, "R08", 3L,
-  sprintf("budget note says %s area, but the office budget %s is the standard %s-area amount",
-          str_replace(b8$area_label, "_", "-"), gbp(b8$office_budget),
-          if_else(b8$area_label == "london", "non-London", "London"))))
-
-# R09 London-area MP with accommodation spend (only Outer London MPs who opted out of LALP are eligible)
-flags$R09 <- flag(base, base$area == "london" & coalesce(base$accommodation_spend, 0) > 1, "R09", 3L,
-                  sprintf("London-area MP with accommodation spend of %s", gbp(base$accommodation_spend)))
-
-# R10 travel compared with MPs a similar distance from Westminster (or same area if no distances)
-trav <- base |>
-  filter(!part_year, !is.na(area), coalesce(travel_spend, 0) > 0) |>
-  mutate(peer_group = if_else(!is.na(km_to_westminster),
-                              as.character(cut(km_to_westminster, c(0, 50, 150, 300, 500, Inf), include.lowest = TRUE)),
-                              area)) |>
-  group_by(financial_year, peer_group) |>
-  mutate(peer_median = median(travel_spend), peer_n = n(), z = robust_z(travel_spend)) |>
-  ungroup()
-nonlondon_median <- trav |> filter(area == "non_london") |> group_by(financial_year) |>
-  summarise(nl_median = median(travel_spend))
-trav <- trav |> left_join(nonlondon_median, by = "financial_year")
-
-t10 <- trav |> filter(coalesce(z, 0) >= 3 | (area == "london" & travel_spend > nl_median))
-flags$R10 <- tibble(row_id = t10$row_id, code = "R10", level = 3L,
-  detail = if_else(t10$area == "london" & t10$travel_spend > t10$nl_median,
-    sprintf("London-area MP with travel %s, above the typical non-London MP (%s)", gbp(t10$travel_spend), gbp(t10$nl_median)),
-    sprintf("travel %s is %.2f× the median of %d peers (%s), robust z = %.1f",
-            gbp(t10$travel_spend), t10$travel_spend / t10$peer_median, t10$peer_n, gbp(t10$peer_median), t10$z)))
-```
-
-#### E. Do the published numbers add up?
-
-```{r rules-integrity}
-# R11 published total vs sum of categories (published total only exists to 2021/22)
-flags$R11 <- flag(base, !is.na(base$published_total) & abs(base$published_total - base$total_spend_calc) > 1, "R11", 3L,
-                  sprintf("published total %s does not equal the sum of categories %s (difference %s)",
-                          gbp(base$published_total), gbp(base$total_spend_calc), gbp(base$published_total - base$total_spend_calc)))
-
-# R12 budget - spend = remaining?
-flags$R12 <- pmap_dfr(cats, function(cat, budget, spend, remaining, reason) {
-  d <- base[[budget]] - base[[spend]] - base[[remaining]]
-  flag(base, !is.na(d) & abs(d) > 1, "R12", 3L,
-       sprintf("%s: budget %s - spend %s = %s, but remaining is published as %s",
-               cat, gbp(base[[budget]]), gbp(base[[spend]]), gbp(base[[budget]] - base[[spend]]), gbp(base[[remaining]])))
-})
-
-# Information only (level 4): refunds and duplicate records (e.g. a change of seat)
-neg_cols <- c("office_spend", "staffing_spend", "accommodation_spend", "travel_spend", "other_spend")
-flags$R13 <- map_dfr(neg_cols, \(col) flag(base, coalesce(base[[col]], 0) < 0, "R13", 4L,
-                                           sprintf("%s is negative (%s), probably a refund", col, gbp(base[[col]]))))
-dups <- base |> count(financial_year, p_id) |> filter(n > 1)
-flags$R13 <- bind_rows(flags$R13, flag(base, paste(base$financial_year, base$p_id) %in% paste(dups$financial_year, dups$p_id),
-                                       "R13", 4L, rep("MP appears twice this year (e.g. change of seat)", nrow(base))))
-
-flags_long <- bind_rows(flags) |> distinct()
-```
-
-### 5. Rule priority per MP-year, plus each MP's history
-
-```{r rule-priority}
-rule_summary <- flags_long |>
-  group_by(row_id) |>
-  summarise(rule_priority = min(level),
-            flag_codes    = paste(sort(unique(code)), collapse = ", "),
-            flag_details  = paste0(code, ": ", detail, collapse = "\n"),
-            n_flags       = n(), .groups = "drop")
-
-triage <- base |>
-  select(row_id, financial_year, fy_start, p_id, m_ps_name, constituency, area, part_year) |>
-  left_join(rule_summary, by = "row_id") |>
-  mutate(rule_priority = coalesce(rule_priority, 4L), n_flags = coalesce(n_flags, 0L))
-
-# A short multi-year history per MP: patterns don't show up in a single year
-history <- base |>
-  left_join(triage |> select(row_id, rule_priority, flag_codes), by = "row_id") |>
-  group_by(p_id) |>
-  summarise(history = sprintf("%d years in data (%s to %s); years flagged High or above: %s; overspend years: %s",
-                              n_distinct(financial_year), min(financial_year), max(financial_year),
-                              paste(sort(financial_year[rule_priority <= 2]), collapse = ", ") |> na_if("") |> coalesce("none"),
-                              paste(sort(unique(financial_year[str_detect(coalesce(flag_codes, ""), "R01")])), collapse = ", ") |> na_if("") |> coalesce("none")),
-            .groups = "drop")
-
-triage |> count(rule_priority)
-flags_long |> count(code, level) |> arrange(level, code)
-```
-
-### 6. LLM review of flagged cases
-
-```{r llm-functions}
-SYSTEM_PROMPT <- "You support a human auditor triaging UK MPs' annual business costs published by IPSA.
-You see ONE MP-year: published annual totals, the automated rule flags and the relevant IPSA rules.
-
-Limits of the data: these are annual totals, not individual claims. High spend, outliers, unusual
-patterns or a missing explanation do NOT by themselves show a breach. Owing or repaying money does
-not by itself show a breach. Never state that a breach happened; describe what needs checking.
-
-Your job:
-1. Explain in plain English why this case was flagged and what the auditor should check.
-2. Suggest whether the rules' priority should move: -1 (more urgent), 0 (keep), +1 (less urgent).
-   Move it only if the supplied data clearly supports it, e.g. a flag explained by the note (+1),
-   or several flags that together suggest a pattern (-1).
-3. Cite evidence ONLY as fields and values copied exactly from the input.
-
-Return ONLY a JSON object:
-{\"priority_adjustment\": -1 | 0 | 1,
- \"principle\": \"Budget compliance\" | \"Value for money\" | \"Integrity\" | \"Accountability\" | \"Data quality\",
- \"summary\": \"two or three sentences\",
- \"evidence\": [{\"field\": \"name from the input\", \"value\": \"value copied from the input\"}],
- \"innocent_explanations\": [\"possible legitimate reasons\"],
- \"questions\": [\"what to ask the MP's office or IPSA\"],
- \"confidence\": \"low\" | \"medium\" | \"high\"}"
-
-case_input <- function(i) {
-  r <- base[i, ]
-  t <- triage[i, ]
-  money <- c("office_budget", "office_spend", "remaining_office_budget", "staffing_budget", "staffing_spend",
-             "remaining_staffing_budget", "accom_budget", "accommodation_spend", "remaining_accommodation_budget",
-             "windup_spend", "travel_spend", "other_spend", "total_spend_calc", "published_total")
-  figures <- map(purrr::set_names(money), \(m) r[[m]]) |> discard(is.na)
-  pol_ids <- unique(unlist(str_split(flag_policy[str_split(coalesce(t$flag_codes, ""), ", ")[[1]]], ",")))
-  list(
-    financial_year = r$financial_year, mp = r$m_ps_name, constituency = r$constituency,
-    area = r$area, part_year = r$part_year,
-    figures = figures,
-    budget_notes = list(office = r$office_reason, staffing = r$staffing_reason,
-                        accommodation = r$accom_reason, overspend_note = r$overspend_note) |> discard(is.na),
-    rule_priority = t$rule_priority,
-    rule_flags = if (is.na(t$flag_details)) list() else str_split(t$flag_details, "\n")[[1]],
-    mp_history = history$history[history$p_id == r$p_id][1],
-    ipsa_rules = policy |> filter(policy_id %in% pol_ids) |> transmute(policy_id, rule) |> as.list()
-  ) |> toJSON(auto_unbox = TRUE, null = "null", na = "null", digits = NA)
-}
-
-build_request <- function(input_json, feedback = NULL) {
-  user <- paste0("CASE:\n", input_json)
-  if (!is.null(feedback)) user <- paste0(user, "\n\nYour previous answer failed these checks:\n- ",
-                                         paste(feedback, collapse = "\n- "), "\nReturn a corrected JSON object only.")
-  request(ENDPOINT) |>
-    req_auth_bearer_token(DATABRICKS_TOKEN) |>
-    req_body_json(list(
-      model = MODEL, max_output_tokens = 3000,       # gpt-oss reasons first: small limits cut the JSON off
-      input = list(list(role = "system", content = list(list(type = "input_text", text = SYSTEM_PROMPT))),
-                   list(role = "user",   content = list(list(type = "input_text", text = user))))
-    )) |>
-    req_timeout(180) |>
-    req_retry(max_tries = 4, is_transient = \(resp) resp_status(resp) %in% c(429, 500, 502, 503, 504))
-}
-
-# Only the final answer text, not the model's reasoning
-output_text <- function(body) {
-  txt <- body$output |>
-    keep(\(item) identical(item$type, "message")) |>
-    map(\(item) item$content |> keep(\(c) identical(c$type, "output_text")) |> map_chr("text")) |>
-    unlist()
-  paste(txt, collapse = "\n")
-}
-
-parse_answer <- function(txt) {
-  txt <- str_remove_all(txt, "^\\s*`{3}(json)?|`{3}\\s*$")
-  fromJSON(str_sub(txt, str_locate(txt, fixed("{"))[1], str_locate_all(txt, fixed("}"))[[1]] |> tail(1) |> _[1, 1]),
-           simplifyVector = FALSE)
-}
-
-# Reject answers that break the schema or cite evidence that is not in the input
-validate_answer <- function(a, input_json) {
-  problems <- character()
-  if (!isTRUE(a$priority_adjustment %in% c(-1, 0, 1))) problems <- c(problems, "priority_adjustment must be -1, 0 or 1")
-  if (!isTRUE(a$principle %in% c("Budget compliance", "Value for money", "Integrity", "Accountability", "Data quality")))
-    problems <- c(problems, "principle is not one of the allowed values")
-  if (!isTRUE(a$confidence %in% c("low", "medium", "high"))) problems <- c(problems, "confidence must be low, medium or high")
-  if (!is.character(a$summary) || !nzchar(a$summary)) problems <- c(problems, "summary is missing")
-  if (length(a$evidence) == 0) problems <- c(problems, "evidence is empty")
-  flat <- str_to_lower(str_remove_all(input_json, "[£,\\\\]"))
-  for (e in a$evidence) {
-    v <- str_to_lower(str_remove_all(as.character(e$value %||% ""), "[£,]"))
-    num <- suppressWarnings(as.numeric(v))
-    found <- if (!is.na(num)) {
-      nums <- as.numeric(str_extract_all(flat, "-?\\d+(\\.\\d+)?")[[1]])
-      any(abs(nums - num) < 0.01)
-    } else nzchar(v) && str_detect(flat, fixed(v))
-    if (!found) problems <- c(problems, sprintf("evidence value '%s' for '%s' is not in the input", e$value, e$field))
+  cfg_file <- Sys.getenv("DATABRICKS_CONFIG_FILE", path.expand("~/.databrickscfg"))
+  profile  <- Sys.getenv("DATABRICKS_CONFIG_PROFILE", "DEFAULT")
+  if (file.exists(cfg_file)) {
+    cfg   <- readLines(cfg_file, warn = FALSE)
+    start <- which(trimws(cfg) == paste0("[", profile, "]"))
+    if (length(start)) {
+      block <- cfg[-seq_len(start)]
+      block <- block[seq_len(which(c(grepl("^\\s*\\[", block), TRUE))[1] - 1)]
+      tok   <- trimws(sub(".*=", "", grep("^\\s*token\\s*=", block, value = TRUE)))
+      if (length(tok) && nzchar(tok)) return(tok)
+    }
   }
-  problems
+
+  out <- tryCatch(suppressWarnings(system2("databricks", c("auth", "token", "--profile", profile),
+                                           stdout = TRUE, stderr = FALSE)),
+                  error = \(e) character())
+  tok <- tryCatch(fromJSON(paste(out, collapse = ""))$access_token, error = \(e) NULL)
+  if (is.null(tok) || !nzchar(tok))
+    stop("No Databricks token found. Set DATABRICKS_TOKEN in .Renviron, ",
+         "or log in with `databricks auth login --profile ", profile, "`.")
+  tok
+}
+
+Sys.setenv(DATABRICKS_TOKEN = get_databricks_token())
+```
+
+```{r llm-function}
+PROMPT <- "You help a UK auditor decide which MPs' annual IPSA business costs to review first.
+You get one MP-year of published annual totals and IPSA's budget notes. These are annual
+totals, not individual claims. Using your own judgement and knowledge of IPSA's rules, rate how
+much this MP-year deserves a closer review: 1 = High, 2 = Medium, 3 = Low, 4 = None.
+This is a risk rating for review to help prioritise audit irregularities. Base your answer only on the figures given.
+Reply with ONLY this JSON: {\"priority\": 1, \"reason\": \"one or two sentences\"}"
+
+ask_llm <- function(case_text) {
+  tryCatch({
+    body <- request(ENDPOINT) |>
+      req_auth_bearer_token(Sys.getenv("DATABRICKS_TOKEN")) |>
+      req_body_json(list(model = MODEL, max_output_tokens = 3000,   # gpt-oss reasons first: keep this high
+                         input = list(list(role = "system", content = PROMPT),
+                                      list(role = "user",   content = case_text)))) |>
+      req_options(http_version = 2) |>   # HTTP/1.1: avoids HTTP/2 stream errors on some networks
+      req_timeout(180) |>
+      req_retry(max_tries = 3) |>
+      req_perform() |>
+      resp_body_json()
+
+    # keep the final answer, skip the model's reasoning
+    txt <- body$output |>
+      purrr::keep(\(x) identical(x$type, "message")) |>
+      map(\(x) map_chr(x$content, \(c) c$text %||% "")) |>
+      unlist() |> paste(collapse = "\n")
+
+    a <- fromJSON(str_extract(txt, "(?s)\\{.*\\}"))
+    p <- suppressWarnings(as.integer(a$priority))
+    if (length(p) != 1 || !p %in% 1:4) stop("bad 'priority' value: ", txt)
+    tibble(llm_priority = p, llm_reason = as.character(a$reason), llm_error = NA_character_)
+  },
+  error = \(e) tibble(llm_priority = NA_integer_, llm_reason = NA_character_,
+                      llm_error = cli::ansi_strip(conditionMessage(e))))
 }
 ```
+
+The sample is **stratified**: the same number of MP-years from each rule level. A plain random
+sample would be almost all "None" and would make agreement look better than it is. The rules
+are used only to choose the sample, never as input to the model. Set `LLM_PER_LEVEL <- Inf`
+to have the LLM assess every 2015-16 MP-year (about 650 calls; slow the first time, then cached).
 
 ```{r llm-run}
-# Cases to send: everything the rules rate Medium or above, plus a random sample of Low as a check
-set.seed(2026)
-to_review <- triage |>
-  mutate(calibration = rule_priority == 4 & runif(n()) < CALIBRATION) |>
-  filter(rule_priority <= 3 | calibration) |>
-  arrange(rule_priority, desc(n_flags))
-if (is.finite(LLM_LIMIT)) to_review <- head(to_review, LLM_LIMIT)
+set.seed(SEED)
+to_check <- year_flags |>
+  arrange(row_id) |>
+  group_by(rule_priority) |>
+  slice_sample(n = LLM_PER_LEVEL) |>
+  ungroup() |>
+  mutate(case_text = sprintf(
+"Year: %s | Constituency: %s
+Office: budget %s, spend %s, remaining %s
+Staffing: budget %s, spend %s
+Accommodation: budget %s, spend %s
+Travel: %s | Other costs: %s | Published total: %s
+Budget note: %s
+Overspend note: %s",
+    financial_year, constituency,
+    gbp(office_budget), gbp(office_spend), gbp(remaining_office_budget),
+    gbp(staffing_budget), gbp(staffing_spend),
+    gbp(accom_budget), gbp(accommodation_spend),
+    gbp(travel_spend), gbp(other_spend), gbp(published_total),
+    coalesce(office_reason, "none"), coalesce(overspend_note, "none")),
+    # cache key = exactly what was sent; a changed prompt, model or figure gets a fresh answer
+    cache_key = map_chr(case_text, \(x) digest(c(MODEL, PROMPT_VERSION, PROMPT, x))))
 
-dir.create(CACHE_DIR, showWarnings = FALSE)
-cases <- to_review |>
-  mutate(input = map_chr(row_id, \(i) case_input(i)),
-         key   = map_chr(input, \(x) digest(c(PROMPT_VERSION, MODEL, x))),
-         cache = file.path(CACHE_DIR, paste0(key, ".json")))
+dir.create(CACHE, showWarnings = FALSE)
+llm <- map_dfr(seq_len(nrow(to_check)), \(i) {
+  f <- file.path(CACHE, paste0(to_check$cache_key[i], ".rds"))
+  if (file.exists(f)) return(readRDS(f) |> mutate(row_id = to_check$row_id[i]))
+  res <- ask_llm(to_check$case_text[i]) |>
+    mutate(model = MODEL, prompt_version = PROMPT_VERSION,
+           assessed_at = format(Sys.time(), tz = "UTC", usetz = TRUE))
+  if (is.na(res$llm_error)) saveRDS(res, f)
+  res |> mutate(row_id = to_check$row_id[i])
+})
 
-# Send the ones not already cached, PARALLEL at a time
-todo <- cases |> filter(!file.exists(cache))
-message(nrow(cases) - nrow(todo), " cached, ", nrow(todo), " to send")
-if (nrow(todo) > 0) {
-  reqs <- map(todo$input, build_request)
-  # httr2 >= 1.1 has max_active; older versions limit concurrency with a curl pool
-  resps <- if ("max_active" %in% names(formals(req_perform_parallel))) {
-    req_perform_parallel(reqs, on_error = "continue", max_active = PARALLEL)
-  } else {
-    req_perform_parallel(reqs, on_error = "continue", pool = curl::new_pool(host_con = PARALLEL))
-  }
-  walk2(resps, seq_along(resps), function(resp, j) {
-    rec <- list(key = todo$key[j], row_id = todo$row_id[j], prompt_version = PROMPT_VERSION, model = MODEL,
-                created_at = format(Sys.time(), tz = "UTC", usetz = TRUE), attempts = 1)
-    if (!inherits(resp, "httr2_response")) {
-      # failed in the parallel batch (e.g. throttled): try again on its own, with back-off
-      resp <- tryCatch(req_perform(build_request(todo$input[j])), error = \(e) e)
-    }
-    if (inherits(resp, "httr2_response")) {
-      rec$raw <- output_text(resp_body_json(resp, simplifyVector = FALSE))
-    } else rec$error <- conditionMessage(resp)
-    # parse + validate; one corrected retry if it fails
-    rec$problems <- tryCatch(validate_answer(parse_answer(rec$raw %||% ""), todo$input[j]),
-                             error = \(e) paste("could not parse JSON:", conditionMessage(e)))
-    if (length(rec$problems) > 0) {
-      rec$attempts <- 2
-      retry <- tryCatch(output_text(resp_body_json(req_perform(build_request(todo$input[j], rec$problems)),
-                                                   simplifyVector = FALSE)),
-                        error = \(e) { rec$error <<- conditionMessage(e); NULL })
-      if (!is.null(retry)) {
-        rec$raw <- retry
-        rec$error <- NULL
-        rec$problems <- tryCatch(validate_answer(parse_answer(retry), todo$input[j]),
-                                 error = \(e) paste("could not parse JSON:", conditionMessage(e)))
-      }
-    }
-    rec$valid <- length(rec$problems) == 0 && is.null(rec$error)
-    write_json(rec, todo$cache[j], auto_unbox = TRUE, pretty = TRUE, null = "null")
-  })
-}
-
-read_case <- function(f) {
-  rec <- read_json(f, simplifyVector = FALSE)
-  a <- if (isTRUE(rec$valid)) parse_answer(rec$raw) else list()
-  tibble(row_id = rec$row_id, llm_valid = isTRUE(rec$valid),
-         llm_problems = paste(unlist(rec$problems), collapse = "; "),
-         llm_adjustment = if (isTRUE(rec$valid)) as.integer(a$priority_adjustment) else 0L,
-         llm_principle = a$principle %||% NA_character_, llm_summary = a$summary %||% NA_character_,
-         llm_evidence = paste(map_chr(a$evidence %||% list(), \(e) paste0(e$field, " = ", e$value)), collapse = "; "),
-         llm_innocent = paste(unlist(a$innocent_explanations), collapse = "; "),
-         llm_questions = paste(unlist(a$questions), collapse = "; "),
-         llm_confidence = a$confidence %||% NA_character_)
-}
-llm <- map_dfr(cases$cache[file.exists(cases$cache)], read_case)
-llm |> count(llm_valid, llm_adjustment)
+llm |> count(succeeded = is.na(llm_error))
+llm |> filter(!is.na(llm_error)) |> count(llm_error)   # why any failed
 ```
 
-### 7. Final priority and the review queue
+## Rules vs LLM
 
-```{r final}
-labels <- c("1" = "Critical", "2" = "High", "3" = "Medium", "4" = "Low")
-
-triage_final <- triage |>
+```{r compare}
+comparison <- to_check |>
+  select(row_id, m_ps_name, constituency, financial_year, rule_priority, risk_score,
+         flag_reasons, coverage) |>
   left_join(llm, by = "row_id") |>
-  mutate(
-    llm_adjustment = coalesce(llm_adjustment, 0L),
-    final_priority = pmin(pmax(rule_priority + llm_adjustment, 1L), 4L),
-    # Critical only for cases the rules already rate High
-    final_priority = if_else(final_priority == 1L & rule_priority > 2L, 2L, final_priority),
-    final_label    = labels[as.character(final_priority)],
-    llm_status     = case_when(is.na(llm_valid) ~ "not sent to LLM",
-                               llm_valid        ~ "assessed",
-                               TRUE             ~ "LLM answer rejected; rule priority kept")
+  filter(is.na(llm_error)) |>
+  mutate(rules = factor(rule_priority, 1:4, prio_labels),
+         llm   = factor(llm_priority,  1:4, prio_labels),
+         gap   = llm_priority - rule_priority)   # negative = LLM more concerned than the rules
+
+# Confusion matrix: rows = rules, columns = LLM
+conf <- table(rules = comparison$rules, llm = comparison$llm)
+conf
+
+# Cohen's kappa: agreement beyond what chance would give (0 = chance, 1 = perfect)
+po <- sum(diag(conf)) / sum(conf)
+pe <- sum(rowSums(conf) * colSums(conf)) / sum(conf)^2
+tibble(cases = sum(conf), exact_agreement = round(po, 2), kappa = round((po - pe) / (1 - pe), 2),
+       within_one_level = round(mean(abs(comparison$gap) <= 1), 2))
+```
+
+### Disagreements for human review
+
+The cases where the methods differ by two or more levels come first. These are the most useful
+to review: either the rules missed something, or the LLM did.
+
+```{r disagreements}
+disagreements <- comparison |>
+  filter(gap != 0) |>
+  arrange(desc(abs(gap)), llm_priority) |>
+  transmute(m_ps_name, constituency, financial_year, rules, llm,
+            direction = if_else(gap < 0, "LLM more concerned", "Rules more concerned"),
+            llm_reason, flag_reasons, coverage)
+
+disagreements
+```
+
+## MPs for further review
+
+Every 2025-26 MP-year where our audit found at least one irregularity (a rule flag), or where the
+LLM rated it Medium or High on its own reading of the figures. Ordered by priority; the table can
+be sorted and searched. **Priority means "review first", not a finding of wrongdoing.**
+
+```{r review-table}
+review <- year_flags |>
+  left_join(comparison |> select(row_id, llm, llm_reason), by = "row_id") |>
+  filter(rule_priority <= 3 | llm %in% c("High", "Medium")) |>
+  arrange(rule_priority, desc(risk_score), desc(over_amount)) |>
+  transmute(
+    Priority          = factor(rule_priority, 1:4, prio_labels),
+    MP                = m_ps_name,
+    Constituency      = constituency,
+    `Score`           = risk_score,
+    `Overspend`       = if_else(over_amount > 0, gbp(over_amount), "-"),
+    `Irregularities`  = coalesce(flag_reasons, "None found by the rules"),
+    `LLM view`        = coalesce(as.character(llm), "Not assessed"),
+    `LLM reason`      = coalesce(llm_reason, ""),
+    `Can't test`      = coalesce(coverage, "")
   )
 
-review_queue <- triage_final |>
-  filter(final_priority <= 3) |>
-  arrange(final_priority, desc(n_flags), financial_year) |>
-  select(final_label, financial_year, m_ps_name, constituency, area, flag_codes, flag_details,
-         llm_summary, llm_evidence, llm_innocent, llm_questions, llm_confidence, llm_status, rule_priority, row_id)
+review |> count(Priority)
 
-triage_final |> count(final_label) |> mutate(pct = round(100 * n / sum(n), 1))
-
-dir.create("outputs", showWarnings = FALSE)
-write_csv(review_queue, "outputs/review_queue.csv")
-write_csv(flags_long |> left_join(base |> select(row_id, financial_year, m_ps_name), by = "row_id"),
-          "outputs/rule_flags.csv")
+DT::datatable(
+  review,
+  rownames = FALSE, filter = "top",
+  caption = paste0("MPs for further review, ", FOCUS_YEAR,
+                   ". Priority is set by the rules; LLM view is an independent, blind assessment."),
+  options = list(pageLength = 15, order = list(), autoWidth = TRUE,
+                 columnDefs = list(list(width = "30%", targets = c(5, 7))))
+) |>
+  DT::formatStyle(c("Priority", "LLM view"),
+    backgroundColor = DT::styleEqual(c("High", "Medium", "Low", "None"),
+                                     c("#f6d5d1", "#fbe8c8", "#e3ebf5", "#f2f2f2")),
+    fontWeight = "bold")
 ```
 
-::: {.callout-important}
-## How to use this
-The queue is a list of **cases to check first**, not findings. It names individuals, so keep it
-within the audit team, and keep this note with it whenever it is shared.
-:::
+## Limitations
+
+- **Annual totals, not claims.** The data shows totals per budget, so it can point to where to
+  look but can't show whether an individual claim was within the rules.
+- **2025-26 specifics.** IPSA no longer publishes an overall total, so R5 can only check the
+  office budget arithmetic. R2 looks back over all earlier years for each MP.
+- **Coverage varies by year.** Budgets were not published before 2013-14, so R1 and R2 can't fire
+  for 2010-13. London status comes from budget notes, so R3 can't be tested where there's no note.
+  Published totals stop after 2021-22, which limits R5. The `coverage` column records this for each
+  MP-year: a low score there means the data couldn't show a problem, not that there wasn't one.
+- **Overspends are often already repaid.** IPSA recovers most overspends directly, and this data
+  doesn't show repayments. Checking the flags against IPSA's published compliance and repayment
+  information would show how well the rules pick out real issues.
+- **The LLM is not deterministic.** It can give a different answer to the same case on another run,
+  and models change over time. The cache (`llm_cache/`) is the record of what the model actually
+  said, with the model name, prompt version and time of each answer.
+- **Weights are a judgement.** The sensitivity check shows how much the top of the ranking depends
+  on them.
+- **A flag is not wrongdoing.** Both methods only set the order in which a person reviews cases.
