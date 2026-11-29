@@ -214,9 +214,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>This report ranks MPs’ IPSA business costs for <strong>financial year 2015-16</strong> by <strong>how much they deserve a closer look</strong>. All years are loaded so that R2 (repeat overspending) can use each MP’s history, but only 2015-16 MP-years are scored, sent to the LLM and ranked. Two methods assess the same MP-years <strong>independently</strong>:</p>
 <ul>
 <li><strong>Rules</strong>: five transparent tests (R1–R5) based on IPSA’s rules, combined into a score.</li>
-<li><strong>LLM</strong>: a language model sees only the raw published figures and notes (no rule flags, no MP name) and gives its own priority with a reason.</li>
+<li><strong>LLM</strong>: GTPT-OSS-120b large language model served from Databricks sees only the raw published figures and notes (no rule flags, no MP name) and gives its own priority with a reason.</li>
 </ul>
-<p>Where the two agree, we can be more confident. Where they disagree is where a human reviewer should look first. <strong>A high priority is not a finding of wrongdoing.</strong> Every decision is made by a person.</p>
+<p>Where the two agree, we can be more confident. Where they disagree is where a human reviewer should look first.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -267,11 +267,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p></p><figure class="figure"><p></p>
 <div>
 <pre class="mermaid mermaid-js">flowchart LR
-  A[" Public data&lt;br/&gt;IPSA's published&lt;br/&gt;MP spending"] --&gt; B["📏 Rule checks&lt;br/&gt;Five tests based&lt;br/&gt;on IPSA's rules"]
+  A["Public data&lt;br/&gt;IPSA's published&lt;br/&gt;MP spending"] --&gt; B["Rule checks&lt;br/&gt;Five tests based&lt;br/&gt;on IPSA's rules"]
   A --&gt; C["AI review&lt;br/&gt;Reads the same figures&lt;br/&gt;without seeing IPSA rules"]
-  B --&gt; D{"Compare&lt;br/&gt;Do they agree?"}
+  B --&gt; D{"Cross-validation"}
   C --&gt; D
-  D --&gt; E[" Human review&lt;br/&gt;MPs prioritised&lt;br/&gt;for further audit"]
+  D --&gt; E["Human review&lt;br/&gt;MPs prioritised&lt;br/&gt;for further audit"]
 </pre>
 </div>
 <p></p></figure><p></p>
@@ -456,7 +456,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="llm-assessment-blind-to-the-rules" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="llm-assessment-blind-to-the-rules"><span class="header-section-number">5</span> LLM assessment, blind to the rules</h2>
-<p>The LLM sees <strong>only</strong> the published figures and IPSA’s notes for one MP-year. It never sees the rule flags, the rule score or the MP’s name (to avoid prior knowledge, such as press coverage, influencing it). It gives its own priority and a short reason. Reasons could be further informed by audit legislation.</p>
+<p>Databricks GPT-OSS-120b Foundation Model API (FMAPI) served uses <strong>only</strong> the published figures and IPSA’s notes for one MP-year. It never sees the rule flags, the rule score or the MP’s name (to avoid prior knowledge, such as press coverage, influencing it). It gives its own priority and a short reason. Reasons could be further informed by audit legislation.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Token: DATABRICKS_TOKEN if set; otherwise a token in the Databricks config profile;</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># otherwise ask the Databricks CLI (OAuth login).</span></span>
@@ -781,7 +781,7 @@ rules    High Medium Low None
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/HGray-EA\.github\.io\/MP_Expenses\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
