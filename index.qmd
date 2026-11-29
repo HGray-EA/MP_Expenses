@@ -10,6 +10,10 @@ format:
     callout-icon: false
 ---
   
+Quarto website with audit of IPSA MP expenses from FY2010-2026. This quarto notebook moves through data transformation of seperate MP .csvs, identifies spend and budget discrepancies across years. LLM Audit page compares a rule-based audit approach against an llm, for independent cross-validation of expenses with a particular focus on FY2015-2016.
+
+# Data Load & Transformation 
+
 ```{r}
 library(pacman)
 p_load(tidyverse,
@@ -17,7 +21,8 @@ p_load(tidyverse,
        data.table,
        janitor,
        readr,
-       magrittr)
+       magrittr,
+       scales)
 ```
 
 ## Load Data from website
@@ -40,8 +45,7 @@ for (i in seq_along(hrefs)) if (!file.exists(files[i])) {
   download.file(hrefs[i], files[i], mode = "wb", quiet = TRUE); Sys.sleep(1)
 }
 
-# Read every column as text so nothing is guessed differently between years,
-# and replace N/A with missing.
+# Read every column as text so nothing is guessed differently between years and replace N/A with missing.
 read_ipsa <- function(f) {
   fread(f, colClasses = "character", na.strings = c("", "NA", "N/A", "n/a"), encoding = "UTF-8")
 }
@@ -54,12 +58,79 @@ total_spend <- as_tibble(total_spend)          # tibble from here on: dplyr synt
 
 # Check load of all .csvs
 total_spend |> count(financial_year)
+
+glimpse(total_spend)
 ```
+
+Structural changes in the naming convention of mp expense data is visualised below, these structural idiosyncracies are triaged and mitigated below.
+:::{.column-page}
+```{r, visualisation of data}
+#| fig-width: 14
+#| fig-height: 9
+#| 
+theme_set(theme_minimal(base_size = 11) +
+            theme(panel.grid.minor = element_blank(), plot.title.position = "plot"))
+
+# --- helpers -------------------------------------------------------------------------
+# "-£1,234.56 (note)" -> -1234.56 ; "n/a", "Uncapped" -> NA
+money <- function(x) as.numeric(gsub("[^0-9.-]", "", gsub("\\([^)]*\\)", "", as.character(x))))
+
+# First non-missing value across whichever of these columns exist (old name / new name)
+first_of <- function(df, ...) {
+  cols <- intersect(c(...), names(df))
+  if (length(cols) == 0) return(rep(NA_character_, nrow(df)))
+  do.call(coalesce, lapply(df[cols], as.character))
+}
+
+# --- numeric working copy --------------------------------------------------------------
+d <- tibble(
+  financial_year = total_spend$financial_year,
+  p_id           = total_spend$p_id,
+  mp             = first_of(total_spend, "m_ps_name", "m_ps_name_2"),
+  office_budget  = money(first_of(total_spend, "office_budget", "office_maximum_budget_available")),
+  office_spend   = money(total_spend$office_spend),
+  office_remain  = money(total_spend$remaining_office_budget),
+  staff_budget   = money(first_of(total_spend, "staffing_budget", "staffing_maximum_budget_available")),
+  staff_spend    = money(total_spend$staffing_spend),
+  accom_budget   = money(first_of(total_spend, "accommodation_budget", "accommodation_maximum_budget_available")),
+  accom_spend    = money(total_spend$accommodation_spend),
+  windup_spend   = money(first_of(total_spend, "winding_up_spend", "wind_up_spend")),
+  startup_spend  = money(first_of(total_spend, "start_up_spend")),
+  travel_spend   = money(first_of(total_spend, "travel_and_subsistence_uncapped", "travel_and_subsistence_spend")),
+  other_spend    = money(first_of(total_spend, "other_costs_uncapped", "other_costs_spend")),
+  published_total = money(first_of(total_spend, "overall_total_spend_for_this_financial_year"))
+) |>
+  mutate(total_calc = rowSums(pick(office_spend, staff_spend, accom_spend, windup_spend,
+                                   startup_spend, travel_spend, other_spend), na.rm = TRUE),
+         financial_year = factor(financial_year, levels = sort(unique(financial_year))))
+
+year_axis <- theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+# ---------------------------------------------------------------------------
+# 1. Structure: how full each column is in each year
+#    Columns that don't exist in a year's file show as empty (0%) after binding.
+# ---------------------------------------------------------------------------
+coverage <- total_spend |>
+  pivot_longer(-financial_year, names_to = "column", values_to = "value") |>
+  group_by(financial_year, column) |>
+  summarise(pct_filled = mean(!is.na(value) & value != ""), .groups = "drop") |>
+  mutate(pct_filled = na_if(pct_filled, 0),                      # empty / not in file -> grey
+         column = fct_rev(factor(column, levels = sort(unique(column)))))
+
+ggplot(coverage, aes(financial_year, column, fill = pct_filled)) +
+  geom_tile(colour = "white", linewidth = 0.6) +
+  scale_fill_gradient(low = "#dbe9f6", high = "#1f5fa8", na.value = "grey93",
+                      labels = percent, name = "Rows filled") +
+  labs(title = "Columns change name and come and go between years",
+       subtitle = "Grey = empty or not in that year's file. Renamed pairs sit side by side (e.g. office_budget /\noffice_maximum_budget_available)",
+       x = NULL, y = NULL) +
+  year_axis + theme(panel.grid = element_blank())
+```
+:::
 
 ## Clean
 
-Use llm to triage data structure issues
-
+### Accommodate Reason for Budget set columns
 Fit start-up years with reason for budget cols 
 ```{r}
 
@@ -79,10 +150,11 @@ total_spend <- total_spend |>
                             select(-starts_with("reason_for_budget_set"), -has_startup)
 ```
 
-Rename columns replacing old names with new names in FY25/26 .csv, currently can't analyse as a consistent timeseries due to column renames
+Rename columns replacing old names with new names in FY25/26 .csv, rename columns to be able to analyse as a consistent timeseries.
 
+### Coalesce and transform to accommodate column name changes between financial years
 ```{r}
-#| title: Coalsece and transform columsn 
+#| title: Coalsece and transform columns 
 #| 
 # Rename columns with their previous name(s) 
 vars <- list(
@@ -98,9 +170,6 @@ vars <- list(
   other_spend      = c("other_costs_spend", "other_costs_uncapped")
 )
 
-
-# Revisit this - can I think of something better than remove text notes in numeric columns? llm to capture these nuances?
-
 #' Removes regex characters
 #' Removes bracketed notes and regex which isn't numeric notation such as:'.','-' or '/' which prevents NA from being identified. 
 #' @param x 
@@ -113,8 +182,6 @@ parse_money <- function(x) {
                     x <- gsub("\\([^)]*\\)", "", as.character(x))
                     as.numeric(gsub("[^0-9.-]", "", x))
 }
-
-
 
 #' Coalesce renamed columns between years
 #' Coalesce columns between years and use parse_money function to remove unwanted symbols.
@@ -151,12 +218,9 @@ coalesce_all <- function(dat, mapping, text_cols = c("m_ps_name", "constituency"
 total_spend <- total_spend |> coalesce_all(vars)
 ```
 
-
+### Remove £ and NAs
 ```{r}
-# --- 3. Remaining money columns (everything was read as text) -----------------------
-# In 2013/14 some "remaining" values carry a note on how an overspend was dealt with
-# ("MP has agreed to repay this cost" / "...offset this by reducing spend in the 2014-15 budget").
-# Keep it before parsing the number.
+
 note <- function(x) str_match(x, "\\(([^)]*)\\)")[, 2]
 total_spend <- total_spend |>
   mutate(overspend_note = coalesce(note(remaining_office_budget),
@@ -166,30 +230,30 @@ total_spend <- total_spend |>
 total_spend <- total_spend |>
   mutate(
     across(c(office_spend, staffing_spend, accommodation_spend,
-             starts_with("remaining_"), starts_with("start_up_"),
-             overall_total_spend_for_this_financial_year), parse_money),
+             starts_with("remaining_"), starts_with("start_up_")), parse_money),
     p_id = as.integer(p_id)
   )
 
-# --- 4. Drop columns that never hold real values ------------------------------------
+# Remove unnecessary cols
 total_spend <- total_spend |>
   select(-travel_and_subsistence_maximum_budget_available,   # "uncapped", "0" or blank
          -other_costs_maximum_budget_available,              # "uncapped", "0" or blank
          -subtotal_of_office_running_costs,
          -subtotal_of_other_parliamentary_costs)
 
-# --- 5. Own total (published total stops after 2021/22) -----------------------------
+# QA total (published total stops after 2021/22)
 total_spend <- total_spend |>
   mutate(total_spend_calc = rowSums(pick(office_spend, staffing_spend, accommodation_spend,
                                          windup_spend, start_up_spend, travel_spend, other_spend),
                                     na.rm = TRUE)) |>
   rename(published_total = overall_total_spend_for_this_financial_year) |>
+  mutate(published_total = parse_money(published_total))|>
   relocate(financial_year, p_id, m_ps_name, constituency)
 
 glimpse(total_spend)
 ```
 
-## Data transform QA checks
+## Initial Audit QA checks
 ```{r}
 # MPs per year
 total_spend |> count(financial_year)
@@ -210,27 +274,27 @@ total_spend |>
   group_by(financial_year) |>
   summarise(rows     = n(),
             checked  = sum(!is.na(diff)),
-            failures = sum(abs(diff) > 1, na.rm = TRUE))
+            flag = sum(abs(diff) > 1, na.rm = TRUE))
 
-#FY 2010-13 0 checked.
 
+# Isolate flagged mp
 total_spend |>
   filter(abs(office_budget - office_spend - remaining_office_budget) > 1) |>
   select(financial_year, m_ps_name, office_budget, office_spend, remaining_office_budget)
 
+```
+
+### Discrepancies between published and spent expenses
+```{r}
+
+total_spend |>
+  filter(abs(office_budget - office_spend - remaining_office_budget) > 1) |>
+  select(financial_year, m_ps_name, constituency, office_budget, office_spend, remaining_office_budget)
+
 # Published total vs our own total (where published)
 total_spend |>
   filter(!is.na(published_total), abs(published_total - total_spend_calc) > 1) |>
-  select(financial_year, m_ps_name, published_total, total_spend_calc)
+  select(financial_year, m_ps_name, constituency, published_total, total_spend_calc)
 ```
 
-Budget begins to be published from FY2013
 
-```{r}
-
-total_spend |> filter(m_ps_name == "Rachel Gilmour")  
-
-unique(total_spend$overspend_note)
-```
-
-Feels important to capture minor details in spends, like spend notes, which have removed in coalsce. llm to move these to new col. 
