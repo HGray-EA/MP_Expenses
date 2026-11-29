@@ -39,11 +39,11 @@ should look first. **A high priority is not a finding of wrongdoing.** Every dec
 
 ```{mermaid}
 flowchart LR
-  A[" Public data<br/>IPSA's published<br/>MP spending"] --> B["📏 Rule checks<br/>Five tests based<br/>on IPSA's rules"]
+  A["Public data<br/>IPSA's published<br/>MP spending"] --> B["Rule checks<br/>Five tests based<br/>on IPSA's rules"]
   A --> C["AI review<br/>Reads the same figures<br/>without seeing IPSA rules"]
-  B --> D{"Compare<br/>Do they agree?"}
+  B --> D{"Cross-validation"}
   C --> D
-  D --> E[" Human review<br/>MPs prioritised<br/>for further audit"]
+  D --> E["Human review<br/>MPs prioritised<br/>for further audit"]
 ```
 
 ## Set-up
@@ -196,7 +196,7 @@ tibble(weights = names(alt_weights),
 
 ## LLM assessment, blind to the rules
 
-The LLM sees **only** the published figures and IPSA's notes for one MP-year. It never sees the
+Databricks GPT-OSS-120b Foundation Model API (FMAPI) served uses **only** the published figures and IPSA's notes for one MP-year. It never sees the
 rule flags, the rule score or the MP's name (to avoid prior knowledge, such as press coverage,
 influencing it). It gives its own priority and a short reason. Reasons could be further informed by audit legislation.
 
