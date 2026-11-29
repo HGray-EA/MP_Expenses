@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>MP expenses – GIAA MP Expenses Audit Exercise</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-7d9652d8d0477f8cc0cc9cd112ab1bb2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">GIAA MP Expenses Audit Exercise</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./llm_audit.html"> 
+<span class="menu-text">LLM Audit</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#data-load-transformation" id="toc-data-load-transformation" class="nav-link active" data-scroll-target="#data-load-transformation"><span class="header-section-number">1</span> Data Load &amp; Transformation</a>
+  <ul class="collapse">
+  <li><a href="#load-data-from-website" id="toc-load-data-from-website" class="nav-link" data-scroll-target="#load-data-from-website"><span class="header-section-number">1.1</span> Load Data from website</a></li>
+  <li><a href="#clean" id="toc-clean" class="nav-link" data-scroll-target="#clean"><span class="header-section-number">1.2</span> Clean</a>
+  <ul class="collapse">
+  <li><a href="#accommodate-reason-for-budget-set-columns" id="toc-accommodate-reason-for-budget-set-columns" class="nav-link" data-scroll-target="#accommodate-reason-for-budget-set-columns"><span class="header-section-number">1.2.1</span> Accommodate Reason for Budget set columns</a></li>
+  <li><a href="#coalesce-and-transform-to-accommodate-column-name-changes-between-financial-years" id="toc-coalesce-and-transform-to-accommodate-column-name-changes-between-financial-years" class="nav-link" data-scroll-target="#coalesce-and-transform-to-accommodate-column-name-changes-between-financial-years"><span class="header-section-number">1.2.2</span> Coalesce and transform to accommodate column name changes between financial years</a></li>
+  <li><a href="#remove-and-nas" id="toc-remove-and-nas" class="nav-link" data-scroll-target="#remove-and-nas"><span class="header-section-number">1.2.3</span> Remove £ and NAs</a></li>
+  </ul></li>
+  <li><a href="#initial-audit-qa-checks" id="toc-initial-audit-qa-checks" class="nav-link" data-scroll-target="#initial-audit-qa-checks"><span class="header-section-number">1.3</span> Initial Audit QA checks</a>
+  <ul class="collapse">
+  <li><a href="#discrepancies-between-published-and-spent-expenses" id="toc-discrepancies-between-published-and-spent-expenses" class="nav-link" data-scroll-target="#discrepancies-between-published-and-spent-expenses"><span class="header-section-number">1.3.1</span> Discrepancies between published and spent expenses</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">MP expenses</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Quarto website with audit of IPSA MP expenses from FY2010-2026. This quarto notebook moves through data transformation of seperate MP .csvs, identifies spend and budget discrepancies across years. LLM Audit page compares a rule-based audit approach against an llm, for independent cross-validation of expenses with a particular focus on FY2015-2016.</p>
+<section id="data-load-transformation" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Data Load &amp; Transformation</h1>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacman)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">p_load</span>(tidyverse,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>       rvest,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>       data.table,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>       janitor,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>       readr,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>       magrittr,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>       scales)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="load-data-from-website" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="load-data-from-website"><span class="header-section-number">1.1</span> Load Data from website</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>page_url <span class="ot">&lt;-</span> <span class="st">"https://www.theipsa.org.uk/mp-staffing-business-costs/annual-publications"</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>page     <span class="ot">&lt;-</span> <span class="fu">read_html</span>(page_url)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># links in the section under the "Total spend" heading</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>links <span class="ot">&lt;-</span> page <span class="sc">|&gt;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">html_elements</span>(<span class="at">xpath =</span> <span class="st">"//*[self::h2 or self::h3][contains(., 'Total spend')]/following::a[contains(., 'Total spend data')]"</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>hrefs <span class="ot">&lt;-</span> <span class="fu">url_absolute</span>(<span class="fu">html_attr</span>(links, <span class="st">"href"</span>), page_url)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>years <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">"_"</span>, <span class="st">"-"</span>, <span class="fu">sub</span>(<span class="st">".*year=(</span><span class="sc">\\</span><span class="st">d{2}_</span><span class="sc">\\</span><span class="st">d{2}).*"</span>, <span class="st">"</span><span class="sc">\\</span><span class="st">1"</span>, hrefs))   <span class="co"># "25-26"</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(years)   <span class="co"># visual check</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "25-26" "24-25" "23-24" "22-23" "21-22" "20-21" "19-20" "18-19" "17-18"
+[10] "16-17" "15-16" "14-15" "13-14" "12-13" "11-12" "10-11"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># download each file to disk, then read</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"raw"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>files <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">"raw"</span>, <span class="fu">paste0</span>(<span class="st">"total_spend_"</span>, years, <span class="st">".csv"</span>))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(hrefs)) <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(files[i])) {</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">download.file</span>(hrefs[i], files[i], <span class="at">mode =</span> <span class="st">"wb"</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>); <span class="fu">Sys.sleep</span>(<span class="dv">1</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Read every column as text so nothing is guessed differently between years and replace N/A with missing.</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>read_ipsa <span class="ot">&lt;-</span> <span class="cf">function</span>(f) {</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fread</span>(f, <span class="at">colClasses =</span> <span class="st">"character"</span>, <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"NA"</span>, <span class="st">"N/A"</span>, <span class="st">"n/a"</span>), <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>total_spend <span class="ot">&lt;-</span> <span class="fu">rbindlist</span>(<span class="fu">setNames</span>(<span class="fu">lapply</span>(files, read_ipsa), years),</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>                         <span class="at">use.names =</span> <span class="cn">TRUE</span>, <span class="at">fill =</span> <span class="cn">TRUE</span>, <span class="at">idcol =</span> <span class="st">"financial_year"</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="fu">setnames</span>(total_spend, <span class="fu">make_clean_names</span>(<span class="fu">names</span>(total_spend)))</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>total_spend <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(total_spend)          <span class="co"># tibble from here on: dplyr syntax only</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Check load of all .csvs</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>total_spend <span class="sc">|&gt;</span> <span class="fu">count</span>(financial_year)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 16 × 2
+   financial_year     n
+   &lt;chr&gt;          &lt;int&gt;
+ 1 10-11            652
+ 2 11-12            653
+ 3 12-13            659
+ 4 13-14            655
+ 5 14-15            652
+ 6 15-16            833
+ 7 16-17            662
+ 8 17-18            750
+ 9 18-19            661
+10 19-20            810
+11 20-21            713
+12 21-22            667
+13 22-23            661
+14 23-24            664
+15 24-25           1007
+16 25-26            685</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(total_spend)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 11,384
+Columns: 42
+$ financial_year                                  &lt;chr&gt; "25-26", "25-26", "25-…
+$ m_ps_name                                       &lt;chr&gt; "Abena Oppong-Asare", …
+$ constituency                                    &lt;chr&gt; "Erith and Thamesmead …
+$ office_budget                                   &lt;chr&gt; "£39,560.00", "£35,930…
+$ reason_for_budget_set                           &lt;chr&gt; "Standard London area …
+$ office_spend                                    &lt;chr&gt; "£32,180.90", "£33,215…
+$ remaining_office_budget                         &lt;chr&gt; "£7,379.10", "£2,714.7…
+$ staffing_budget                                 &lt;chr&gt; "£281,980.00", "£263,3…
+$ reason_for_budget_set_2                         &lt;chr&gt; "Standard London area …
+$ staffing_spend                                  &lt;chr&gt; "£281,864.44", "£252,0…
+$ remaining_staffing_budget                       &lt;chr&gt; "£115.56", "£11,288.38…
+$ winding_up_budget                               &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ reason_for_budget_set_3                         &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ winding_up_spend                                &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ remaining_winding_up_budget                     &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ accommodation_budget                            &lt;chr&gt; "£0.00", "£31,840.00",…
+$ reason_for_budget_set_4                         &lt;chr&gt; NA, "Standard budget f…
+$ accommodation_spend                             &lt;chr&gt; "£0.00", "£31,471.06",…
+$ remaining_accommodation_budget                  &lt;chr&gt; "£0.00", "£368.94", "£…
+$ travel_and_subsistence_uncapped                 &lt;chr&gt; "£577.04", "£10,097.31…
+$ other_costs_uncapped                            &lt;chr&gt; "£0.00", "£1,118.43", …
+$ p_id                                            &lt;chr&gt; "4820", "5142", "5191"…
+$ previous_constituency                           &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ constituency_since_5_july_2024                  &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ m_ps_name_2                                     &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ office_maximum_budget_available                 &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ staffing_maximum_budget_available               &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ wind_up_maximum_budget_available                &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ wind_up_spend                                   &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ remaining_wind_up_budget                        &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ subtotal_of_office_running_costs                &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ accommodation_maximum_budget_available          &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ travel_and_subsistence_maximum_budget_available &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ travel_and_subsistence_spend                    &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ other_costs_maximum_budget_available            &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ other_costs_spend                               &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ subtotal_of_other_parliamentary_costs           &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ overall_total_spend_for_this_financial_year     &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ start_up_maximum_budget_available               &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ start_up_spend                                  &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ remaining_start_up_budget                       &lt;chr&gt; NA, NA, NA, NA, NA, NA…
+$ reason_for_budget_set_5                         &lt;chr&gt; NA, NA, NA, NA, NA, NA…</code></pre>
+</div>
+</div>
+<p>Structural changes in the naming convention of mp expense data is visualised below, these structural idiosyncracies are triaged and mitigated below. :::{.column-page}</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>            <span class="fu">theme</span>(<span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(), <span class="at">plot.title.position =</span> <span class="st">"plot"</span>))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># --- helpers -------------------------------------------------------------------------</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># "-£1,234.56 (note)" -&gt; -1234.56 ; "n/a", "Uncapped" -&gt; NA</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>money <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">as.numeric</span>(<span class="fu">gsub</span>(<span class="st">"[^0-9.-]"</span>, <span class="st">""</span>, <span class="fu">gsub</span>(<span class="st">"</span><span class="sc">\\</span><span class="st">([^)]*</span><span class="sc">\\</span><span class="st">)"</span>, <span class="st">""</span>, <span class="fu">as.character</span>(x))))</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co"># First non-missing value across whichever of these columns exist (old name / new name)</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>first_of <span class="ot">&lt;-</span> <span class="cf">function</span>(df, ...) {</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  cols <span class="ot">&lt;-</span> <span class="fu">intersect</span>(<span class="fu">c</span>(...), <span class="fu">names</span>(df))</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(cols) <span class="sc">==</span> <span class="dv">0</span>) <span class="fu">return</span>(<span class="fu">rep</span>(<span class="cn">NA_character_</span>, <span class="fu">nrow</span>(df)))</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(coalesce, <span class="fu">lapply</span>(df[cols], as.character))</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="co"># --- numeric working copy --------------------------------------------------------------</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">financial_year =</span> total_spend<span class="sc">$</span>financial_year,</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">p_id           =</span> total_spend<span class="sc">$</span>p_id,</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">mp             =</span> <span class="fu">first_of</span>(total_spend, <span class="st">"m_ps_name"</span>, <span class="st">"m_ps_name_2"</span>),</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">office_budget  =</span> <span class="fu">money</span>(<span class="fu">first_of</span>(total_spend, <span class="st">"office_budget"</span>, <span class="st">"office_maximum_budget_available"</span>)),</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">office_spend   =</span> <span class="fu">money</span>(total_spend<span class="sc">$</span>office_spend),</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">office_remain  =</span> <span class="fu">money</span>(total_spend<span class="sc">$</span>remaining_office_budget),</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">staff_budget   =</span> <span class="fu">money</span>(<span class="fu">first_of</span>(total_spend, <span class="st">"staffing_budget"</span>, <span class="st">"staffing_maximum_budget_available"</span>)),</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">staff_spend    =</span> <span class="fu">money</span>(total_spend<span class="sc">$</span>staffing_spend),</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">accom_budget   =</span> <span class="fu">money</span>(<span class="fu">first_of</span>(total_spend, <span class="st">"accommodation_budget"</span>, <span class="st">"accommodation_maximum_budget_available"</span>)),</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">accom_spend    =</span> <span class="fu">money</span>(total_spend<span class="sc">$</span>accommodation_spend),</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">windup_spend   =</span> <span class="fu">money</span>(<span class="fu">first_of</span>(total_spend, <span class="st">"winding_up_spend"</span>, <span class="st">"wind_up_spend"</span>)),</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">startup_spend  =</span> <span class="fu">money</span>(<span class="fu">first_of</span>(total_spend, <span class="st">"start_up_spend"</span>)),</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">travel_spend   =</span> <span class="fu">money</span>(<span class="fu">first_of</span>(total_spend, <span class="st">"travel_and_subsistence_uncapped"</span>, <span class="st">"travel_and_subsistence_spend"</span>)),</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">other_spend    =</span> <span class="fu">money</span>(<span class="fu">first_of</span>(total_spend, <span class="st">"other_costs_uncapped"</span>, <span class="st">"other_costs_spend"</span>)),</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">published_total =</span> <span class="fu">money</span>(<span class="fu">first_of</span>(total_spend, <span class="st">"overall_total_spend_for_this_financial_year"</span>))</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">total_calc =</span> <span class="fu">rowSums</span>(<span class="fu">pick</span>(office_spend, staff_spend, accom_spend, windup_spend,</span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>                                   startup_spend, travel_spend, other_spend), <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>         <span class="at">financial_year =</span> <span class="fu">factor</span>(financial_year, <span class="at">levels =</span> <span class="fu">sort</span>(<span class="fu">unique</span>(financial_year))))</span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>year_axis <span class="ot">&lt;-</span> <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a><span class="co"># ---------------------------------------------------------------------------</span></span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Structure: how full each column is in each year</span></span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a><span class="co">#    Columns that don't exist in a year's file show as empty (0%) after binding.</span></span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a><span class="co"># ---------------------------------------------------------------------------</span></span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>coverage <span class="ot">&lt;-</span> total_spend <span class="sc">|&gt;</span></span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>financial_year, <span class="at">names_to =</span> <span class="st">"column"</span>, <span class="at">values_to =</span> <span class="st">"value"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(financial_year, column) <span class="sc">|&gt;</span></span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">pct_filled =</span> <span class="fu">mean</span>(<span class="sc">!</span><span class="fu">is.na</span>(value) <span class="sc">&amp;</span> value <span class="sc">!=</span> <span class="st">""</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pct_filled =</span> <span class="fu">na_if</span>(pct_filled, <span class="dv">0</span>),                      <span class="co"># empty / not in file -&gt; grey</span></span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>         <span class="at">column =</span> <span class="fu">fct_rev</span>(<span class="fu">factor</span>(column, <span class="at">levels =</span> <span class="fu">sort</span>(<span class="fu">unique</span>(column)))))</span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(coverage, <span class="fu">aes</span>(financial_year, column, <span class="at">fill =</span> pct_filled)) <span class="sc">+</span></span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>(<span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">"#dbe9f6"</span>, <span class="at">high =</span> <span class="st">"#1f5fa8"</span>, <span class="at">na.value =</span> <span class="st">"grey93"</span>,</span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>                      <span class="at">labels =</span> percent, <span class="at">name =</span> <span class="st">"Rows filled"</span>) <span class="sc">+</span></span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Columns change name and come and go between years"</span>,</span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Grey = empty or not in that year's file. Renamed pairs sit side by side (e.g. office_budget /</span><span class="sc">\n</span><span class="st">office_maximum_budget_available)"</span>,</span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>  year_axis <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">panel.grid =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/visualisation of data-1.png" class="img-fluid figure-img" width="1344"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>:::</p>
+</section>
+<section id="clean" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="clean"><span class="header-section-number">1.2</span> Clean</h2>
+<section id="accommodate-reason-for-budget-set-columns" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="accommodate-reason-for-budget-set-columns"><span class="header-section-number">1.2.1</span> Accommodate Reason for Budget set columns</h3>
+<p>Fit start-up years with reason for budget cols</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Every budget has a "Reason for budget set" column after it. clean_names() numbers</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># them by position, and 2011/12-2016/17 have an extra start-up block that shifts the rest.</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>start_up_years <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"11-12"</span>, <span class="st">"12-13"</span>, <span class="st">"13-14"</span>, <span class="st">"14-15"</span>, <span class="st">"15-16"</span>, <span class="st">"16-17"</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>total_spend <span class="ot">&lt;-</span> total_spend <span class="sc">|&gt;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">mutate</span>(</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>                              <span class="at">has_startup     =</span> financial_year <span class="sc">%in%</span> start_up_years,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>                              <span class="at">office_reason   =</span> reason_for_budget_set,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>                              <span class="at">staffing_reason =</span> reason_for_budget_set_2,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>                              <span class="at">startup_reason  =</span> <span class="fu">if_else</span>(has_startup, reason_for_budget_set_3, <span class="cn">NA</span>),</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>                              <span class="at">windup_reason   =</span> <span class="fu">if_else</span>(has_startup, reason_for_budget_set_4, reason_for_budget_set_3),</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>                              <span class="at">accom_reason    =</span> <span class="fu">if_else</span>(has_startup, reason_for_budget_set_5, reason_for_budget_set_4)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>                            ) <span class="sc">|&gt;</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">select</span>(<span class="sc">-</span><span class="fu">starts_with</span>(<span class="st">"reason_for_budget_set"</span>), <span class="sc">-</span>has_startup)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Rename columns replacing old names with new names in FY25/26 .csv, rename columns to be able to analyse as a consistent timeseries.</p>
+</section>
+<section id="coalesce-and-transform-to-accommodate-column-name-changes-between-financial-years" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="coalesce-and-transform-to-accommodate-column-name-changes-between-financial-years"><span class="header-section-number">1.2.2</span> Coalesce and transform to accommodate column name changes between financial years</h3>
+<div class="cell" title="Coalsece and transform columns">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Rename columns with their previous name(s) </span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>vars <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">m_ps_name        =</span> <span class="fu">c</span>(<span class="st">"m_ps_name"</span>, <span class="st">"m_ps_name_2"</span>),</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">constituency     =</span> <span class="fu">c</span>(<span class="st">"constituency"</span>, <span class="st">"constituency_since_5_july_2024"</span>, <span class="st">"previous_constituency"</span>),</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">office_budget    =</span> <span class="fu">c</span>(<span class="st">"office_budget"</span>, <span class="st">"office_maximum_budget_available"</span>),</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">staffing_budget  =</span> <span class="fu">c</span>(<span class="st">"staffing_budget"</span>, <span class="st">"staffing_maximum_budget_available"</span>),</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">accom_budget     =</span> <span class="fu">c</span>(<span class="st">"accommodation_budget"</span>, <span class="st">"accommodation_maximum_budget_available"</span>),</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">windup_budget    =</span> <span class="fu">c</span>(<span class="st">"winding_up_budget"</span>, <span class="st">"wind_up_maximum_budget_available"</span>),</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">windup_spend     =</span> <span class="fu">c</span>(<span class="st">"winding_up_spend"</span>, <span class="st">"wind_up_spend"</span>),</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">windup_remaining =</span> <span class="fu">c</span>(<span class="st">"remaining_winding_up_budget"</span>, <span class="st">"remaining_wind_up_budget"</span>),</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">travel_spend     =</span> <span class="fu">c</span>(<span class="st">"travel_and_subsistence_spend"</span>, <span class="st">"travel_and_subsistence_uncapped"</span>),</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">other_spend      =</span> <span class="fu">c</span>(<span class="st">"other_costs_spend"</span>, <span class="st">"other_costs_uncapped"</span>)</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="co">#' Removes regex characters</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="co">#' Removes bracketed notes and regex which isn't numeric notation such as:'.','-' or '/' which prevents NA from being identified. </span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param x </span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="co">#' @returns</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="co">#' @export</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="co">#' @examples</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>parse_money <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>                    x <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"</span><span class="sc">\\</span><span class="st">([^)]*</span><span class="sc">\\</span><span class="st">)"</span>, <span class="st">""</span>, <span class="fu">as.character</span>(x))</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">as.numeric</span>(<span class="fu">gsub</span>(<span class="st">"[^0-9.-]"</span>, <span class="st">""</span>, x))</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a><span class="co">#' Coalesce renamed columns between years</span></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a><span class="co">#' Coalesce columns between years and use parse_money function to remove unwanted symbols.</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param dat </span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param mapping </span></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param text_cols </span></span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a><span class="co">#' @returns</span></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a><span class="co">#' @export</span></span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a><span class="co">#' @examples</span></span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>coalesce_all <span class="ot">&lt;-</span> <span class="cf">function</span>(dat, mapping, <span class="at">text_cols =</span> <span class="fu">c</span>(<span class="st">"m_ps_name"</span>, <span class="st">"constituency"</span>)) {</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>  dat <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(dat)</span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (new_name <span class="cf">in</span> <span class="fu">names</span>(mapping)) {</span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>    old_names <span class="ot">&lt;-</span> <span class="fu">intersect</span>(mapping[[new_name]], <span class="fu">names</span>(dat))</span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">length</span>(old_names) <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>      <span class="fu">message</span>(<span class="st">"Skipped "</span>, new_name, <span class="st">": none of its columns were found"</span>)</span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>      <span class="cf">next</span></span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>    dat[old_names] <span class="ot">&lt;-</span> <span class="fu">lapply</span>(dat[old_names], as.character)     <span class="co"># same type so coalesce can combine</span></span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>    dat[[new_name]] <span class="ot">&lt;-</span> <span class="fu">do.call</span>(coalesce, dat[old_names])</span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>    dat <span class="ot">&lt;-</span> dat <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">-</span><span class="fu">any_of</span>(<span class="fu">setdiff</span>(old_names, new_name)))</span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="sc">!</span>new_name <span class="sc">%in%</span> text_cols) {</span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a>      dat[[new_name]] <span class="ot">&lt;-</span> <span class="fu">parse_money</span>(dat[[new_name]])</span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>  dat</span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a>total_spend <span class="ot">&lt;-</span> total_spend <span class="sc">|&gt;</span> <span class="fu">coalesce_all</span>(vars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="remove-and-nas" class="level3" data-number="1.2.3">
+<h3 data-number="1.2.3" class="anchored" data-anchor-id="remove-and-nas"><span class="header-section-number">1.2.3</span> Remove £ and NAs</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>note <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">str_match</span>(x, <span class="st">"</span><span class="sc">\\</span><span class="st">(([^)]*)</span><span class="sc">\\</span><span class="st">)"</span>)[, <span class="dv">2</span>]</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>total_spend <span class="ot">&lt;-</span> total_spend <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">overspend_note =</span> <span class="fu">coalesce</span>(<span class="fu">note</span>(remaining_office_budget),</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>                                   <span class="fu">note</span>(remaining_staffing_budget),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>                                   <span class="fu">note</span>(remaining_accommodation_budget)))</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>total_spend <span class="ot">&lt;-</span> total_spend <span class="sc">|&gt;</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">across</span>(<span class="fu">c</span>(office_spend, staffing_spend, accommodation_spend,</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>             <span class="fu">starts_with</span>(<span class="st">"remaining_"</span>), <span class="fu">starts_with</span>(<span class="st">"start_up_"</span>)), parse_money),</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_id =</span> <span class="fu">as.integer</span>(p_id)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove unnecessary cols</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>total_spend <span class="ot">&lt;-</span> total_spend <span class="sc">|&gt;</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>travel_and_subsistence_maximum_budget_available,   <span class="co"># "uncapped", "0" or blank</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>         <span class="sc">-</span>other_costs_maximum_budget_available,              <span class="co"># "uncapped", "0" or blank</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>         <span class="sc">-</span>subtotal_of_office_running_costs,</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>         <span class="sc">-</span>subtotal_of_other_parliamentary_costs)</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a><span class="co"># QA total (published total stops after 2021/22)</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>total_spend <span class="ot">&lt;-</span> total_spend <span class="sc">|&gt;</span></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">total_spend_calc =</span> <span class="fu">rowSums</span>(<span class="fu">pick</span>(office_spend, staffing_spend, accommodation_spend,</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>                                         windup_spend, start_up_spend, travel_spend, other_spend),</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>                                    <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">published_total =</span> overall_total_spend_for_this_financial_year) <span class="sc">|&gt;</span></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">published_total =</span> <span class="fu">parse_money</span>(published_total))<span class="sc">|&gt;</span></span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(financial_year, p_id, m_ps_name, constituency)</span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(total_spend)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 11,384
+Columns: 29
+$ financial_year                    &lt;chr&gt; "25-26", "25-26", "25-26", "25-26", …
+$ p_id                              &lt;int&gt; 4820, 5142, 5191, 5168, 5044, 5231, …
+$ m_ps_name                         &lt;chr&gt; "Abena Oppong-Asare", "Abtisam Moham…
+$ constituency                      &lt;chr&gt; "Erith and Thamesmead BC", "Sheffiel…
+$ office_budget                     &lt;dbl&gt; 39560.00, 35930.00, 41930.00, 35930.…
+$ office_spend                      &lt;dbl&gt; 32180.90, 33215.27, 35022.71, 32915.…
+$ remaining_office_budget           &lt;dbl&gt; 7379.10, 2714.73, 6907.29, 3014.75, …
+$ staffing_budget                   &lt;dbl&gt; 281980.0, 263370.0, 263370.0, 263370…
+$ staffing_spend                    &lt;dbl&gt; 281864.4, 252081.6, 258641.5, 253075…
+$ remaining_staffing_budget         &lt;dbl&gt; 115.56, 11288.38, 4728.49, 10294.98,…
+$ accommodation_spend               &lt;dbl&gt; 0.00, 31471.06, 31833.46, 26516.55, …
+$ remaining_accommodation_budget    &lt;dbl&gt; 0.00, 368.94, 6.54, 5323.45, 10043.1…
+$ published_total                   &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, …
+$ start_up_maximum_budget_available &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, …
+$ start_up_spend                    &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, …
+$ remaining_start_up_budget         &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, …
+$ office_reason                     &lt;chr&gt; "Standard London area budget", "Stan…
+$ staffing_reason                   &lt;chr&gt; "Standard London area budget", "Stan…
+$ startup_reason                    &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, …
+$ windup_reason                     &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, …
+$ accom_reason                      &lt;chr&gt; NA, "Standard budget for renting a p…
+$ accom_budget                      &lt;dbl&gt; 0, 31840, 31840, 31840, 31840, 31840…
+$ windup_budget                     &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, …
+$ windup_spend                      &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, …
+$ windup_remaining                  &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, …
+$ travel_spend                      &lt;dbl&gt; 577.04, 10097.31, 18343.23, 20002.33…
+$ other_spend                       &lt;dbl&gt; 0.00, 1118.43, 0.00, 0.00, 0.00, 0.0…
+$ overspend_note                    &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, …
+$ total_spend_calc                  &lt;dbl&gt; 314622.4, 327983.7, 343840.9, 332509…</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="initial-audit-qa-checks" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="initial-audit-qa-checks"><span class="header-section-number">1.3</span> Initial Audit QA checks</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># MPs per year</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>total_spend <span class="sc">|&gt;</span> <span class="fu">count</span>(financial_year)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 16 × 2
+   financial_year     n
+   &lt;chr&gt;          &lt;int&gt;
+ 1 10-11            652
+ 2 11-12            653
+ 3 12-13            659
+ 4 13-14            655
+ 5 14-15            652
+ 6 15-16            833
+ 7 16-17            662
+ 8 17-18            750
+ 9 18-19            661
+10 19-20            810
+11 20-21            713
+12 21-22            667
+13 22-23            661
+14 23-24            664
+15 24-25           1007
+16 25-26            685</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Accommodation reasons should mention renting / hotels / owning - a year near 0 means shifted columns</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>total_spend <span class="sc">|&gt;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(financial_year) <span class="sc">|&gt;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">accom_reason_ok =</span> <span class="fu">mean</span>(<span class="fu">grepl</span>(<span class="st">"rent|hotel|own"</span>, accom_reason, <span class="at">ignore.case =</span> <span class="cn">TRUE</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 16 × 2
+   financial_year accom_reason_ok
+   &lt;chr&gt;                    &lt;dbl&gt;
+ 1 10-11                    0    
+ 2 11-12                    0    
+ 3 12-13                    0    
+ 4 13-14                    0.721
+ 5 14-15                    0.719
+ 6 15-16                    0.714
+ 7 16-17                    0.684
+ 8 17-18                    0.765
+ 9 18-19                    0.744
+10 19-20                    0.779
+11 20-21                    0.703
+12 21-22                    0.772
+13 22-23                    0.797
+14 23-24                    0.798
+15 24-25                    0.831
+16 25-26                    0.804</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Duplicates (same MP twice in a year - e.g. changed seat)</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>total_spend <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(financial_year, p_id) <span class="sc">|&gt;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(n <span class="sc">&gt;</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  financial_year  p_id     n
+  &lt;chr&gt;          &lt;int&gt; &lt;int&gt;
+1 19-20           4513     2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Budget - spend = remaining?</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>total_spend <span class="sc">|&gt;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">diff =</span> office_budget <span class="sc">-</span> office_spend <span class="sc">-</span> remaining_office_budget) <span class="sc">|&gt;</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(financial_year) <span class="sc">|&gt;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">rows     =</span> <span class="fu">n</span>(),</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">checked  =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(diff)),</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">flag =</span> <span class="fu">sum</span>(<span class="fu">abs</span>(diff) <span class="sc">&gt;</span> <span class="dv">1</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 16 × 4
+   financial_year  rows checked  flag
+   &lt;chr&gt;          &lt;int&gt;   &lt;int&gt; &lt;int&gt;
+ 1 10-11            652       0     0
+ 2 11-12            653       0     0
+ 3 12-13            659       0     0
+ 4 13-14            655     655     0
+ 5 14-15            652     652     0
+ 6 15-16            833     833     1
+ 7 16-17            662     660     0
+ 8 17-18            750     747     0
+ 9 18-19            661     660     0
+10 19-20            810     810     0
+11 20-21            713     713     0
+12 21-22            667     667     0
+13 22-23            661     661     0
+14 23-24            664     664     0
+15 24-25           1007    1007     0
+16 25-26            685     685     0</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Isolate flagged mp</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>total_spend <span class="sc">|&gt;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">abs</span>(office_budget <span class="sc">-</span> office_spend <span class="sc">-</span> remaining_office_budget) <span class="sc">&gt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(financial_year, m_ps_name, office_budget, office_spend, remaining_office_budget)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 5
+  financial_year m_ps_name     office_budget office_spend remaining_office_bud…¹
+  &lt;chr&gt;          &lt;chr&gt;                 &lt;dbl&gt;        &lt;dbl&gt;                  &lt;dbl&gt;
+1 15-16          Hannah Barde…         21450       20454.                  1086.
+# ℹ abbreviated name: ¹​remaining_office_budget</code></pre>
+</div>
+</div>
+<section id="discrepancies-between-published-and-spent-expenses" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="discrepancies-between-published-and-spent-expenses"><span class="header-section-number">1.3.1</span> Discrepancies between published and spent expenses</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>total_spend <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">abs</span>(office_budget <span class="sc">-</span> office_spend <span class="sc">-</span> remaining_office_budget) <span class="sc">&gt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(financial_year, m_ps_name, constituency, office_budget, office_spend, remaining_office_budget)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 6
+  financial_year m_ps_name      constituency  office_budget office_spend
+  &lt;chr&gt;          &lt;chr&gt;          &lt;chr&gt;                 &lt;dbl&gt;        &lt;dbl&gt;
+1 15-16          Hannah Bardell Livingston CC         21450       20454.
+# ℹ 1 more variable: remaining_office_budget &lt;dbl&gt;</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Published total vs our own total (where published)</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>total_spend <span class="sc">|&gt;</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(published_total), <span class="fu">abs</span>(published_total <span class="sc">-</span> total_spend_calc) <span class="sc">&gt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(financial_year, m_ps_name, constituency, published_total, total_spend_calc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 16 × 5
+   financial_year m_ps_name        constituency published_total total_spend_calc
+   &lt;chr&gt;          &lt;chr&gt;            &lt;chr&gt;                  &lt;dbl&gt;            &lt;dbl&gt;
+ 1 18-19          Alistair Carmic… Orkney and …         228761.          223970.
+ 2 18-19          Caroline Nokes   Romsey and …         153170.          153212.
+ 3 18-19          Gavin Shuker     Luton South…         176393.          176849.
+ 4 18-19          Richard Burden   Birmingham,…         198049.          197752.
+ 5 15-16          Alistair Carmic… Orkney and …         213313.          211170.
+ 6 15-16          Andrew Rosindell Romford BC           174619.          174565.
+ 7 15-16          Debbie Abrahams  Oldham East…         200106.          191842.
+ 8 15-16          Hannah Bardell   Livingston …         187589.          186089.
+ 9 15-16          Ian Liddell-Gra… Bridgwater …         188446.          186575.
+10 15-16          James Cartlidge  South Suffo…         113069.          113042.
+11 15-16          Jim Shannon      Strangford …         247742.          245932.
+12 15-16          Kate Osamor      Edmonton BC          153556.          153573.
+13 15-16          Margaret Ritchie South Down …         200119.          199129.
+14 15-16          Michael Meacher  Oldham West…         207795.          206006.
+15 15-16          Stephen Twigg    Liverpool, …         177280.          177158.
+16 15-16          Stewart McDonald Glasgow Sou…         197329.          192811.</code></pre>
+</div>
+</div>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>This page is built with &lt;3 annd <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
