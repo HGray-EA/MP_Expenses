@@ -7,7 +7,6 @@ format:
     toc-depth: 3
     toc-location: right
     number-sections: true
-    embed-resources: true
     callout-icon: false
 ---
   
