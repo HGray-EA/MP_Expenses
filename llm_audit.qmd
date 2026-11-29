@@ -6,7 +6,6 @@ format:
     toc: true
     toc-location: right
     number-sections: true
-    embed-resources: true
     mermaid:
       theme: neutral
 execute:
