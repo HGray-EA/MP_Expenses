@@ -1,22 +1,4 @@
 ---
-title: "LLM audit approach"
-format:
-  html:
-    theme: flatly
-    toc: true
-    toc-depth: 3
-    toc-location: right
-    number-sections: true
-    callout-icon: false
----
-
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(message=FALSE,warning=FALSE, echo=FALSE, cache=TRUE)
-```
-
-Use llm to work with messy data and interpret new col creation and prioritise risk which creates cases which can be followed up by human. 
-
----
   title: "LLM Audit approach"
 format:
   html:
