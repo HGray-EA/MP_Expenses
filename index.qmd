@@ -122,9 +122,9 @@ ggplot(coverage, aes(financial_year, column, fill = pct_filled)) +
   geom_tile(colour = "white", linewidth = 0.6) +
   scale_fill_gradient(low = "#dbe9f6", high = "#1f5fa8", na.value = "grey93",
                       labels = percent, name = "Rows filled") +
-  labs(title = "Columns change name and come and go between years",
+  labs(title = "Columns name changes between years",
        subtitle = "Grey = empty or not in that year's file. Renamed pairs sit side by side (e.g. office_budget /\noffice_maximum_budget_available)",
-       x = NULL, y = NULL) +
+       x = "Financial Year", y = NULL) +
   year_axis + theme(panel.grid = element_blank())
 ```
 
