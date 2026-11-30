@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Testing audit log – GIAA MP Expenses Audit Exercise</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-7d9652d8d0477f8cc0cc9cd112ab1bb2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">GIAA MP Expenses Audit Exercise</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./llm_audit.html"> 
+<span class="menu-text">LLM Audit</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./test_log.html" aria-current="page"> 
+<span class="menu-text">Unit Test Log</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#purpose" id="toc-purpose" class="nav-link active" data-scroll-target="#purpose"><span class="header-section-number">1</span> Purpose</a></li>
+  <li><a href="#set-up" id="toc-set-up" class="nav-link" data-scroll-target="#set-up"><span class="header-section-number">2</span> Set-up</a></li>
+  <li><a href="#over_by-amount-spent-above-a-budget" id="toc-over_by-amount-spent-above-a-budget" class="nav-link" data-scroll-target="#over_by-amount-spent-above-a-budget"><span class="header-section-number">3</span> <code>over_by()</code>: amount spent above a budget</a>
+  <ul class="collapse">
+  <li><a href="#expected-behaviour" id="toc-expected-behaviour" class="nav-link" data-scroll-target="#expected-behaviour"><span class="header-section-number">3.1</span> Expected behaviour</a></li>
+  <li><a href="#single-cases" id="toc-single-cases" class="nav-link" data-scroll-target="#single-cases"><span class="header-section-number">3.2</span> Single cases</a></li>
+  <li><a href="#properties-across-many-inputs" id="toc-properties-across-many-inputs" class="nav-link" data-scroll-target="#properties-across-many-inputs"><span class="header-section-number">3.3</span> Properties across many inputs</a></li>
+  <li><a href="#inside-the-reports-calculation" id="toc-inside-the-reports-calculation" class="nav-link" data-scroll-target="#inside-the-reports-calculation"><span class="header-section-number">3.4</span> Inside the report’s calculation</a></li>
+  <li><a href="#same-tests-in-testthat" id="toc-same-tests-in-testthat" class="nav-link" data-scroll-target="#same-tests-in-testthat"><span class="header-section-number">3.5</span> Same tests in testthat</a></li>
+  <li><a href="#result" id="toc-result" class="nav-link" data-scroll-target="#result"><span class="header-section-number">3.6</span> Result</a></li>
+  </ul></li>
+  <li><a href="#log-of-past-runs" id="toc-log-of-past-runs" class="nav-link" data-scroll-target="#log-of-past-runs"><span class="header-section-number">4</span> Log of past runs</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Testing audit log</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="purpose" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="purpose"><span class="header-section-number">1</span> Purpose</h2>
+<p>This page records the unit tests run on the risk-review report’s code for critical function: over_by()</p>
+</section>
+<section id="set-up" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="set-up"><span class="header-section-number">2</span> Set-up</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacman)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">p_load</span>(dplyr, tibble, digest, testthat, knitr)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>REPORT <span class="ot">&lt;-</span> <span class="st">"llm_audit.qmd"</span>   <span class="co"># the main report; change if it has another name</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the helpers chunk from the report itself, so the tests always run against the code the</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># report actually uses (a pasted copy here could drift out of date without anyone noticing).</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>get_chunk <span class="ot">&lt;-</span> <span class="cf">function</span>(file, label) {</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  lines <span class="ot">&lt;-</span> <span class="fu">readLines</span>(file, <span class="at">warn =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  start <span class="ot">&lt;-</span> <span class="fu">grep</span>(<span class="fu">paste0</span>(<span class="st">"^```</span><span class="sc">\\</span><span class="st">{r "</span>, label, <span class="st">"[,}]"</span>), lines)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="st">"chunk not found in report"</span> <span class="ot">=</span> <span class="fu">length</span>(start) <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  end <span class="ot">&lt;-</span> start <span class="sc">+</span> <span class="fu">which</span>(<span class="fu">grepl</span>(<span class="st">"^```</span><span class="sc">\\</span><span class="st">s*$"</span>, lines[<span class="sc">-</span>(<span class="dv">1</span><span class="sc">:</span>start)]))[<span class="dv">1</span>]</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  lines[(start <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>(end <span class="sc">-</span> <span class="dv">1</span>)]</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>helpers_src <span class="ot">&lt;-</span> <span class="fu">get_chunk</span>(REPORT, <span class="st">"helpers"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">eval</span>(<span class="fu">parse</span>(<span class="at">text =</span> helpers_src))</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>run_info <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Run at (UTC)</span><span class="st">`</span>         <span class="ot">=</span> <span class="fu">format</span>(<span class="fu">Sys.time</span>(), <span class="at">tz =</span> <span class="st">"UTC"</span>, <span class="at">usetz =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Report file</span><span class="st">`</span>          <span class="ot">=</span> REPORT,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Helpers chunk hash</span><span class="st">`</span>   <span class="ot">=</span> <span class="fu">substr</span>(<span class="fu">digest</span>(helpers_src), <span class="dv">1</span>, <span class="dv">12</span>),</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">over_by() hash</span><span class="st">`</span>       <span class="ot">=</span> <span class="fu">substr</span>(<span class="fu">digest</span>(<span class="fu">deparse</span>(over_by)), <span class="dv">1</span>, <span class="dv">12</span>),</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">R                      =</span> R.version.string,</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">testthat               =</span> <span class="fu">as.character</span>(<span class="fu">packageVersion</span>(<span class="st">"testthat"</span>)),</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">dplyr                  =</span> <span class="fu">as.character</span>(<span class="fu">packageVersion</span>(<span class="st">"dplyr"</span>))</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">t</span>(run_info), <span class="at">col.names =</span> <span class="st">"Value"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Run at (UTC)</td>
+<td style="text-align: left;">2026-11-30 00:10:49 UTC</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Report file</td>
+<td style="text-align: left;">llm_audit.qmd</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Helpers chunk hash</td>
+<td style="text-align: left;">6ca3f0ff8f97</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">over_by() hash</td>
+<td style="text-align: left;">98af17b5f19b</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R</td>
+<td style="text-align: left;">R version 4.5.3 (2026-03-11)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">testthat</td>
+<td style="text-align: left;">3.3.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dplyr</td>
+<td style="text-align: left;">1.2.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="over_by-amount-spent-above-a-budget" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="over_by-amount-spent-above-a-budget"><span class="header-section-number">3</span> <code>over_by()</code>: amount spent above a budget</h2>
+<p><code>over_by()</code> recordes the amount total MP spend is over by in a year, is the base of the two heaviest rules, so an error in it would change the ranking more than an error anywhere else:</p>
+<ul>
+<li><strong>R1</strong> (overspend) is <code>over_amount &gt; 1</code>, and <code>over_amount</code> is the sum of three <code>over_by()</code> calls (office, staffing, accommodation).</li>
+<li><strong>R1 material</strong> (≥ £1,000 or ≥ 1% of budgets) also uses <code>over_amount</code>.</li>
+<li><strong>R2</strong> (repeat overspender) counts the years where R1 fired, so it depends on <code>over_by()</code> too.</li>
+<li><code>over_amount</code> is the tie-breaker in the review table order and in the sensitivity check.</li>
+</ul>
+<p>R1-material and R2 together are worth 6 of the 11 possible points, enough to make an MP-year High priority on their own. The function also fails <strong>silently</strong>: the <code>coalesce()</code> calls turn any <code>NA</code> into 0, so an error would show up as a missed overspend rather than a crash. The report’s own <code>stopifnot()</code> checks only four cases.</p>
+<section id="expected-behaviour" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="expected-behaviour"><span class="header-section-number">3.1</span> Expected behaviour</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Expected result</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Spend above a positive budget</td>
+<td>spend − budget</td>
+<td>the overspend to be repaid</td>
+</tr>
+<tr class="even">
+<td>Spend at or below budget</td>
+<td>0</td>
+<td>no overspend</td>
+</tr>
+<tr class="odd">
+<td>Budget is <code>NA</code> or £0</td>
+<td>0</td>
+<td>budget not published or not capped, so an overspend can’t be tested</td>
+</tr>
+<tr class="even">
+<td>Spend is <code>NA</code></td>
+<td>0</td>
+<td>nothing to compare</td>
+</tr>
+<tr class="odd">
+<td>Negative budget</td>
+<td>0</td>
+<td>not a real cap</td>
+</tr>
+<tr class="even">
+<td>Negative spend (net refund)</td>
+<td>0</td>
+<td>can’t overspend with a credit</td>
+</tr>
+<tr class="odd">
+<td>Vectors of inputs</td>
+<td>one result per element</td>
+<td>used inside <code>mutate()</code> on the whole table</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="single-cases" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="single-cases"><span class="header-section-number">3.2</span> Single cases</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>cases <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>id,   <span class="sc">~</span>description,                         <span class="sc">~</span>spend,   <span class="sc">~</span>budget,  <span class="sc">~</span>expected,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"O1"</span>,  <span class="st">"Overspend"</span>,                           <span class="dv">110</span>,      <span class="dv">100</span>,      <span class="dv">10</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"O2"</span>,  <span class="st">"Large overspend"</span>,                     <span class="dv">250000</span>,   <span class="dv">200000</span>,   <span class="dv">50000</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"O3"</span>,  <span class="st">"Penny overspend"</span>,                     <span class="fl">100.01</span>,   <span class="dv">100</span>,      <span class="fl">0.01</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"O4"</span>,  <span class="st">"Spend exactly at budget"</span>,             <span class="dv">100</span>,      <span class="dv">100</span>,      <span class="dv">0</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"O5"</span>,  <span class="st">"Underspend"</span>,                          <span class="dv">90</span>,       <span class="dv">100</span>,      <span class="dv">0</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"O6"</span>,  <span class="st">"Zero spend"</span>,                          <span class="dv">0</span>,        <span class="dv">100</span>,      <span class="dv">0</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"O7"</span>,  <span class="st">"Budget is zero (not capped)"</span>,         <span class="dv">50</span>,       <span class="dv">0</span>,        <span class="dv">0</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"O8"</span>,  <span class="st">"Budget is NA (not published)"</span>,        <span class="dv">50</span>,       <span class="cn">NA</span>,       <span class="dv">0</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"O9"</span>,  <span class="st">"Spend is NA"</span>,                         <span class="cn">NA</span>,       <span class="dv">100</span>,      <span class="dv">0</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"O10"</span>, <span class="st">"Both NA"</span>,                             <span class="cn">NA</span>,       <span class="cn">NA</span>,       <span class="dv">0</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"O11"</span>, <span class="st">"Negative budget"</span>,                     <span class="dv">50</span>,       <span class="sc">-</span><span class="dv">10</span>,      <span class="dv">0</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"O12"</span>, <span class="st">"Negative spend (net refund)"</span>,         <span class="sc">-</span><span class="dv">50</span>,      <span class="dv">100</span>,      <span class="dv">0</span>,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"O13"</span>, <span class="st">"Tiny positive budget"</span>,                <span class="dv">1</span>,        <span class="fl">0.01</span>,     <span class="fl">0.99</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">actual =</span> <span class="fu">over_by</span>(spend, budget),</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>         <span class="at">result =</span> <span class="fu">if_else</span>(<span class="sc">!</span><span class="fu">is.na</span>(actual) <span class="sc">&amp;</span> <span class="fu">abs</span>(actual <span class="sc">-</span> expected) <span class="sc">&lt;</span> <span class="fl">1e-9</span>, <span class="st">"PASS"</span>, <span class="st">"FAIL"</span>))</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(cases, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 39%">
+<col style="width: 13%">
+<col style="width: 9%">
+<col style="width: 12%">
+<col style="width: 10%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">id</th>
+<th style="text-align: left;">description</th>
+<th style="text-align: right;">spend</th>
+<th style="text-align: right;">budget</th>
+<th style="text-align: right;">expected</th>
+<th style="text-align: right;">actual</th>
+<th style="text-align: left;">result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">O1</td>
+<td style="text-align: left;">Overspend</td>
+<td style="text-align: right;">110.00</td>
+<td style="text-align: right;">1e+02</td>
+<td style="text-align: right;">1.0e+01</td>
+<td style="text-align: right;">1.0e+01</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">O2</td>
+<td style="text-align: left;">Large overspend</td>
+<td style="text-align: right;">250000.00</td>
+<td style="text-align: right;">2e+05</td>
+<td style="text-align: right;">5.0e+04</td>
+<td style="text-align: right;">5.0e+04</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">O3</td>
+<td style="text-align: left;">Penny overspend</td>
+<td style="text-align: right;">100.01</td>
+<td style="text-align: right;">1e+02</td>
+<td style="text-align: right;">1.0e-02</td>
+<td style="text-align: right;">1.0e-02</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">O4</td>
+<td style="text-align: left;">Spend exactly at budget</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">1e+02</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">O5</td>
+<td style="text-align: left;">Underspend</td>
+<td style="text-align: right;">90.00</td>
+<td style="text-align: right;">1e+02</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">O6</td>
+<td style="text-align: left;">Zero spend</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1e+02</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">O7</td>
+<td style="text-align: left;">Budget is zero (not capped)</td>
+<td style="text-align: right;">50.00</td>
+<td style="text-align: right;">0e+00</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">O8</td>
+<td style="text-align: left;">Budget is NA (not published)</td>
+<td style="text-align: right;">50.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">O9</td>
+<td style="text-align: left;">Spend is NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1e+02</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">O10</td>
+<td style="text-align: left;">Both NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">O11</td>
+<td style="text-align: left;">Negative budget</td>
+<td style="text-align: right;">50.00</td>
+<td style="text-align: right;">-1e+01</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">O12</td>
+<td style="text-align: left;">Negative spend (net refund)</td>
+<td style="text-align: right;">-50.00</td>
+<td style="text-align: right;">1e+02</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">O13</td>
+<td style="text-align: left;">Tiny positive budget</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1e-02</td>
+<td style="text-align: right;">9.9e-01</td>
+<td style="text-align: right;">9.9e-01</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="properties-across-many-inputs" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="properties-across-many-inputs"><span class="header-section-number">3.3</span> Properties across many inputs</h3>
+<p>These check the rules that must hold for <strong>any</strong> input, using 10,000 random MP-years with <code>NA</code>, zero and negative values mixed in. The reference version is written a different way (plain <code>ifelse</code> rules) so the two can be compared.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2016</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>spend  <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">runif</span>(n, <span class="sc">-</span><span class="dv">1000</span>, <span class="dv">300000</span>), <span class="dv">2</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>budget <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">runif</span>(n, <span class="sc">-</span><span class="dv">1000</span>, <span class="dv">300000</span>), <span class="dv">2</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>spend[<span class="fu">sample</span>(n, <span class="dv">500</span>)]  <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>budget[<span class="fu">sample</span>(n, <span class="dv">500</span>)] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>budget[<span class="fu">sample</span>(n, <span class="dv">500</span>)] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>reference <span class="ot">&lt;-</span> <span class="cf">function</span>(s, b) <span class="fu">ifelse</span>(<span class="fu">is.na</span>(s) <span class="sc">|</span> <span class="fu">is.na</span>(b) <span class="sc">|</span> b <span class="sc">&lt;=</span> <span class="dv">0</span> <span class="sc">|</span> s <span class="sc">&lt;=</span> b, <span class="dv">0</span>, s <span class="sc">-</span> b)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">over_by</span>(spend, budget)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>properties <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>id,  <span class="sc">~</span>property,                                         <span class="sc">~</span>ok,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"P1"</span>, <span class="st">"One result per input (length preserved)"</span>,         <span class="fu">length</span>(out) <span class="sc">==</span> n,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"P2"</span>, <span class="st">"Never NA"</span>,                                        <span class="sc">!</span><span class="fu">anyNA</span>(out),</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">"P3"</span>, <span class="st">"Never negative"</span>,                                  <span class="fu">all</span>(out <span class="sc">&gt;=</span> <span class="dv">0</span>),</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">"P4"</span>, <span class="st">"Never more than the spend"</span>,                       <span class="fu">all</span>(out <span class="sc">&lt;=</span> <span class="fu">pmax</span>(<span class="fu">coalesce</span>(spend, <span class="dv">0</span>), <span class="dv">0</span>) <span class="sc">+</span> <span class="fl">1e-9</span>),</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">"P5"</span>, <span class="st">"Matches the reference version everywhere"</span>,        <span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(out, <span class="fu">reference</span>(spend, budget))),</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">"P6"</span>, <span class="st">"Order of rows doesn't matter"</span>,                    { i <span class="ot">&lt;-</span> <span class="fu">sample</span>(n); <span class="fu">identical</span>(<span class="fu">over_by</span>(spend[i], budget[i]), out[i]) },</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">"P7"</span>, <span class="st">"Returns numbers (works with integer inputs too)"</span>, <span class="fu">is.double</span>(<span class="fu">over_by</span>(<span class="dv">110</span>L, <span class="dv">100</span>L)) <span class="sc">&amp;&amp;</span> <span class="fu">over_by</span>(<span class="dv">110</span>L, <span class="dv">100</span>L) <span class="sc">==</span> <span class="dv">10</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">result =</span> <span class="fu">if_else</span>(ok, <span class="st">"PASS"</span>, <span class="st">"FAIL"</span>))</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">select</span>(properties, <span class="sc">-</span>ok))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">id</th>
+<th style="text-align: left;">property</th>
+<th style="text-align: left;">result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">P1</td>
+<td style="text-align: left;">One result per input (length preserved)</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P2</td>
+<td style="text-align: left;">Never NA</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P3</td>
+<td style="text-align: left;">Never negative</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P4</td>
+<td style="text-align: left;">Never more than the spend</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P5</td>
+<td style="text-align: left;">Matches the reference version everywhere</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P6</td>
+<td style="text-align: left;">Order of rows doesn’t matter</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P7</td>
+<td style="text-align: left;">Returns numbers (works with integer inputs too)</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="inside-the-reports-calculation" class="level3" data-number="3.4">
+<h3 data-number="3.4" class="anchored" data-anchor-id="inside-the-reports-calculation"><span class="header-section-number">3.4</span> Inside the report’s calculation</h3>
+<p>The report sums three <code>over_by()</code> calls into <code>over_amount</code>. This checks that sum on one made-up MP-year: office over by £500, staffing under, accommodation budget not published.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>mp_year <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">office_spend =</span> <span class="dv">26000</span>, <span class="at">office_budget =</span> <span class="dv">25500</span>,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">staffing_spend =</span> <span class="dv">150000</span>, <span class="at">staffing_budget =</span> <span class="dv">160000</span>,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                  <span class="at">accommodation_spend =</span> <span class="dv">20000</span>, <span class="at">accom_budget =</span> <span class="cn">NA</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>over_amount <span class="ot">&lt;-</span> <span class="fu">with</span>(mp_year,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">over_by</span>(office_spend, office_budget) <span class="sc">+</span> <span class="fu">over_by</span>(staffing_spend, staffing_budget) <span class="sc">+</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">over_by</span>(accommodation_spend, accom_budget))</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>context <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">id =</span> <span class="st">"C1"</span>, <span class="at">description =</span> <span class="st">"over_amount for a mixed MP-year"</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>                  <span class="at">expected =</span> <span class="dv">500</span>, <span class="at">actual =</span> over_amount,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>                  <span class="at">result =</span> <span class="fu">if_else</span>(<span class="fu">abs</span>(actual <span class="sc">-</span> expected) <span class="sc">&lt;</span> <span class="fl">1e-9</span>, <span class="st">"PASS"</span>, <span class="st">"FAIL"</span>))</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(context)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">id</th>
+<th style="text-align: left;">description</th>
+<th style="text-align: right;">expected</th>
+<th style="text-align: right;">actual</th>
+<th style="text-align: left;">result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">C1</td>
+<td style="text-align: left;">over_amount for a mixed MP-year</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="same-tests-in-testthat" class="level3" data-number="3.5">
+<h3 data-number="3.5" class="anchored" data-anchor-id="same-tests-in-testthat"><span class="header-section-number">3.5</span> Same tests in testthat</h3>
+<p>The same checks, run through <code>testthat</code> so they can also be run from the console or in CI.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_that</span>(<span class="st">"over_by() returns the overspend on a positive budget"</span>, {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(<span class="fu">over_by</span>(<span class="dv">110</span>, <span class="dv">100</span>), <span class="dv">10</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(<span class="fu">over_by</span>(<span class="fl">100.01</span>, <span class="dv">100</span>), <span class="fl">0.01</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(<span class="fu">over_by</span>(<span class="fu">c</span>(<span class="dv">110</span>, <span class="dv">90</span>, <span class="dv">250000</span>), <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">100</span>, <span class="dv">200000</span>)), <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">0</span>, <span class="dv">50000</span>))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Test passed with 3 successes 😸.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_that</span>(<span class="st">"over_by() returns 0 when there is no overspend to test"</span>, {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(<span class="fu">over_by</span>(<span class="dv">100</span>, <span class="dv">100</span>), <span class="dv">0</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(<span class="fu">over_by</span>(<span class="dv">90</span>, <span class="dv">100</span>), <span class="dv">0</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(<span class="fu">over_by</span>(<span class="dv">50</span>, <span class="dv">0</span>), <span class="dv">0</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(<span class="fu">over_by</span>(<span class="dv">50</span>, <span class="cn">NA</span>), <span class="dv">0</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(<span class="fu">over_by</span>(<span class="cn">NA</span>, <span class="dv">100</span>), <span class="dv">0</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(<span class="fu">over_by</span>(<span class="cn">NA</span>, <span class="cn">NA</span>), <span class="dv">0</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(<span class="fu">over_by</span>(<span class="dv">50</span>, <span class="sc">-</span><span class="dv">10</span>), <span class="dv">0</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(<span class="fu">over_by</span>(<span class="sc">-</span><span class="dv">50</span>, <span class="dv">100</span>), <span class="dv">0</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Test passed with 8 successes 😸.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_that</span>(<span class="st">"over_by() is vectorised and never returns NA or a negative"</span>, {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> <span class="fu">over_by</span>(<span class="fu">c</span>(<span class="cn">NA</span>, <span class="dv">50</span>, <span class="dv">110</span>, <span class="sc">-</span><span class="dv">5</span>), <span class="fu">c</span>(<span class="dv">100</span>, <span class="cn">NA</span>, <span class="dv">100</span>, <span class="dv">0</span>))</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_length</span>(out, <span class="dv">4</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_false</span>(<span class="fu">anyNA</span>(out))</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_true</span>(<span class="fu">all</span>(out <span class="sc">&gt;=</span> <span class="dv">0</span>))</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Test passed with 3 successes 🥳.</code></pre>
+</div>
+</div>
+</section>
+<section id="result" class="level3" data-number="3.6">
+<h3 data-number="3.6" class="anchored" data-anchor-id="result"><span class="header-section-number">3.6</span> Result</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>all_results <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(cases, id, <span class="at">check =</span> description, result),</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(properties, id, <span class="at">check =</span> property, result),</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(context, id, <span class="at">check =</span> description, result)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>n_fail <span class="ot">&lt;-</span> <span class="fu">sum</span>(all_results<span class="sc">$</span>result <span class="sc">==</span> <span class="st">"FAIL"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>21 checks run, 21 passed, 0 failed.</strong> over_by() behaves as specified.</p>
+</section>
+</section>
+<section id="log-of-past-runs" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="log-of-past-runs"><span class="header-section-number">4</span> Log of past runs</h2>
+<p>Add a row each time this page is rendered for the record.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Code hash</th>
+<th>Checks</th>
+<th>Result</th>
+<th>Run by</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/HGray-EA\.github\.io\/MP_Expenses\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>This page is built with &lt;3 annd <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
