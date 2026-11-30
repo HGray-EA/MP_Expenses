@@ -118,7 +118,6 @@ coalesce_all <- function(dat, mapping, text_cols = c("m_ps_name", "constituency"
 
 total_spend <- total_spend |> coalesce_all(vars)
 
-# --- Remaining money columns (everything was read as text) -------------------------
 # In 2013/14 some "remaining" values carry a note on how an overspend was dealt with
 # ("MP has agreed to repay this cost" / "...offset this by reducing spend in the 2014-15 budget").
 # Keep it before parsing the number.
