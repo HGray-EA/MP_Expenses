@@ -21,11 +21,11 @@ history, but only 2015-16 MP-years are scored, sent to the LLM and ranked.
 Two methods assess the same MP-years **independently**:
 
 - **Rules**: five transparent tests (R1–R5) based on IPSA's rules, combined into a score.
-- **LLM**: a language model sees only the raw published figures and notes (no rule flags,
+- **LLM**: GTPT-OSS-120b large language model served from Databricks sees only the raw published figures and notes (no rule flags,
   no MP name) and gives its own priority with a reason.
 
 Where the two agree, we can be more confident. Where they disagree is where a human reviewer
-should look first. **A high priority is not a finding of wrongdoing.** Every decision is made by a person.
+should look first.
 
 | Rule | What it tests | Why it matters |
 |---|---|---|
@@ -40,7 +40,7 @@ should look first. **A high priority is not a finding of wrongdoing.** Every dec
 ```{mermaid}
 flowchart LR
   A["Public data<br/>IPSA's published<br/>MP spending"] --> B["Rule checks<br/>Five tests based<br/>on IPSA's rules"]
-  A --> C["AI review<br/>Reads the same figures<br/>without seeing IPSA rules"]
+  A --> C["AI review<br/>Reads the same figures<br/>without bias against rules"]
   B --> D{"Cross-validation"}
   C --> D
   D --> E["Human review<br/>MPs prioritised<br/>for further audit"]
@@ -391,23 +391,3 @@ DT::datatable(
                                      c("#f6d5d1", "#fbe8c8", "#e3ebf5", "#f2f2f2")),
     fontWeight = "bold")
 ```
-
-## Limitations
-
-- **Annual totals, not claims.** The data shows totals per budget, so it can point to where to
-  look but can't show whether an individual claim was within the rules.
-- **2025-26 specifics.** IPSA no longer publishes an overall total, so R5 can only check the
-  office budget arithmetic. R2 looks back over all earlier years for each MP.
-- **Coverage varies by year.** Budgets were not published before 2013-14, so R1 and R2 can't fire
-  for 2010-13. London status comes from budget notes, so R3 can't be tested where there's no note.
-  Published totals stop after 2021-22, which limits R5. The `coverage` column records this for each
-  MP-year: a low score there means the data couldn't show a problem, not that there wasn't one.
-- **Overspends are often already repaid.** IPSA recovers most overspends directly, and this data
-  doesn't show repayments. Checking the flags against IPSA's published compliance and repayment
-  information would show how well the rules pick out real issues.
-- **The LLM is not deterministic.** It can give a different answer to the same case on another run,
-  and models change over time. The cache (`llm_cache/`) is the record of what the model actually
-  said, with the model name, prompt version and time of each answer.
-- **Weights are a judgement.** The sensitivity check shows how much the top of the ranking depends
-  on them.
-- **A flag is not wrongdoing.** Both methods only set the order in which a person reviews cases.
