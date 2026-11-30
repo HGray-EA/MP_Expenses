@@ -2,7 +2,7 @@ project:
   type: website
 execute:
   freeze: auto
-  
+
 website:
   title: "GIAA MP Expenses Audit Exercise"
   navbar:
@@ -12,9 +12,11 @@ website:
         text: Home
       - href: llm_audit.qmd
         text: LLM Audit
+      - href: test_log.qmd
+        text: Unit Test Log 
 
   page-footer:
-    right: "This page is built with <3 annd [Quarto](https://quarto.org/)."
+    right: "This page is built with ❤️ annd [Quarto](https://quarto.org/)."
 
 format:
   html:
