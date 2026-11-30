@@ -1,0 +1,205 @@
+---
+title: "Testing audit log"
+format:
+  html:
+    theme: flatly
+    toc: true
+    toc-location: right
+    number-sections: true
+execute:
+  message: false
+  warning: false
+---
+
+## Purpose
+
+This page records the unit tests run on the risk-review report's code for critical function: over_by()
+
+## Set-up
+
+```{r setup}
+library(pacman)
+p_load(dplyr, tibble, digest, testthat, knitr)
+
+REPORT <- "llm_audit.qmd"   # the main report; change if it has another name
+
+# Load the helpers chunk from the report itself, so the tests always run against the code the
+# report actually uses (a pasted copy here could drift out of date without anyone noticing).
+get_chunk <- function(file, label) {
+  lines <- readLines(file, warn = FALSE)
+  start <- grep(paste0("^```\\{r ", label, "[,}]"), lines)
+  stopifnot("chunk not found in report" = length(start) == 1)
+  end <- start + which(grepl("^```\\s*$", lines[-(1:start)]))[1]
+  lines[(start + 1):(end - 1)]
+}
+helpers_src <- get_chunk(REPORT, "helpers")
+eval(parse(text = helpers_src))
+
+run_info <- tibble(
+  `Run at (UTC)`         = format(Sys.time(), tz = "UTC", usetz = TRUE),
+  `Report file`          = REPORT,
+  `Helpers chunk hash`   = substr(digest(helpers_src), 1, 12),
+  `over_by() hash`       = substr(digest(deparse(over_by)), 1, 12),
+  R                      = R.version.string,
+  testthat               = as.character(packageVersion("testthat")),
+  dplyr                  = as.character(packageVersion("dplyr"))
+)
+kable(t(run_info), col.names = "Value")
+```
+
+## `over_by()`: amount spent above a budget
+
+`over_by()` recordes the amount total MP spend is over by in a year, is the base of the two heaviest rules, so an error in it would change the
+ranking more than an error anywhere else:
+
+- **R1** (overspend) is `over_amount > 1`, and `over_amount` is the sum of three
+  `over_by()` calls (office, staffing, accommodation).
+- **R1 material** (≥ £1,000 or ≥ 1% of budgets) also uses `over_amount`.
+- **R2** (repeat overspender) counts the years where R1 fired, so it depends on `over_by()` too.
+- `over_amount` is the tie-breaker in the review table order and in the sensitivity check.
+
+R1-material and R2 together are worth 6 of the 11 possible points, enough to make an MP-year
+High priority on their own. The function also fails **silently**: the `coalesce()` calls turn
+any `NA` into 0, so an error would show up as a missed overspend rather than a crash. The
+report's own `stopifnot()` checks only four cases.
+
+### Expected behaviour
+
+| Situation | Expected result | Why |
+|---|---|---|
+| Spend above a positive budget | spend − budget | the overspend to be repaid |
+| Spend at or below budget | 0 | no overspend |
+| Budget is `NA` or £0 | 0 | budget not published or not capped, so an overspend can't be tested |
+| Spend is `NA` | 0 | nothing to compare |
+| Negative budget | 0 | not a real cap |
+| Negative spend (net refund) | 0 | can't overspend with a credit |
+| Vectors of inputs | one result per element | used inside `mutate()` on the whole table |
+
+### Single cases
+
+```{r over-by-cases}
+cases <- tribble(
+  ~id,   ~description,                         ~spend,   ~budget,  ~expected,
+  "O1",  "Overspend",                           110,      100,      10,
+  "O2",  "Large overspend",                     250000,   200000,   50000,
+  "O3",  "Penny overspend",                     100.01,   100,      0.01,
+  "O4",  "Spend exactly at budget",             100,      100,      0,
+  "O5",  "Underspend",                          90,       100,      0,
+  "O6",  "Zero spend",                          0,        100,      0,
+  "O7",  "Budget is zero (not capped)",         50,       0,        0,
+  "O8",  "Budget is NA (not published)",        50,       NA,       0,
+  "O9",  "Spend is NA",                         NA,       100,      0,
+  "O10", "Both NA",                             NA,       NA,       0,
+  "O11", "Negative budget",                     50,       -10,      0,
+  "O12", "Negative spend (net refund)",         -50,      100,      0,
+  "O13", "Tiny positive budget",                1,        0.01,     0.99
+) |>
+  mutate(actual = over_by(spend, budget),
+         result = if_else(!is.na(actual) & abs(actual - expected) < 1e-9, "PASS", "FAIL"))
+
+kable(cases, digits = 2)
+```
+
+### Properties across many inputs
+
+These check the rules that must hold for **any** input, using 10,000 random MP-years with
+`NA`, zero and negative values mixed in. The reference version is written a different way
+(plain `ifelse` rules) so the two can be compared.
+
+```{r over-by-properties}
+set.seed(2016)
+n <- 10000
+spend  <- round(runif(n, -1000, 300000), 2)
+budget <- round(runif(n, -1000, 300000), 2)
+spend[sample(n, 500)]  <- NA
+budget[sample(n, 500)] <- NA
+budget[sample(n, 500)] <- 0
+
+reference <- function(s, b) ifelse(is.na(s) | is.na(b) | b <= 0 | s <= b, 0, s - b)
+out <- over_by(spend, budget)
+
+properties <- tribble(
+  ~id,  ~property,                                         ~ok,
+  "P1", "One result per input (length preserved)",         length(out) == n,
+  "P2", "Never NA",                                        !anyNA(out),
+  "P3", "Never negative",                                  all(out >= 0),
+  "P4", "Never more than the spend",                       all(out <= pmax(coalesce(spend, 0), 0) + 1e-9),
+  "P5", "Matches the reference version everywhere",        isTRUE(all.equal(out, reference(spend, budget))),
+  "P6", "Order of rows doesn't matter",                    { i <- sample(n); identical(over_by(spend[i], budget[i]), out[i]) },
+  "P7", "Returns numbers (works with integer inputs too)", is.double(over_by(110L, 100L)) && over_by(110L, 100L) == 10
+) |>
+  mutate(result = if_else(ok, "PASS", "FAIL"))
+
+kable(select(properties, -ok))
+```
+
+### Inside the report's calculation
+
+The report sums three `over_by()` calls into `over_amount`. This checks that sum on one
+made-up MP-year: office over by £500, staffing under, accommodation budget not published.
+
+```{r over-by-in-context}
+mp_year <- tibble(office_spend = 26000, office_budget = 25500,
+                  staffing_spend = 150000, staffing_budget = 160000,
+                  accommodation_spend = 20000, accom_budget = NA)
+over_amount <- with(mp_year,
+  over_by(office_spend, office_budget) + over_by(staffing_spend, staffing_budget) +
+  over_by(accommodation_spend, accom_budget))
+
+context <- tibble(id = "C1", description = "over_amount for a mixed MP-year",
+                  expected = 500, actual = over_amount,
+                  result = if_else(abs(actual - expected) < 1e-9, "PASS", "FAIL"))
+kable(context)
+```
+
+### Same tests in testthat
+
+The same checks, run through `testthat` so they can also be run from the console or in CI.
+
+```{r over-by-testthat}
+test_that("over_by() returns the overspend on a positive budget", {
+  expect_equal(over_by(110, 100), 10)
+  expect_equal(over_by(100.01, 100), 0.01)
+  expect_equal(over_by(c(110, 90, 250000), c(100, 100, 200000)), c(10, 0, 50000))
+})
+
+test_that("over_by() returns 0 when there is no overspend to test", {
+  expect_equal(over_by(100, 100), 0)
+  expect_equal(over_by(90, 100), 0)
+  expect_equal(over_by(50, 0), 0)
+  expect_equal(over_by(50, NA), 0)
+  expect_equal(over_by(NA, 100), 0)
+  expect_equal(over_by(NA, NA), 0)
+  expect_equal(over_by(50, -10), 0)
+  expect_equal(over_by(-50, 100), 0)
+})
+
+test_that("over_by() is vectorised and never returns NA or a negative", {
+  out <- over_by(c(NA, 50, 110, -5), c(100, NA, 100, 0))
+  expect_length(out, 4)
+  expect_false(anyNA(out))
+  expect_true(all(out >= 0))
+})
+```
+
+### Result
+
+```{r over-by-summary}
+all_results <- bind_rows(
+  select(cases, id, check = description, result),
+  select(properties, id, check = property, result),
+  select(context, id, check = description, result)
+)
+n_fail <- sum(all_results$result == "FAIL")
+```
+
+**`r nrow(all_results)` checks run, `r nrow(all_results) - n_fail` passed, `r n_fail` failed.**
+`r if (n_fail == 0) "over_by() behaves as specified." else paste("Failed:", paste(all_results$id[all_results$result == "FAIL"], collapse = ", "))`
+
+## Log of past runs
+
+Add a row each time this page is rendered for the record.
+
+| Date | Code hash | Checks | Result | Run by | Notes |
+|---|---|---|---|---|---|
+| | | | | | |
